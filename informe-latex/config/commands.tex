@@ -1,0 +1,41 @@
+\ifhassiunitx
+  \DeclareSIUnit{\dBm}{dBm}
+  \DeclareSIUnit{\dBi}{dBi}
+  \DeclareSIUnit{\dB}{dB}
+  \DeclareSIUnit{\bit}{bit}
+\else
+  % Capa mínima de compatibilidad para entornos sin siunitx.
+  % Las fuentes conservan la notación de siunitx y podrán utilizar el paquete
+  % sin cambios cuando se encuentre disponible.
+  \newcommand{\SI}[2]{\ensuremath{#1\,#2}}
+  \newcommand{\SIrange}[3]{\ensuremath{#1\text{--}#2\,#3}}
+  \newcommand{\si}[1]{\ensuremath{#1}}
+  \newcommand{\mega}{\mathrm{M}}
+  \newcommand{\kilo}{\mathrm{k}}
+  \newcommand{\pico}{\mathrm{p}}
+  \newcommand{\hertz}{\mathrm{Hz}}
+  \newcommand{\second}{\mathrm{s}}
+  \newcommand{\metre}{\mathrm{m}}
+  \newcommand{\watt}{\mathrm{W}}
+  \newcommand{\volt}{\mathrm{V}}
+  \newcommand{\farad}{\mathrm{F}}
+  \newcommand{\ohm}{\Omega}
+  \newcommand{\percent}{\%}
+  \newcommand{\dBm}{\mathrm{dBm}}
+  \newcommand{\dBi}{\mathrm{dBi}}
+  \newcommand{\dB}{\mathrm{dB}}
+  \newcommand{\bit}{\mathrm{bit}}
+  \newcommand{\per}{\,\mathrm{/}\,}
+\fi
+
+\newcommand{\placeholder}[1]{\textcolor{orange!50!black}{\textbf{[#1]}}}
+\newcommand{\TBD}{\placeholder{TBD}}
+\newcommand{\TBC}{\placeholder{TBC}}
+\newcommand{\req}[1]{\texttt{#1}}
+
+\newcommand{\ADSb}{ADS--B}
+\newcommand{\Rx}{\mathrm{RX}}
+\newcommand{\Tx}{\mathrm{TX}}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\raggedleft\arraybackslash}X}

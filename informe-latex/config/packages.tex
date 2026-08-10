@@ -1,0 +1,55 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\babelprovide[main,import]{spanish}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{microtype}
+\usepackage{csquotes}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\newif\ifhassiunitx
+\IfFileExists{siunitx.sty}{%
+  \hassiunitxtrue
+  \usepackage{siunitx}
+}{%
+  \hassiunitxfalse
+}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  citecolor=blue!50!black,
+  urlcolor=blue!50!black,
+  pdftitle={Diseño y desarrollo de un receptor y demodulador ADS-B de 1090 MHz},
+  pdfauthor={Proyecto BEAM--TTM}
+}
+
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+\addbibresource{bibliography/references.bib}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\ifhassiunitx
+  \sisetup{
+    detect-all,
+    per-mode=symbol,
+    range-phrase=--,
+    range-units=single
+  }
+\fi

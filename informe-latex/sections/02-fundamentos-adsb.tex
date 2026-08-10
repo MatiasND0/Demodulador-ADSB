@@ -1,0 +1,110 @@
+\section{Fundamentos del sistema ADS--B}
+\label{sec:fundamentos-adsb}
+
+\subsection{Principio de funcionamiento}
+\label{subsec:principio-adsb}
+
+Automatic Dependent Surveillance--Broadcast (ADS--B) es un sistema de
+vigilancia cooperativa en el cual cada aeronave determina su propio estado de
+vuelo a partir de los sistemas de navegación y sensores disponibles a bordo y
+transmite periódicamente esta información mediante un enlace de radio.
+
+La denominación ADS--B resume las principales características de su
+funcionamiento. Es \emph{Automatic} porque la transmisión se realiza de forma
+automática, sin requerir una acción específica de la tripulación ni una
+interrogación externa para generar cada reporte; \emph{Dependent} porque la
+información transmitida depende de las fuentes de navegación y demás sistemas
+instalados en la aeronave; \emph{Surveillance} porque permite conocer el estado
+y movimiento de las aeronaves; y \emph{Broadcast} porque la información se
+transmite de forma abierta a todos los receptores compatibles que se encuentren
+dentro del alcance radioeléctrico.
+
+Entre los datos transmitidos se encuentran la identificación de la aeronave, su
+posición, altitud y velocidad, junto con información adicional asociada a su
+estado de vuelo. La posición utilizada por ADS--B se obtiene normalmente a
+partir de un sistema de navegación satelital y es incorporada, junto con el
+resto de los datos, a los mensajes generados por la aviónica de a bordo.
+
+El sistema distingue conceptualmente dos funciones. \emph{ADS--B Out}
+corresponde a la generación y transmisión de información desde la aeronave,
+mientras que \emph{ADS--B In} corresponde a la capacidad de recibir y utilizar
+las transmisiones ADS--B provenientes de otras fuentes. En el desarrollo
+considerado resulta de interés principalmente la primera de estas funciones,
+ya que el receptor embarcado en la plataforma orbital busca captar las
+transmisiones ADS--B Out emitidas por las aeronaves.
+
+Estas transmisiones pueden ser recibidas directamente por otras aeronaves o por
+estaciones de vigilancia ubicadas en tierra, siempre que exista una condición
+de propagación radioeléctrica adecuada entre transmisor y receptor. El mismo
+principio permite considerar un receptor situado en una plataforma orbital:
+las transmisiones realizadas por las aeronaves pueden propagarse hacia el
+espacio y ser captadas por el receptor durante el período en que exista
+visibilidad radioeléctrica entre ambos.
+
+Para el sistema desarrollado se consideran las transmisiones ADS--B realizadas
+mediante el enlace \emph{1090 MHz Extended Squitter} (1090ES). Sobre este enlace
+se transmiten los mensajes que posteriormente deberán ser captados,
+acondicionados y convertidos a una representación digital por la cadena de
+recepción.
+
+
+\subsection{Señal en \texorpdfstring{\SI{1090}{\mega\hertz}}{1090 MHz}}
+\label{subsec:senal-1090}
+
+El enlace seleccionado para la recepción de ADS--B corresponde a
+\emph{1090 MHz Extended Squitter} (1090ES), una extensión del sistema de
+vigilancia Mode~S. En este esquema, el transpondedor de la aeronave transmite
+mensajes de forma espontánea sobre la frecuencia de respuesta de Mode~S,
+centrada nominalmente en \SI{1090}{\mega\hertz}, sin requerir que cada
+transmisión sea iniciada por una interrogación previa.
+
+A diferencia de un enlace dedicado exclusivamente a ADS--B, el canal de
+\SI{1090}{\mega\hertz} es compartido con otras transmisiones asociadas a los
+sistemas de vigilancia aeronáutica, entre ellas las respuestas Mode~S a
+interrogaciones de radares secundarios y sistemas anticolisión. En consecuencia,
+el receptor no sólo debe detectar señales ADS--B de interés, sino operar en un
+entorno donde pueden existir otras emisiones pulsadas dentro de la misma banda.
+
+Las transmisiones 1090ES utilizan mensajes Mode~S extendidos de 112 bits y una
+modulación por posición de pulsos (\emph{Pulse Position Modulation}, PPM). La
+información se transmite a una tasa de \SI{1}{\mega\bit\per\second}, de manera
+que cada bit ocupa un intervalo temporal definido y su valor queda determinado
+por la posición del pulso dentro de dicho intervalo.
+
+La naturaleza pulsada de la transmisión resulta particularmente relevante para
+el diseño del receptor. La cadena de radiofrecuencia debe proporcionar la
+ganancia y selectividad necesarias sin modificar de manera significativa la
+envolvente de los pulsos, mientras que las etapas de detección y
+acondicionamiento deben poseer una respuesta temporal suficientemente rápida
+para conservar la información codificada en su posición.
+
+La utilización de \SI{1090}{\mega\hertz} determina además la frecuencia de
+operación de la antena, los amplificadores y los filtros de radiofrecuencia. El
+ancho de banda requerido por estas etapas no puede establecerse únicamente a
+partir de la frecuencia portadora, sino que debe considerar el contenido
+espectral producido por los pulsos que conforman la transmisión. Una reducción
+excesiva del ancho de banda puede provocar deformaciones temporales, mientras
+que un ancho de banda innecesariamente elevado incrementa el ruido recibido y
+reduce la capacidad de rechazo frente a señales fuera de la banda de interés.
+
+La recepción desde una plataforma orbital no modifica el formato de la
+transmisión generada por la aeronave. Sin embargo, introduce condiciones
+adicionales sobre el nivel de potencia, la geometría del enlace y la cantidad
+de transmisores potencialmente visibles en forma simultánea. Por este motivo,
+las características de la señal 1090ES constituyen el punto de partida para
+definir posteriormente el ancho de banda, la ganancia, la sensibilidad y la
+respuesta temporal requeridos para la cadena de recepción.
+
+\subsection{Estructura general de los mensajes}
+\label{subsec:estructura-mensajes}
+
+\TBD{} Presentar únicamente la estructura necesaria para comprender la
+recepción y demodulación. La decodificación detallada permanece fuera del
+alcance definido en la Sección~\ref{subsec:alcance}.
+
+\subsection{Características temporales relevantes}
+\label{subsec:caracteristicas-temporales}
+
+\TBD{} Documentar preámbulo, duración de pulsos, separación temporal, duración
+de mensajes y tolerancias que condicionan el ancho de banda y la respuesta del
+demodulador.

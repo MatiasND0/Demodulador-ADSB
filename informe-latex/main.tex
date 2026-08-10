@@ -1,0 +1,41 @@
+\documentclass[11pt,a4paper]{article}
+
+\input{config/packages}
+\input{config/commands}
+\input{config/metadata}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Este documento establece la estructura del informe técnico para el diseño y
+desarrollo del receptor y demodulador ADS--B de \SI{1090}{\mega\hertz} del
+proyecto BEAM--TTM. Se presenta el problema, la arquitectura conceptual y la
+organización prevista para los cálculos, modelos, simulaciones, implementación
+y verificación. El contenido técnico todavía no disponible se identifica
+mediante los marcadores \TBD{} y \TBC{}; no se presentan simulaciones,
+mediciones ni conclusiones de desempeño.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} ADS--B, \SI{1090}{\mega\hertz}, receptor RF,
+órbita LEO, detector logarítmico, demodulación.
+
+\input{sections/01-introduccion}
+\input{sections/02-fundamentos-adsb}
+\input{sections/03-condiciones-operacion}
+\input{sections/04-requisitos-especificaciones}
+\input{sections/05-arquitectura-receptor}
+\input{sections/06-diseno-analitico}
+\input{sections/07-modelado-y-simulacion}
+\input{sections/08-implementacion}
+\input{sections/09-verificacion-y-resultados}
+\input{sections/10-conclusiones}
+
+\section*{Referencias}
+\label{sec:referencias}
+\TBD{} Incorporar las normas, hojas de datos, notas de aplicación y demás
+fuentes técnicas en \texttt{bibliography/references.bib}. Cuando existan
+entradas citadas, sustituir este marcador por \verb|\printbibliography|.
+
+\end{document}

@@ -1,0 +1,77 @@
+\section{Introducción}
+\label{sec:introduccion}
+
+El sistema ADS--B permite que las aeronaves transmitan periódicamente información
+relativa a su identificación, posición y estado de vuelo. La recepción de estas
+señales se realiza habitualmente mediante estaciones terrestres, cuya cobertura
+se encuentra condicionada por la línea de vista radioeléctrica y por la
+disponibilidad de infraestructura de recepción.
+
+Como consecuencia, existen regiones donde la cobertura terrestre puede resultar
+limitada o inexistente, particularmente sobre océanos, zonas remotas y áreas con
+baja densidad de estaciones receptoras. Esta dependencia de infraestructura en
+tierra puede producir discontinuidades en la disponibilidad de información sobre
+las aeronaves que atraviesan dichas regiones.
+
+La recepción de señales ADS--B desde una plataforma en órbita baja terrestre
+(LEO) permite abordar este problema desde una geometría diferente. Un receptor
+embarcado puede observar simultáneamente una extensa región de la superficie y
+recibir transmisiones provenientes de aeronaves que se encuentran fuera del
+alcance de estaciones terrestres. De esta manera, la plataforma orbital puede
+complementar las redes existentes y contribuir a extender la disponibilidad de
+información ADS--B sobre regiones con cobertura limitada.
+
+Esta capacidad presenta, sin embargo, condiciones de recepción considerablemente
+más exigentes que las de un sistema terrestre. La mayor distancia entre las
+aeronaves y el receptor produce una elevada atenuación del enlace, mientras que
+la geometría orbital genera variaciones continuas en la distancia, orientación
+y condiciones de recepción. A esto se suman los reducidos niveles de potencia
+recibida y la posibilidad de recibir simultáneamente señales provenientes de
+múltiples aeronaves dentro del área de cobertura.
+
+En este contexto, se estudia el desarrollo de una cadena de recepción embarcada
+capaz de captar señales ADS--B en \SI{1090}{\mega\hertz}, acondicionarlas y
+convertirlas en una representación digital apta para su procesamiento posterior.
+El receptor constituye la interfaz entre las transmisiones radioeléctricas
+provenientes de las aeronaves y el sistema de procesamiento a bordo del
+satélite.
+
+\subsection{Objetivo}
+\label{subsec:objetivo}
+
+Desarrollar un receptor y demodulador ADS--B capaz de operar con los niveles de
+señal esperados en una plataforma en órbita baja terrestre y de proporcionar una
+salida digital que preserve las características temporales necesarias para la
+posterior recuperación de la información transmitida por las aeronaves.
+
+El desarrollo contempla el dimensionamiento de la cadena de radiofrecuencia, el
+filtrado y la amplificación de las señales recibidas, la adaptación de
+impedancias, la detección de envolvente y el acondicionamiento de la señal hasta
+obtener niveles digitales compatibles con las etapas posteriores de
+procesamiento.
+
+\subsection{Alcance}
+\label{subsec:alcance}
+
+El desarrollo abarca la cadena de recepción y demodulación comprendida entre la
+captación de las transmisiones ADS--B en \SI{1090}{\mega\hertz} y la generación
+de una señal digital que conserve la información temporal necesaria para su
+procesamiento posterior.
+
+Se consideran dentro del alcance el análisis de las condiciones del enlace entre
+las aeronaves y la plataforma orbital, la estimación de los niveles de potencia
+esperados en recepción, la selección y caracterización de la antena, la
+amplificación y el filtrado en radiofrecuencia, la adaptación entre etapas, la
+detección de la señal, el filtrado en banda base y su conversión a niveles
+digitales.
+
+También forman parte del desarrollo la evaluación del comportamiento de la
+cadena frente al rango esperado de señales de entrada y la verificación de que
+las etapas de acondicionamiento preserven adecuadamente las características
+temporales necesarias para una posterior demodulación y decodificación.
+
+El procesamiento posterior de los mensajes ADS--B, incluyendo la detección del
+preámbulo, la recuperación de los bits transmitidos, la decodificación de los
+campos del mensaje y la interpretación de la información aeronáutica, se
+considera fuera del alcance de este desarrollo y corresponde a etapas
+posteriores del sistema.
