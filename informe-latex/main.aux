@@ -12,12 +12,12 @@
 \newlabel{subsec:objetivo}{{1.1}{2}{Objetivo}{subsection.1.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {1.2}Alcance}{2}{subsection.1.2}\protected@file@percent }
 \newlabel{subsec:alcance}{{1.2}{2}{Alcance}{subsection.1.2}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {2}Fundamentos del sistema ADS--B}{2}{section.2}\protected@file@percent }
-\newlabel{sec:fundamentos-adsb}{{2}{2}{Fundamentos del sistema ADS--B}{section.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Fundamentos ADS--B}{2}{section.2}\protected@file@percent }
+\newlabel{sec:fundamentos-adsb}{{2}{2}{Fundamentos ADS--B}{section.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Principio de funcionamiento}{2}{subsection.2.1}\protected@file@percent }
 \newlabel{subsec:principio-adsb}{{2.1}{2}{Principio de funcionamiento}{subsection.2.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Señal en \ensuremath  {1090\,\mathrm  {M}\mathrm  {Hz}}}{3}{subsection.2.2}\protected@file@percent }
-\newlabel{subsec:senal-1090}{{2.2}{3}{Señal en \SI {1090}{\mega \hertz }}{subsection.2.2}{}}
+\newlabel{subsec:senal-1090}{{2.2}{3}{Señal en \texorpdfstring {\SI {1090}{\mega \hertz }}{1090 MHz}}{subsection.2.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Estructura general de los mensajes}{3}{subsection.2.3}\protected@file@percent }
 \newlabel{subsec:estructura-mensajes}{{2.3}{3}{Estructura general de los mensajes}{subsection.2.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Características temporales relevantes}{4}{subsection.2.4}\protected@file@percent }
@@ -32,71 +32,103 @@
 \newlabel{subsec:atenuacion-niveles}{{3.3}{4}{Atenuación y niveles esperados}{subsection.3.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Interferencias y recepción simultánea}{4}{subsection.3.4}\protected@file@percent }
 \newlabel{subsec:interferencias-simultaneidad}{{3.4}{4}{Interferencias y recepción simultánea}{subsection.3.4}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4}Requisitos y especificaciones}{4}{section.4}\protected@file@percent }
-\newlabel{sec:requisitos-especificaciones}{{4}{4}{Requisitos y especificaciones}{section.4}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5}Arquitectura del receptor}{4}{section.5}\protected@file@percent }
-\newlabel{sec:arquitectura-receptor}{{5}{4}{Arquitectura del receptor}{section.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Diagrama de bloques general}{4}{subsection.5.1}\protected@file@percent }
-\newlabel{subsec:diagrama-bloques}{{5.1}{4}{Diagrama de bloques general}{subsection.5.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Descripción funcional}{4}{subsection.5.2}\protected@file@percent }
-\newlabel{subsec:descripcion-funcional}{{5.2}{4}{Descripción funcional}{subsection.5.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Criterios y decisiones de arquitectura}{4}{subsection.5.3}\protected@file@percent }
-\newlabel{subsec:decisiones-arquitectura}{{5.3}{4}{Criterios y decisiones de arquitectura}{subsection.5.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Diagrama de bloques preliminar del receptor y demodulador. El bloque discontinuo es opcional.}}{5}{figure.caption.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Arquitectura conceptual del receptor}{4}{section.4}\protected@file@percent }
+\newlabel{sec:arquitectura-conceptual}{{4}{4}{Arquitectura conceptual del receptor}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Diagrama de bloques}{5}{subsection.4.1}\protected@file@percent }
+\newlabel{subsec:diagrama-bloques}{{4.1}{5}{Diagrama de bloques}{subsection.4.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Captación de la señal}{5}{subsection.4.2}\protected@file@percent }
+\newlabel{subsec:captacion-senal}{{4.2}{5}{Captación de la señal}{subsection.4.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Amplificación de bajo ruido}{5}{subsection.4.3}\protected@file@percent }
+\newlabel{subsec:amplificacion-bajo-ruido}{{4.3}{5}{Amplificación de bajo ruido}{subsection.4.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Filtrado de radiofrecuencia}{5}{subsection.4.4}\protected@file@percent }
+\newlabel{subsec:filtrado-radiofrecuencia}{{4.4}{5}{Filtrado de radiofrecuencia}{subsection.4.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Amplificación intermedia}{5}{subsection.4.5}\protected@file@percent }
+\newlabel{subsec:amplificacion-intermedia}{{4.5}{5}{Amplificación intermedia}{subsection.4.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Detección de la señal}{5}{subsection.4.6}\protected@file@percent }
+\newlabel{subsec:deteccion-senal}{{4.6}{5}{Detección de la señal}{subsection.4.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}Filtrado en banda base}{5}{subsection.4.7}\protected@file@percent }
+\newlabel{subsec:filtrado-banda-base-conceptual}{{4.7}{5}{Filtrado en banda base}{subsection.4.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.8}Conversión a señal digital}{5}{subsection.4.8}\protected@file@percent }
+\newlabel{subsec:conversion-digital}{{4.8}{5}{Conversión a señal digital}{subsection.4.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.9}Flujo de señal}{5}{subsection.4.9}\protected@file@percent }
+\newlabel{subsec:flujo-senal}{{4.9}{5}{Flujo de señal}{subsection.4.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.10}Interfaces funcionales}{5}{subsection.4.10}\protected@file@percent }
+\newlabel{subsec:interfaces-funcionales}{{4.10}{5}{Interfaces funcionales}{subsection.4.10}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Selección y caracterización del detector}{5}{section.5}\protected@file@percent }
+\newlabel{sec:seleccion-detector}{{5}{5}{Selección y caracterización del detector}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Función del detector dentro del receptor}{5}{subsection.5.1}\protected@file@percent }
+\newlabel{subsec:funcion-detector}{{5.1}{5}{Función del detector dentro del receptor}{subsection.5.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Criterios de selección}{5}{subsection.5.2}\protected@file@percent }
+\newlabel{subsec:criterios-seleccion-detector}{{5.2}{5}{Criterios de selección}{subsection.5.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Selección del AD8313}{5}{subsection.5.3}\protected@file@percent }
+\newlabel{subsec:seleccion-ad8313}{{5.3}{5}{Selección del AD8313}{subsection.5.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Características principales del AD8313 relevantes para el diseño.}}{5}{table.caption.1}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{fig:diagrama-bloques}{{1}{5}{Diagrama de bloques preliminar del receptor y demodulador. El bloque discontinuo es opcional}{figure.caption.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Diseño analítico}{5}{section.6}\protected@file@percent }
-\newlabel{sec:diseno-analitico}{{6}{5}{Diseño analítico}{section.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Presupuesto de enlace}{5}{subsection.6.1}\protected@file@percent }
-\newlabel{subsec:presupuesto-enlace}{{6.1}{5}{Presupuesto de enlace}{subsection.6.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Presupuesto de ganancia}{5}{subsection.6.2}\protected@file@percent }
-\newlabel{subsec:presupuesto-ganancia}{{6.2}{5}{Presupuesto de ganancia}{subsection.6.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Figura de ruido y sensibilidad}{5}{subsection.6.3}\protected@file@percent }
-\newlabel{subsec:figura-ruido}{{6.3}{5}{Figura de ruido y sensibilidad}{subsection.6.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Saturación, compresión y estabilidad}{5}{subsection.6.4}\protected@file@percent }
-\newlabel{subsec:linealidad}{{6.4}{5}{Saturación, compresión y estabilidad}{subsection.6.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Adaptación de impedancias}{5}{subsection.6.5}\protected@file@percent }
-\newlabel{subsec:adaptacion}{{6.5}{5}{Adaptación de impedancias}{subsection.6.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.6}Diseño de filtros}{5}{subsection.6.6}\protected@file@percent }
-\newlabel{subsec:diseno-filtros}{{6.6}{5}{Diseño de filtros}{subsection.6.6}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {7}Modelado y simulación}{6}{section.7}\protected@file@percent }
-\newlabel{sec:modelado-simulacion}{{7}{6}{Modelado y simulación}{section.7}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Modelos ideales}{6}{subsection.7.1}\protected@file@percent }
-\newlabel{subsec:modelos-ideales}{{7.1}{6}{Modelos ideales}{subsection.7.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Modelos circuitales BVD y mBVD}{6}{subsection.7.2}\protected@file@percent }
-\newlabel{subsec:modelos-bvd}{{7.2}{6}{Modelos circuitales BVD y mBVD}{subsection.7.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Parámetros S y archivos Touchstone}{6}{subsection.7.3}\protected@file@percent }
-\newlabel{subsec:parametros-s}{{7.3}{6}{Parámetros S y archivos Touchstone}{subsection.7.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Simulaciones}{6}{subsection.7.4}\protected@file@percent }
-\newlabel{subsec:simulaciones}{{7.4}{6}{Simulaciones}{subsection.7.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.5}Comparación de modelos}{6}{subsection.7.5}\protected@file@percent }
-\newlabel{subsec:comparacion-modelos}{{7.5}{6}{Comparación de modelos}{subsection.7.5}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8}Implementación}{6}{section.8}\protected@file@percent }
-\newlabel{sec:implementacion}{{8}{6}{Implementación}{section.8}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Cadena RF}{6}{subsection.8.1}\protected@file@percent }
-\newlabel{subsec:cadena-rf}{{8.1}{6}{Cadena RF}{subsection.8.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Detector logarítmico AD8313}{6}{subsection.8.2}\protected@file@percent }
-\newlabel{subsec:ad8313}{{8.2}{6}{Detector logarítmico AD8313}{subsection.8.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}Filtrado de banda base}{6}{subsection.8.3}\protected@file@percent }
-\newlabel{subsec:filtro-banda-base}{{8.3}{6}{Filtrado de banda base}{subsection.8.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.4}Comparador MCP6566 y salida digital}{6}{subsection.8.4}\protected@file@percent }
-\newlabel{subsec:mcp6566}{{8.4}{6}{Comparador MCP6566 y salida digital}{subsection.8.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {8.5}Circuito resultante}{6}{subsection.8.5}\protected@file@percent }
-\newlabel{subsec:circuito-resultante}{{8.5}{6}{Circuito resultante}{subsection.8.5}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {9}Verificación y resultados}{7}{section.9}\protected@file@percent }
-\newlabel{sec:verificacion-resultados}{{9}{7}{Verificación y resultados}{section.9}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {9.1}Plan de verificación}{7}{subsection.9.1}\protected@file@percent }
-\newlabel{subsec:plan-verificacion}{{9.1}{7}{Plan de verificación}{subsection.9.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {9.2}Resultados analíticos}{7}{subsection.9.2}\protected@file@percent }
-\newlabel{subsec:resultados-analiticos}{{9.2}{7}{Resultados analíticos}{subsection.9.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {9.3}Resultados de simulación}{7}{subsection.9.3}\protected@file@percent }
-\newlabel{subsec:resultados-simulacion}{{9.3}{7}{Resultados de simulación}{subsection.9.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {9.4}Resultados experimentales}{7}{subsection.9.4}\protected@file@percent }
-\newlabel{subsec:resultados-experimentales}{{9.4}{7}{Resultados experimentales}{subsection.9.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {9.5}Comparación con los requisitos}{7}{subsection.9.5}\protected@file@percent }
-\newlabel{subsec:comparacion-requisitos}{{9.5}{7}{Comparación con los requisitos}{subsection.9.5}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {10}Conclusiones y trabajo pendiente}{7}{section.10}\protected@file@percent }
-\newlabel{sec:conclusiones}{{10}{7}{Conclusiones y trabajo pendiente}{section.10}{}}
-\newlabel{sec:referencias}{{10}{7}{Referencias}{section*.2}{}}
+\newlabel{tab:caracteristicas-ad8313}{{1}{5}{Características principales del AD8313 relevantes para el diseño}{table.caption.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Principio de funcionamiento del AD8313}{6}{subsection.5.4}\protected@file@percent }
+\newlabel{subsec:funcionamiento-ad8313}{{5.4}{6}{Principio de funcionamiento del AD8313}{subsection.5.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Característica potencia--tensión}{6}{subsection.5.5}\protected@file@percent }
+\newlabel{subsec:transferencia-ad8313}{{5.5}{6}{Característica potencia--tensión}{subsection.5.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}Entrada de radiofrecuencia}{6}{subsection.5.6}\protected@file@percent }
+\newlabel{subsec:entrada-rf-ad8313}{{5.6}{6}{Entrada de radiofrecuencia}{subsection.5.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.7}Respuesta temporal}{6}{subsection.5.7}\protected@file@percent }
+\newlabel{subsec:respuesta-temporal-ad8313}{{5.7}{6}{Respuesta temporal}{subsection.5.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.8}Salida y acondicionamiento}{6}{subsection.5.8}\protected@file@percent }
+\newlabel{subsec:salida-ad8313}{{5.8}{6}{Salida y acondicionamiento}{subsection.5.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.9}Rango de operación adoptado}{6}{subsection.5.9}\protected@file@percent }
+\newlabel{subsec:rango-operacion-ad8313}{{5.9}{6}{Rango de operación adoptado}{subsection.5.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.10}Requisitos derivados para la cadena de entrada}{6}{subsection.5.10}\protected@file@percent }
+\newlabel{subsec:requisitos-derivados-rf}{{5.10}{6}{Requisitos derivados para la cadena de entrada}{subsection.5.10}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Requisitos derivados para la interfaz de entrada del AD8313.}}{6}{table.caption.2}\protected@file@percent }
+\newlabel{tab:requisitos-entrada-ad8313}{{2}{6}{Requisitos derivados para la interfaz de entrada del AD8313}{table.caption.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.11}Limitaciones y aspectos a verificar}{6}{subsection.5.11}\protected@file@percent }
+\newlabel{subsec:limitaciones-ad8313}{{5.11}{6}{Limitaciones y aspectos a verificar}{subsection.5.11}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Diseño de la cadena RF}{6}{section.6}\protected@file@percent }
+\newlabel{sec:diseno-cadena-rf}{{6}{6}{Diseño de la cadena RF}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Requisitos derivados}{6}{subsection.6.1}\protected@file@percent }
+\newlabel{subsec:requisitos-cadena-rf}{{6.1}{6}{Requisitos derivados}{subsection.6.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Presupuesto de ganancia}{6}{subsection.6.2}\protected@file@percent }
+\newlabel{subsec:presupuesto-ganancia}{{6.2}{6}{Presupuesto de ganancia}{subsection.6.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Figura de ruido y sensibilidad}{6}{subsection.6.3}\protected@file@percent }
+\newlabel{subsec:figura-ruido}{{6.3}{6}{Figura de ruido y sensibilidad}{subsection.6.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Etapas de amplificación}{6}{subsection.6.4}\protected@file@percent }
+\newlabel{subsec:etapas-amplificacion-rf}{{6.4}{6}{Etapas de amplificación}{subsection.6.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Filtrado RF}{6}{subsection.6.5}\protected@file@percent }
+\newlabel{subsec:diseno-filtros-rf}{{6.5}{6}{Filtrado RF}{subsection.6.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.6}Adaptación de impedancias}{7}{subsection.6.6}\protected@file@percent }
+\newlabel{subsec:adaptacion-rf}{{6.6}{7}{Adaptación de impedancias}{subsection.6.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.7}Saturación, compresión y estabilidad}{7}{subsection.6.7}\protected@file@percent }
+\newlabel{subsec:linealidad-rf}{{6.7}{7}{Saturación, compresión y estabilidad}{subsection.6.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.8}Implementación de radiofrecuencia}{7}{subsection.6.8}\protected@file@percent }
+\newlabel{subsec:implementacion-rf}{{6.8}{7}{Implementación de radiofrecuencia}{subsection.6.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Demodulación y acondicionamiento}{7}{section.7}\protected@file@percent }
+\newlabel{sec:demodulacion-acondicionamiento}{{7}{7}{Demodulación y acondicionamiento}{section.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Salida del detector}{7}{subsection.7.1}\protected@file@percent }
+\newlabel{subsec:salida-detector}{{7.1}{7}{Salida del detector}{subsection.7.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Filtrado en banda base}{7}{subsection.7.2}\protected@file@percent }
+\newlabel{subsec:filtro-banda-base}{{7.2}{7}{Filtrado en banda base}{subsection.7.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}Comparador MCP6566}{7}{subsection.7.3}\protected@file@percent }
+\newlabel{subsec:mcp6566}{{7.3}{7}{Comparador MCP6566}{subsection.7.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Generación de la señal digital}{7}{subsection.7.4}\protected@file@percent }
+\newlabel{subsec:generacion-senal-digital}{{7.4}{7}{Generación de la señal digital}{subsection.7.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.5}Circuito de acondicionamiento resultante}{7}{subsection.7.5}\protected@file@percent }
+\newlabel{subsec:circuito-acondicionamiento}{{7.5}{7}{Circuito de acondicionamiento resultante}{subsection.7.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Simulación y verificación}{7}{section.8}\protected@file@percent }
+\newlabel{sec:simulacion-verificacion}{{8}{7}{Simulación y verificación}{section.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Estrategia de modelado}{7}{subsection.8.1}\protected@file@percent }
+\newlabel{subsec:estrategia-modelado}{{8.1}{7}{Estrategia de modelado}{subsection.8.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Modelos de la cadena RF}{7}{subsection.8.2}\protected@file@percent }
+\newlabel{subsec:modelos-cadena-rf}{{8.2}{7}{Modelos de la cadena RF}{subsection.8.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}Modelos de demodulación y banda base}{8}{subsection.8.3}\protected@file@percent }
+\newlabel{subsec:modelos-demodulacion}{{8.3}{8}{Modelos de demodulación y banda base}{subsection.8.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.4}Simulaciones en frecuencia y tiempo}{8}{subsection.8.4}\protected@file@percent }
+\newlabel{subsec:simulaciones}{{8.4}{8}{Simulaciones en frecuencia y tiempo}{subsection.8.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.5}Plan de verificación}{8}{subsection.8.5}\protected@file@percent }
+\newlabel{subsec:plan-verificacion}{{8.5}{8}{Plan de verificación}{subsection.8.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.6}Resultados y comparación}{8}{subsection.8.6}\protected@file@percent }
+\newlabel{subsec:resultados-comparacion}{{8.6}{8}{Resultados y comparación}{subsection.8.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.7}Trabajo pendiente}{8}{subsection.8.7}\protected@file@percent }
+\newlabel{subsec:trabajo-pendiente}{{8.7}{8}{Trabajo pendiente}{subsection.8.7}{}}
+\newlabel{sec:referencias}{{8.7}{8}{Referencias}{section*.3}{}}
 \abx@aux@read@bbl@mdfivesum{D41D8CD98F00B204E9800998ECF8427E}
-\gdef \@abspage@last{7}
+\gdef \@abspage@last{8}

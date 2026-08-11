@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.7.25)  10 AUG 2026 20:39
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.7.25)  10 AUG 2026 21:07
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1275,22 +1275,15 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/fonts
 /enc/dvips/lm/lm-ec.enc}{/usr/share/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}]) 
-(./sections/02-fundamentos-adsb.tex [2]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\leavevmode@ifvmode' on input line 51.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 1.82538pt
-(hyperref)                removed on input line 51.
-
-) (./sections/03-condiciones-operacion.tex [3{/usr/share/texmf-dist/fonts/enc/d
-vips/lm/lm-mathit.enc}]) (./sections/04-requisitos-especificaciones.tex)
-(./sections/05-arquitectura-receptor.tex) (./sections/06-diseno-analitico.tex
-[4]) (./sections/07-modelado-y-simulacion.tex [5]
+(./sections/02-fundamentos-adsb.tex [2])
+(./sections/03-condiciones-operacion.tex [3{/usr/share/texmf-dist/fonts/enc/dvi
+ps/lm/lm-mathit.enc}]) (./sections/04-arquitectura-conceptual.tex)
+(./sections/05-seleccion-caracterizacion-detector.tex [4] [5])
+(./sections/06-diseno-cadena-rf.tex [6])
+(./sections/07-demodulacion-acondicionamiento.tex)
+(./sections/08-simulacion-verificacion.tex
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
-9.
+3.
 
 (/usr/share/texmf-dist/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -1299,37 +1292,35 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-)
-(./sections/08-implementacion.tex) (./sections/09-verificacion-y-resultados.tex
-[6]) (./sections/10-conclusiones.tex) [7] (./main.aux)
+ [7]) [8] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: DF92060DAC6C9A83EB5CA1721D159243;7970.
+(rerunfilecheck)             Checksum: 5CF87E83FB373F932E140D5EC6D59D3E;11364.
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 35979 strings out of 469515
- 675593 string characters out of 5470807
- 1561571 words of memory out of 5000000
- 63826 multiletter control sequences out of 15000+600000
- 701023 words of font info for 187 fonts, out of 8000000 for 9000
+ 35856 strings out of 469515
+ 673208 string characters out of 5470807
+ 1564588 words of memory out of 5000000
+ 63708 multiletter control sequences out of 15000+600000
+ 700304 words of font info for 179 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 89i,8n,97p,1197b,1717s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 89i,12n,97p,1197b,1717s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf-dis
 t/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf-dist/fonts/type1/public/lm
 /lmmi10.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/share/
 texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf-dist/fonts/type1/p
 ublic/lm/lmr17.pfb></usr/share/texmf-dist/fonts/type1/public/lm/lmri10.pfb></us
 r/share/texmf-dist/fonts/type1/public/lm/lmtt10.pfb>
-Output written on main.pdf (7 pages, 215482 bytes).
+Output written on main.pdf (8 pages, 216109 bytes).
 PDF statistics:
- 288 PDF objects out of 1000 (max. 8388607)
- 257 compressed objects within 3 object streams
- 54 named destinations out of 1000 (max. 500000)
- 37741 words of extra memory for PDF output out of 42996 (max. 10000000)
+ 356 PDF objects out of 1000 (max. 8388607)
+ 323 compressed objects within 4 object streams
+ 71 named destinations out of 1000 (max. 500000)
+ 37861 words of extra memory for PDF output out of 42996 (max. 10000000)
 
