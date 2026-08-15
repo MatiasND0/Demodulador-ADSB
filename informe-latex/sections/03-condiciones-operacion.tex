@@ -1,28 +1,422 @@
 \section{Condiciones de operación}
 \label{sec:condiciones-operacion}
 
+Las condiciones de operación establecen el entorno geométrico y
+radioeléctrico utilizado para dimensionar el receptor ADS--B embarcado.
+Los parámetros procedentes de normas, recomendaciones o bibliografía se
+referencian explícitamente, mientras que los valores propios de la misión se
+identifican como condiciones de diseño del proyecto BEAM--TTM.
+
 \subsection{Entorno orbital}
 \label{subsec:entorno-orbital}
 
-\TBD{} Definir la órbita de referencia, la altitud, la actitud de la plataforma
-y las condiciones ambientales relevantes para el receptor.
+El receptor se diseña para operar a bordo de un CubeSat en órbita terrestre
+baja. Para el análisis se adopta como condición nominal de misión una órbita
+aproximadamente circular a una altitud de
+
+\begin{equation}
+    h_s = \SI{530}{\kilo\meter}.
+\end{equation}
+
+Esta altitud constituye una condición de diseño de la misión BEAM--TTM y no
+un valor impuesto por el sistema ADS--B.
+
+Para los cálculos orbitales se adopta un radio terrestre medio
+
+\begin{equation}
+    R_E \simeq \SI{6371}{\kilo\meter}.
+\end{equation}
+
+El radio orbital resulta entonces
+
+\begin{equation}
+    r_s = R_E + h_s
+        = \SI{6901}{\kilo\meter}.
+\end{equation}
+
+Siguiendo las relaciones de mecánica orbital utilizadas habitualmente para
+órbitas circulares \cite{smad1999}, la velocidad puede aproximarse mediante
+
+\begin{equation}
+    v_s = \sqrt{\frac{\mu_E}{r_s}},
+\end{equation}
+
+donde $\mu_E$ es el parámetro gravitacional terrestre. Para la órbita
+adoptada se obtiene aproximadamente
+
+\begin{equation}
+    v_s \simeq \SI{7.60}{\kilo\meter\per\second}.
+\end{equation}
+
+El período orbital correspondiente es aproximadamente
+
+\begin{equation}
+    T \simeq \SI{95.1}{\minute}.
+\end{equation}
+
+Durante la operación nominal del payload ADS--B se considera una actitud
+estabilizada con la cara que contiene la antena receptora orientada hacia
+nadir. El eje de máxima radiación de la antena se encuentra, por lo tanto,
+aproximadamente alineado con la dirección local hacia la Tierra.
+
+Se define $\theta=0^\circ$ para una aeronave situada sobre el eje de
+boresight de la antena y valores crecientes de $\theta$ para posiciones
+progresivamente alejadas del punto subsatelital.
+
+Debido al movimiento relativo entre el satélite y las aeronaves se produce
+un desplazamiento Doppler. Una estimación conservadora del máximo
+desplazamiento puede obtenerse mediante
+
+\begin{equation}
+    |\Delta f_D|
+    \simeq
+    \frac{v_r}{c}f_0,
+\end{equation}
+
+donde $v_r$ es la componente radial de la velocidad relativa, $c$ es la
+velocidad de la luz y
+
+\begin{equation}
+    f_0 = \SI{1090}{\mega\hertz}.
+\end{equation}
+
+Tomando la velocidad orbital como límite superior conservador para $v_r$,
+
+\begin{equation}
+    |\Delta f_D| \lesssim \SI{27.6}{\kilo\hertz}.
+\end{equation}
+
+Por este motivo se adopta para el diseño de la cadena RF una envolvente de
+
+\begin{equation}
+    \boxed{|\Delta f_D| \leq \SI{30}{\kilo\hertz}}.
+\end{equation}
+
+Este desplazamiento resulta reducido frente al ancho de banda de varios
+megahercios requerido para preservar las transmisiones pulsadas de 1090ES.
 
 \subsection{Geometría de recepción}
 \label{subsec:geometria-recepcion}
 
-\TBD{} Describir la distancia inclinada, los ángulos de observación, la
-cobertura y la relación entre la orientación de las antenas de la aeronave y de
-la plataforma orbital.
+Como caso nominal se considera una aeronave en vuelo a
+
+\begin{equation}
+    h_a = \SI{10}{\kilo\meter},
+\end{equation}
+
+utilizándose el intervalo
+
+\begin{equation}
+    0 \leq h_a \leq \SI{12}{\kilo\meter}
+\end{equation}
+
+como envolvente geométrica para los análisis preliminares.
+
+La metodología general para definir la geometría de un enlace satelital,
+incluyendo posición, distancia de enlace y ganancias asociadas, se encuentra
+descrita tanto en la literatura de diseño de enlaces satelitales
+\cite{hernandez2010} como en textos de diseño de misión espacial
+\cite{smad1999}.
+
+Para una aeronave ubicada aproximadamente en el nadir del satélite, la
+distancia inclinada mínima puede aproximarse por
+
+\begin{equation}
+    d_{\min}=h_s-h_a.
+\end{equation}
+
+Con los valores nominales adoptados,
+
+\begin{equation}
+    d_{\min}
+    =
+    \SI{530}{\kilo\meter}
+    -
+    \SI{10}{\kilo\meter}
+    =
+    \boxed{\SI{520}{\kilo\meter}}.
+\end{equation}
+
+Esta condición representa aproximadamente el enlace geométricamente más
+favorable.
+
+La antena patch actualmente utilizada como referencia de diseño presenta una
+ganancia máxima simulada de aproximadamente
+
+\begin{equation}
+    G_{RX,\max}\simeq\SI{4.62}{\decibel isotropic}
+\end{equation}
+
+y un ancho de haz a media potencia
+
+\begin{equation}
+    HPBW\simeq102.6^\circ.
+\end{equation}
+
+Estos valores proceden del modelo electromagnético de la antena del proyecto
+y deberán ser sustituidos por resultados experimentales una vez realizada su
+caracterización.
+
+El semiángulo correspondiente al punto de $-3$ dB es
+
+\begin{equation}
+    \theta_{3\mathrm{dB}}
+    =
+    \frac{HPBW}{2}
+    \simeq51.3^\circ.
+\end{equation}
+
+La cobertura efectiva del receptor no debe identificarse únicamente con
+esta geometría. Una aeronave puede encontrarse dentro de la línea de vista y,
+sin embargo, presentar un nivel recibido inferior al necesario para su
+detección debido a la combinación de distancia inclinada, patrón de
+radiación, potencia transmitida y pérdidas del enlace.
+
+Por ello se distingue entre la \emph{visibilidad geométrica} y la
+\emph{cobertura radioeléctrica efectiva}.
 
 \subsection{Atenuación y niveles esperados}
 \label{subsec:atenuacion-niveles}
 
-\TBD{} Incorporar la atenuación de espacio libre, las ganancias y pérdidas del
-enlace y el rango esperado de potencia en la entrada del receptor.
+El presupuesto de enlace se desarrolla siguiendo la metodología general de
+un enlace satelital presentada por Hernández, Corredor y Pedraza
+\cite{hernandez2010}. La potencia recibida puede expresarse como
+
+\begin{equation}
+    P_{RX}
+    =
+    P_{TX}
+    +
+    G_{TX}
+    +
+    G_{RX}
+    -
+    L_{FS}
+    -
+    L_{\mathrm{atm}}
+    -
+    L_{\mathrm{pol}}
+    -
+    L_{\mathrm{impl}}
+    -
+    L_{\mathrm{otras}},
+    \label{eq:link-budget-general}
+\end{equation}
+
+donde todas las ganancias y pérdidas se expresan en unidades logarítmicas.
+
+La pérdida básica de propagación en espacio libre se calcula según la
+Recomendación ITU--R P.525-5 \cite{itu_p525_5}. Para frecuencia expresada en
+MHz y distancia en km,
+
+\begin{equation}
+    L_{FS}[\mathrm{dB}]
+    =
+    32.44
+    +
+    20\log_{10}(f_{\mathrm{MHz}})
+    +
+    20\log_{10}(d_{\mathrm{km}}).
+    \label{eq:fspl}
+\end{equation}
+
+Para la frecuencia de operación
+
+\begin{equation}
+    f=\SI{1090}{\mega\hertz}
+\end{equation}
+
+y una aeronave situada aproximadamente en nadir a una distancia de
+\SI{520}{\kilo\meter}, resulta
+
+\begin{equation}
+    L_{FS}
+    =
+    32.44
+    +
+    20\log_{10}(1090)
+    +
+    20\log_{10}(520),
+\end{equation}
+
+de donde se obtiene aproximadamente
+
+\begin{equation}
+    \boxed{L_{FS}\simeq\SI{147.5}{\decibel}}.
+\end{equation}
+
+La atenuación producida por oxígeno y vapor de agua puede calcularse mediante
+la Recomendación ITU--R P.676-13 \cite{itu_p676_13}. Debido a que la
+frecuencia de trabajo es de sólo \SI{1.09}{\giga\hertz}, esta contribución
+deberá evaluarse separadamente pero no se incorpora dentro de la pérdida de
+espacio libre de la ecuación \ref{eq:fspl}.
+
+Como condición de referencia para el transmisor se adopta una potencia pico
+
+\begin{equation}
+    P_{TX}=\SI{57}{\dBm}.
+\end{equation}
+
+En unidades lineales,
+
+\begin{equation}
+    P_{TX}[\mathrm{W}]
+    =
+    10^{\frac{P_{TX}[\mathrm{dBm}]-30}{10}},
+\end{equation}
+
+por lo que
+
+\begin{equation}
+    P_{TX}
+    =
+    10^{\frac{57-30}{10}}
+    \simeq
+    \boxed{\SI{501}{\watt}}.
+\end{equation}
+
+Por lo tanto, el valor utilizado habitualmente como referencia de
+\SI{500}{\watt} corresponde aproximadamente a \SI{57}{\dBm}. El Reporte
+ITU--R M.2205 caracteriza las emisiones ADS--B Extended Squitter en
+\SI{1090}{\mega\hertz} empleando una potencia de referencia de
+\SI{57}{\dBm} \cite{itu_m2205}.
+
+Las características de los transpondedores Mode S y su operación sobre
+\SI{1090}{\mega\hertz} se encuentran además definidas por la familia de
+normas FAA TSO--C112 y RTCA DO--181 \cite{faa_tso_c112,rtca_do181}.
+Para ADS--B Extended Squitter específicamente, las MOPS correspondientes
+pertenecen a la familia RTCA DO--260 y a los TSO FAA C166
+\cite{rtca_do260b,faa_tso_c166c}.
+
+Para obtener una primera estimación de potencia recibida en nadir se adopta,
+como hipótesis conservadora inicial,
+
+\begin{equation}
+    G_{TX}=0~\mathrm{dBi}
+\end{equation}
+
+en la dirección aeronave--satélite y la ganancia máxima simulada de la patch
+
+\begin{equation}
+    G_{RX}=4.62~\mathrm{dBi}.
+\end{equation}
+
+Adicionalmente se mantiene inicialmente un margen agregado de pérdidas de
+
+\begin{equation}
+    L_{\mathrm{add}}=\SI{6}{\decibel},
+\end{equation}
+
+que representa pérdidas no completamente caracterizadas de polarización,
+orientación, implementación y margen de diseño. Este valor constituye una
+\textbf{hipótesis interna de BEAM--TTM} y no procede de las normas citadas.
+Las contribuciones deberán separarse a medida que se disponga de modelos y
+mediciones más precisas.
+
+Para el caso nominal en nadir,
+
+\begin{align}
+    P_{RX}
+    &=
+    57
+    +0
+    +4.62
+    -147.5
+    -6
+    \\
+    &\simeq
+    \boxed{-91.9~\mathrm{dBm}}.
+\end{align}
+
+Por lo tanto se adopta aproximadamente
+
+\begin{equation}
+    \boxed{P_{RX,\mathrm{nom}}\simeq-92~\mathrm{dBm}}
+\end{equation}
+
+como nivel nominal de referencia para una transmisión de aproximadamente
+\SI{500}{\watt} y geometría favorable.
+
+Para contemplar transmisores de menor potencia efectiva, aeronaves
+observadas fuera del eje de máxima ganancia, pérdidas adicionales y mayores
+distancias inclinadas, se adopta como límite inferior para el dimensionado
+del front-end
+
+\begin{equation}
+    \boxed{P_{RX,\min}=-110~\mathrm{dBm}}.
+\end{equation}
+
+En consecuencia, la cadena RF se analizará inicialmente para señales
+deseadas comprendidas aproximadamente dentro del intervalo
+
+\begin{equation}
+    \boxed{-110~\mathrm{dBm}
+    \leq
+    P_{\mathrm{antena}}
+    \leq
+    -90~\mathrm{dBm}}.
+\end{equation}
+
+El límite de \SI{-110}{\dBm} constituye una especificación interna de diseño
+y deberá verificarse posteriormente mediante el presupuesto de ruido,
+simulación y ensayo del receptor.
 
 \subsection{Interferencias y recepción simultánea}
 \label{subsec:interferencias-simultaneidad}
 
-\TBD{} Caracterizar las señales fuera de banda, la superposición de
-transmisiones de múltiples aeronaves y los casos que puedan condicionar la
-selectividad o el margen de linealidad.
+El entorno radioeléctrico de \SI{1090}{\mega\hertz} no contiene únicamente
+mensajes ADS--B. Los sistemas ATCRBS/Mode S emplean transmisiones de respuesta
+en torno a \SI{1090}{\mega\hertz}, mientras que las interrogaciones asociadas
+a Mode S y otros sistemas de vigilancia se realizan en
+\SI{1030}{\mega\hertz} \cite{faa_tso_c112,rtca_do181,itu_m2205}.
+
+Por lo tanto existen dos clases de señales que deben considerarse.
+
+Las emisiones situadas directamente en \SI{1090}{\mega\hertz} se encuentran
+dentro de la banda de paso del receptor y no pueden eliminarse mediante un
+filtro SAW centrado en la misma frecuencia. La discriminación entre
+transmisiones ADS--B y otras señales Mode S deberá realizarse posteriormente
+a partir de sus características temporales y del procesamiento digital.
+
+En cambio, una señal en \SI{1030}{\mega\hertz} presenta respecto de la
+portadora de interés una separación
+
+\begin{equation}
+    \Delta f
+    =
+    1090-1030
+    =
+    \boxed{\SI{60}{\mega\hertz}},
+\end{equation}
+
+por lo que el rechazo en esta frecuencia constituye un parámetro relevante
+para la selección de los filtros RF.
+
+Una plataforma en LEO puede presentar línea de vista simultánea con una gran
+cantidad de aeronaves. En consecuencia, además de señales débiles debe
+considerarse la posibilidad de superposición temporal de transmisiones.
+
+Para las simulaciones de carga se adopta inicialmente una población máxima
+de referencia de
+
+\begin{equation}
+    N_{\mathrm{aircraft}}=400,
+\end{equation}
+
+valor que constituye una condición interna de diseño del sistema y no un
+límite impuesto por la normativa ADS--B.
+
+Cuando dos o más transmisiones coinciden parcial o totalmente pueden
+producirse superposición de pulsos, captura de la señal de mayor potencia,
+distorsión de la envolvente o pérdida del mensaje.
+
+El front-end analógico no tiene como requisito separar señales totalmente
+coincidentes en tiempo y frecuencia. Sin embargo, deberá mantener suficiente
+linealidad y tiempo de recuperación para evitar que señales intensas o
+colisiones breves produzcan una saturación prolongada de la cadena.
+
+La linealidad de las etapas de amplificación se evaluará posteriormente a
+partir de parámetros tales como ganancia, figura de ruido, $P_{1\mathrm{dB}}$
+y OIP3. Para el LNA BLB01 estos parámetros se obtendrán directamente de la
+hoja de datos del fabricante \cite{berex_blb01}, evitando extrapolar valores
+no especificados por BeRex para \SI{1090}{\mega\hertz}.
