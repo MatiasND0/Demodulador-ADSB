@@ -1,0 +1,291 @@
+\section{Selección y caracterización del detector}
+\label{sec:seleccion-detector}
+
+% Esta sección establece el componente utilizado para realizar la detección de
+% la señal RF y analiza las condiciones que su selección impone sobre el resto
+% de la cadena de recepción.
+%
+% A partir de las características del detector se derivarán posteriormente los
+% requisitos de ganancia, filtrado y adaptación de las etapas RF precedentes,
+% así como los requisitos del filtrado y acondicionamiento en banda base.
+
+\subsection{Función del detector dentro del receptor}
+\label{subsec:funcion-detector}
+
+% Explicar qué función cumple el detector dentro de la arquitectura general.
+%
+% La entrada de esta etapa es una señal RF amplificada y filtrada alrededor de
+% 1090 MHz.
+%
+% La salida debe ser una señal analógica cuya amplitud represente el nivel de
+% potencia instantáneo recibido y permita recuperar posteriormente la envolvente
+% temporal de los pulsos ADS--B.
+%
+% Explicar por qué no se pretende realizar una conversión de frecuencia
+% convencional mediante mezclador + oscilador local, sino utilizar un detector
+% de potencia/envolvente.
+%
+% Relacionar esta elección con:
+% - simplicidad de la arquitectura;
+% - ausencia de LO;
+% - consumo;
+% - tamaño;
+% - posibilidad de detectar un amplio rango de potencia;
+% - naturaleza pulsada de ADS--B.
+
+\subsection{Criterios de selección}
+\label{subsec:criterios-seleccion-detector}
+
+% Definir qué características debe poseer el detector para resultar adecuado.
+%
+% Como mínimo considerar:
+%
+% - frecuencia de operación compatible con 1090 MHz;
+% - rango dinámico de entrada;
+% - sensibilidad;
+% - velocidad de respuesta;
+% - capacidad para seguir pulsos ADS--B;
+% - relación conocida entre potencia de entrada y tensión de salida;
+% - consumo;
+% - tensión de alimentación;
+% - disponibilidad comercial;
+% - encapsulado;
+% - simplicidad de integración;
+% - rango térmico;
+% - comportamiento frente al entorno previsto;
+% - disponibilidad de documentación/modelos.
+%
+% Estos criterios deben funcionar posteriormente como base para justificar la
+% elección del AD8313 frente a otras alternativas.
+
+\subsection{Selección del AD8313}
+\label{subsec:seleccion-ad8313}
+
+% Presentar formalmente la selección del AD8313.
+%
+% Incluir:
+% - fabricante;
+% - tipo de dispositivo;
+% - rango de frecuencia;
+% - principio de funcionamiento;
+% - rango dinámico;
+% - pendiente logarítmica;
+% - tensión de alimentación;
+% - consumo;
+% - tiempo de respuesta;
+% - encapsulado;
+% - rango de temperatura.
+%
+% No limitarse a enumerar características: explicar por qué cada una resulta
+% relevante para este desarrollo.
+
+\begin{table}[ht]
+	\centering
+	\caption{Características principales del AD8313 relevantes para el diseño.}
+	\label{tab:caracteristicas-ad8313}
+	\begin{tabularx}{\textwidth}{@{}lYY@{}}
+		\toprule
+		Parámetro & Valor & Relevancia para el diseño \\
+		\midrule
+		Rango de frecuencia & \TBC{} & Compatibilidad con \SI{1090}{\mega\hertz} \\
+		Rango de entrada & \TBC{} & Determina la ganancia RF requerida \\
+		Pendiente logarítmica & \TBC{} & Relaciona potencia RF y tensión de salida \\
+		Intercepto & \TBC{} & Determina la transferencia potencia--tensión \\
+		Tiempo de respuesta & \TBC{} & Preservación de pulsos ADS--B \\
+		Ancho de banda de salida & \TBC{} & Condiciona la respuesta temporal \\
+		Alimentación & \TBC{} & Compatibilidad con el sistema eléctrico \\
+		Consumo & \TBC{} & Presupuesto de potencia \\
+		Temperatura de operación & \TBC{} & Compatibilidad ambiental \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\subsection{Principio de funcionamiento del AD8313}
+\label{subsec:funcionamiento-ad8313}
+
+% Describir brevemente el funcionamiento interno a nivel funcional.
+%
+% Explicar que el dispositivo implementa una detección logarítmica de la
+% amplitud/potencia RF y produce una tensión de salida aproximadamente lineal
+% respecto del nivel de entrada expresado en dB.
+%
+% No es necesario describir transistor por transistor.
+%
+% Introducir la relación aproximada:
+%
+% V_OUT = V_SLOPE (P_IN - P_INTERCEPT)
+%
+% donde:
+% - P_IN se expresa en dBm;
+% - V_SLOPE representa la pendiente del detector;
+% - P_INTERCEPT representa el intercepto equivalente.
+%
+% Esta ecuación será utilizada posteriormente para relacionar el nivel RF de
+% entrada con el nivel analógico obtenido a la salida.
+
+\subsection{Característica potencia--tensión}
+\label{subsec:transferencia-ad8313}
+
+% Analizar la curva de transferencia del detector.
+%
+% Incluir:
+% - rango aproximadamente lineal en escala logarítmica;
+% - pendiente;
+% - intercepto;
+% - error de conformidad logarítmica;
+% - saturación inferior y superior;
+% - dependencia con frecuencia;
+% - dependencia con temperatura si resulta significativa.
+%
+% Incluir eventualmente una figura proveniente del datasheet o una gráfica
+% reconstruida a partir de datos del fabricante.
+%
+% Utilizar esta sección para determinar qué rango de potencia conviene presentar
+% al AD8313.
+%
+% IMPORTANTE:
+% No imponer todavía que toda señal deba llegar exactamente a -40 dBm.
+% Determinar un rango de operación conveniente.
+
+\subsection{Entrada de radiofrecuencia}
+\label{subsec:entrada-rf-ad8313}
+
+% Analizar las características eléctricas de la entrada.
+%
+% Incluir:
+% - impedancia equivalente;
+% - componentes resistivos y capacitivos;
+% - comportamiento a 1090 MHz;
+% - necesidad de adaptación;
+% - alternativas recomendadas por el fabricante.
+%
+% La impedancia de entrada nominal puede representarse inicialmente como:
+%
+% 900 ohm || 1.1 pF
+%
+% y debe evaluarse específicamente a 1090 MHz.
+%
+% Esta subsección debe terminar estableciendo qué interfaz deberá entregar la
+% cadena RF anterior, por ejemplo:
+%
+% - entorno nominal de 50 ohm;
+% - red de adaptación;
+% - nivel de potencia admisible;
+% - pérdidas aceptables de la adaptación.
+
+\subsection{Respuesta temporal}
+\label{subsec:respuesta-temporal-ad8313}
+
+% Evaluar si el AD8313 puede seguir correctamente la envolvente temporal de una
+% señal ADS--B.
+%
+% Relacionar:
+% - tiempo de subida;
+% - tiempo de bajada;
+% - ancho de banda de salida;
+% - duración de los pulsos ADS--B.
+%
+% El objetivo es demostrar que la respuesta del detector no elimina ni
+% distorsiona de forma inadmisible la información temporal utilizada por la
+% modulación PPM.
+%
+% Esta sección debe servir posteriormente para establecer las condiciones del
+% LPF colocado a la salida.
+
+\subsection{Salida y acondicionamiento}
+\label{subsec:salida-ad8313}
+
+% Describir las características de VOUT.
+%
+% Analizar:
+% - rango de tensión;
+% - impedancia/capacidad de carga;
+% - ancho de banda;
+% - respuesta frente a cargas capacitivas;
+% - necesidad de filtrado adicional.
+%
+% Presentar conceptualmente la interfaz:
+%
+% AD8313 -> LPF -> MCP6566
+%
+% Explicar que el AD8313 entrega una señal analógica proporcional al nivel RF,
+% mientras que el comparador posterior genera la representación digital.
+
+\subsection{Rango de operación adoptado}
+\label{subsec:rango-operacion-ad8313}
+
+% Definir, a partir de las características anteriores, el rango de potencia que
+% se adoptará como objetivo para la entrada del detector.
+%
+% Incluir:
+% - nivel mínimo deseado;
+% - nivel nominal;
+% - nivel máximo;
+% - margen hasta saturación;
+% - margen respecto del límite inferior útil.
+%
+% Estos valores deberán derivarse del datasheet y del comportamiento temporal
+% requerido.
+%
+% Este rango será utilizado posteriormente para calcular la ganancia necesaria
+% de la cadena:
+%
+% P_RX_antena -> G_RF -> P_IN_AD8313
+
+\subsection{Requisitos derivados para la cadena de entrada}
+\label{subsec:requisitos-derivados-rf}
+
+% Esta subsección constituye el enlace con el diseño de las etapas posteriores
+% del informe.
+%
+% A partir de la selección y caracterización del AD8313 deben establecerse los
+% requisitos que deberá cumplir la cadena RF precedente.
+
+\begin{table}[ht]
+	\centering
+	\caption{Requisitos derivados para la interfaz de entrada del AD8313.}
+	\label{tab:requisitos-entrada-ad8313}
+	\begin{tabularx}{\textwidth}{@{}lYY@{}}
+		\toprule
+		Parámetro & Requisito & Origen \\
+		\midrule
+		Frecuencia central & \SI{1090}{\mega\hertz} & Señal ADS--B \\
+		Impedancia de interfaz & \TBC{} & Entrada AD8313 \\
+		Potencia mínima & \TBC{} & Rango útil AD8313 \\
+		Potencia nominal & \TBC{} & Rango útil AD8313 \\
+		Potencia máxima & \TBC{} & Saturación AD8313 \\
+		Ancho de banda RF & \TBC{} & Señal ADS--B / respuesta temporal \\
+		Ganancia requerida & \TBC{} & Presupuesto de enlace y AD8313 \\
+		Figura de ruido & \TBC{} & Sensibilidad requerida \\
+		Rechazo fuera de banda & \TBC{} & Entorno RF \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+% Los valores de esta tabla serán utilizados posteriormente para dimensionar:
+%
+% - cantidad de etapas BLB01;
+% - ubicación de los filtros SAW;
+% - pérdida de inserción admisible;
+% - ancho de banda de los SAW;
+% - adaptación entre la cadena de 50 ohm y el AD8313;
+% - margen frente a saturación.
+
+\subsection{Limitaciones y aspectos a verificar}
+\label{subsec:limitaciones-ad8313}
+
+% Registrar las principales limitaciones o puntos todavía pendientes.
+%
+% Por ejemplo:
+%
+% - variación de la transferencia con frecuencia;
+% - variación con temperatura;
+% - error de conformidad logarítmica;
+% - sensibilidad real frente a pulsos ADS--B;
+% - respuesta con señales superpuestas;
+% - comportamiento frente a ruido;
+% - efecto de la red de adaptación;
+% - ausencia o limitaciones del modelo SPICE oficial;
+% - necesidad de validación experimental.
+%
+% Estos aspectos deben considerarse posteriormente en las simulaciones y ensayos.

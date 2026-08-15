@@ -1,0 +1,183 @@
+\section{Arquitectura conceptual del receptor}
+\label{sec:arquitectura-conceptual}
+
+A partir de las características de la señal ADS--B y de las condiciones de
+recepción desde una plataforma orbital, se define una arquitectura funcional
+capaz de captar señales en \SI{1090}{\mega\hertz}, acondicionarlas y convertirlas
+en una representación digital apta para su procesamiento posterior.
+
+En esta etapa se establece únicamente la función de cada bloque y la relación
+entre ellos. La selección de componentes, el dimensionamiento de las etapas y
+las redes de adaptación se desarrollan en secciones posteriores.
+
+\subsection{Diagrama de bloques}
+\label{subsec:diagrama-bloques}
+
+% Incorporar una figura con la arquitectura funcional general:
+%
+% Antena
+%   ->
+% Amplificación de bajo ruido
+%   ->
+% Filtrado RF
+%   ->
+% Amplificación
+%   ->
+% Filtrado RF
+%   ->
+% Adaptación
+%   ->
+% Detector
+%   ->
+% Filtrado de banda base
+%   ->
+% Comparador
+%   ->
+% Salida digital
+%
+% En esta figura no incluir valores ni números de parte.
+
+\subsection{Captación de la señal}
+\label{subsec:captacion-senal}
+
+% Explicar la función de la antena.
+%
+% La antena constituye la interfaz entre el campo electromagnético incidente
+% y la cadena eléctrica del receptor.
+%
+% Debe proporcionar:
+% - operación alrededor de 1090 MHz;
+% - cobertura compatible con la geometría orbital;
+% - polarización adecuada;
+% - transferencia eficiente hacia la cadena RF.
+%
+% No definir todavía la geometría o implementación concreta de la antena.
+
+\subsection{Amplificación de bajo ruido}
+\label{subsec:amplificacion-bajo-ruido}
+
+% Explicar por qué la primera etapa de amplificación es necesaria.
+%
+% Las señales recibidas desde órbita presentan niveles reducidos, por lo que
+% debe incorporarse una etapa de ganancia próxima a la antena.
+%
+% Su función principal es elevar el nivel de la señal minimizando la
+% degradación de la relación señal-ruido.
+%
+% Introducir conceptualmente que esta etapa tendrá influencia dominante sobre
+% la figura de ruido total del receptor.
+
+\subsection{Filtrado de radiofrecuencia}
+\label{subsec:filtrado-radiofrecuencia}
+
+% Explicar la necesidad de limitar el espectro recibido alrededor de la banda
+% de interés.
+%
+% El filtrado debe:
+% - reducir señales fuera de banda;
+% - limitar el ruido integrado;
+% - evitar saturación de etapas posteriores;
+% - preservar la forma temporal de las transmisiones ADS--B.
+%
+% No definir todavía tecnología, orden, aproximación ni componente.
+
+\subsection{Amplificación intermedia}
+\label{subsec:amplificacion-intermedia}
+
+% Explicar que, luego del primer filtrado, puede requerirse ganancia adicional
+% para llevar la señal al rango de operación del detector.
+%
+% La cantidad de ganancia necesaria será determinada posteriormente mediante
+% el presupuesto de enlace y las características del detector seleccionado.
+
+\subsection{Detección de la señal}
+\label{subsec:deteccion-senal}
+
+% Explicar funcionalmente la etapa de detección.
+%
+% Su objetivo es convertir la amplitud de la señal RF en una magnitud analógica
+% de menor frecuencia que represente su envolvente temporal.
+%
+% La etapa debe poseer:
+% - rango dinámico suficiente;
+% - respuesta temporal compatible con ADS--B;
+% - sensibilidad adecuada;
+% - comportamiento conocido frente al rango de potencias esperado.
+%
+% No introducir todavía el AD8313 en detalle; sólo indicar que posteriormente
+% se seleccionará y caracterizará el dispositivo utilizado para esta función.
+
+\subsection{Filtrado en banda base}
+\label{subsec:filtrado-banda-base-conceptual}
+
+% Explicar que la señal obtenida luego del detector contiene la envolvente
+% temporal de la transmisión.
+%
+% El filtrado posterior debe reducir ruido y componentes no deseadas sin
+% alterar significativamente la posición ni duración de los pulsos.
+%
+% Este filtro opera en banda base y debe distinguirse de los filtros RF
+% centrados en 1090 MHz.
+
+\subsection{Conversión a señal digital}
+\label{subsec:conversion-digital}
+
+% Explicar la función del comparador.
+%
+% La señal analógica acondicionada debe convertirse en niveles lógicos que
+% puedan ser procesados por la electrónica digital.
+%
+% Esta etapa debe preservar:
+% - posición temporal de los pulsos;
+% - tiempos de subida y bajada adecuados;
+% - niveles eléctricos compatibles con la etapa posterior.
+
+\subsection{Flujo de señal}
+\label{subsec:flujo-senal}
+
+% Resumir cómo evoluciona la señal a través del sistema:
+%
+% Señal electromagnética ADS--B
+%       ->
+% RF recibida
+%       ->
+% RF amplificada y filtrada
+%       ->
+% envolvente analógica
+%       ->
+% señal acondicionada
+%       ->
+% pulsos digitales
+%
+% Esta subsección puede incluir una segunda figura mostrando no sólo los
+% bloques, sino también la naturaleza de la señal en cada punto.
+
+\subsection{Interfaces funcionales}
+\label{subsec:interfaces-funcionales}
+
+% Definir de manera preliminar qué recibe y qué entrega cada bloque.
+%
+% Ejemplo:
+%
+% Antena:
+%   entrada  -> campo electromagnético
+%   salida   -> señal RF
+%
+% Cadena RF:
+%   entrada  -> señal RF débil
+%   salida   -> señal RF amplificada y filtrada
+%
+% Detector:
+%   entrada  -> señal RF
+%   salida   -> envolvente analógica
+%
+% Banda base:
+%   entrada  -> envolvente analógica
+%   salida   -> señal acondicionada
+%
+% Comparador:
+%   entrada  -> señal analógica
+%   salida   -> señal digital
+%
+% Las condiciones eléctricas cuantitativas de estas interfaces se determinarán
+% en las secciones de diseño correspondientes.
