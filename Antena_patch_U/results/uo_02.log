@@ -1,0 +1,101 @@
+openEMS - enabled the CPU engine (experimental)
+openEMS - fixed number of threads: 1
+ ---------------------------------------------------------------------- 
+ | openEMS 64bit -- version v0.37.0-100-g6890c3a
+ | (C) 2010-2026 Thorsten Liebig <thorsten.liebig@gmx.de>  GPL license
+ ---------------------------------------------------------------------- 
+	Used external libraries:
+		CSXCAD -- Version: v0.8.0-alpha1-12-g8fb6dd4
+		hdf5   -- Version: 1.14.5
+		          compiled against: HDF5 library version: 1.14.5
+		tinyxml -- compiled against: 2.6.2
+		fparser
+		boost  -- compiled against: 1_83
+		zlib   -- Version: 1.3.1
+		          compiled against: 1.3.1
+
+Create FDTD operator (CPU, cell runs + multi-threading, experimental)
+FDTD simulation size: 80x82x62 --> 406720 FDTD cells 
+FDTD timestep is: 8.19354e-13 s; Nyquist rate: 420 timesteps @1.45294e+09 Hz
+Excitation signal length is: 8227 timesteps (6.74083e-09s)
+Max. number of timesteps: 160000 ( --> 19.4482 * Excitation signal length)
+Create FDTD engine (CPU, cell runs + multi-threading, experimental)
+Setup time: 0.938596 s
+Running FDTD engine... this may take a while... grab a cup of coffee?!?
+[@        4s] Timestep:          630 || Speed:   61.4 MC/s (  151 TS/s) || Energy: ~7.67e-21 (- 0.00dB)
+[@        8s] Timestep:         1260 || Speed:   55.4 MC/s (  136 TS/s) || Energy: ~5.34e-18 (- 0.00dB)
+[@       13s] Timestep:         1995 || Speed:   71.1 MC/s (  175 TS/s) || Energy: ~4.99e-17 (- 0.00dB)
+[@       17s] Timestep:         2835 || Speed:   82.0 MC/s (  202 TS/s) || Energy: ~2.30e-15 (- 0.00dB)
+[@       21s] Timestep:         3675 || Speed:   79.4 MC/s (  195 TS/s) || Energy: ~1.78e-14 (- 0.00dB)
+[@       25s] Timestep:         4515 || Speed:   84.0 MC/s (  207 TS/s) || Energy: ~7.39e-14 (- 0.00dB)
+[@       29s] Timestep:         5355 || Speed:   81.4 MC/s (  200 TS/s) || Energy: ~2.08e-13 (- 0.00dB)
+[@       33s] Timestep:         6195 || Speed:   83.0 MC/s (  204 TS/s) || Energy: ~1.43e-13 (- 1.62dB)
+[@       38s] Timestep:         6930 || Speed:   66.9 MC/s (  164 TS/s) || Energy: ~1.28e-13 (- 2.09dB)
+[@       42s] Timestep:         7770 || Speed:   78.5 MC/s (  193 TS/s) || Energy: ~5.50e-14 (- 6.13dB)
+[@       47s] Timestep:         8505 || Speed:   66.5 MC/s (  164 TS/s) || Energy: ~1.84e-13 (- 0.89dB)
+[@       51s] Timestep:         9240 || Speed:   71.0 MC/s (  175 TS/s) || Energy: ~6.01e-14 (- 5.74dB)
+[@       55s] Timestep:        10080 || Speed:   77.6 MC/s (  191 TS/s) || Energy: ~6.41e-14 (- 5.46dB)
+[@     1m00s] Timestep:        11025 || Speed:   84.6 MC/s (  208 TS/s) || Energy: ~8.13e-14 (- 4.43dB)
+[@     1m04s] Timestep:        11655 || Speed:   61.9 MC/s (  152 TS/s) || Energy: ~7.35e-14 (- 4.87dB)
+[@     1m08s] Timestep:        12495 || Speed:   76.9 MC/s (  189 TS/s) || Energy: ~2.17e-14 (-10.16dB)
+[@     1m13s] Timestep:        13440 || Speed:   89.9 MC/s (  221 TS/s) || Energy: ~2.03e-14 (-10.45dB)
+[@     1m17s] Timestep:        14175 || Speed:   73.9 MC/s (  182 TS/s) || Energy: ~1.13e-14 (-12.98dB)
+[@     1m21s] Timestep:        15015 || Speed:   81.9 MC/s (  201 TS/s) || Energy: ~2.89e-14 (- 8.93dB)
+[@     1m26s] Timestep:        15645 || Speed:   55.2 MC/s (  136 TS/s) || Energy: ~2.59e-14 (- 9.40dB)
+[@     1m30s] Timestep:        16485 || Speed:   76.2 MC/s (  187 TS/s) || Energy: ~6.80e-15 (-15.20dB)
+[@     1m34s] Timestep:        17325 || Speed:   78.1 MC/s (  192 TS/s) || Energy: ~8.29e-15 (-14.34dB)
+[@     1m39s] Timestep:        17955 || Speed:   56.7 MC/s (  139 TS/s) || Energy: ~5.31e-15 (-16.28dB)
+[@     1m43s] Timestep:        18795 || Speed:   79.8 MC/s (  196 TS/s) || Energy: ~6.36e-15 (-15.49dB)
+[@     1m47s] Timestep:        19530 || Speed:   73.2 MC/s (  180 TS/s) || Energy: ~8.71e-15 (-14.13dB)
+[@     1m52s] Timestep:        20160 || Speed:   58.3 MC/s (  143 TS/s) || Energy: ~6.36e-15 (-15.49dB)
+[@     1m56s] Timestep:        20790 || Speed:   62.7 MC/s (  154 TS/s) || Energy: ~4.11e-15 (-17.39dB)
+[@     2m00s] Timestep:        21525 || Speed:   69.7 MC/s (  171 TS/s) || Energy: ~3.29e-15 (-18.36dB)
+[@     2m05s] Timestep:        22365 || Speed:   76.9 MC/s (  189 TS/s) || Energy: ~2.70e-15 (-19.22dB)
+[@     2m09s] Timestep:        22995 || Speed:   62.1 MC/s (  153 TS/s) || Energy: ~2.46e-15 (-19.61dB)
+[@     2m13s] Timestep:        23835 || Speed:   83.0 MC/s (  204 TS/s) || Energy: ~4.42e-16 (-27.07dB)
+[@     2m17s] Timestep:        24570 || Speed:   68.0 MC/s (  167 TS/s) || Energy: ~1.07e-15 (-23.24dB)
+[@     2m21s] Timestep:        25095 || Speed:   52.9 MC/s (  130 TS/s) || Energy: ~9.25e-16 (-23.87dB)
+[@     2m25s] Timestep:        25830 || Speed:   74.6 MC/s (  183 TS/s) || Energy: ~4.27e-16 (-27.23dB)
+[@     2m29s] Timestep:        26565 || Speed:   70.8 MC/s (  174 TS/s) || Energy: ~2.51e-16 (-29.54dB)
+[@     2m34s] Timestep:        27510 || Speed:   90.6 MC/s (  223 TS/s) || Energy: ~9.11e-16 (-23.94dB)
+[@     2m38s] Timestep:        28455 || Speed:   88.3 MC/s (  217 TS/s) || Energy: ~1.56e-16 (-31.60dB)
+[@     2m42s] Timestep:        29295 || Speed:   84.6 MC/s (  208 TS/s) || Energy: ~3.01e-16 (-28.74dB)
+[@     2m46s] Timestep:        30240 || Speed:   88.8 MC/s (  218 TS/s) || Energy: ~3.36e-16 (-28.26dB)
+[@     2m51s] Timestep:        31080 || Speed:   79.1 MC/s (  194 TS/s) || Energy: ~3.20e-17 (-38.48dB)
+[@     2m55s] Timestep:        32025 || Speed:   87.9 MC/s (  216 TS/s) || Energy: ~3.07e-16 (-28.66dB)
+[@     3m00s] Timestep:        32970 || Speed:   86.1 MC/s (  212 TS/s) || Energy: ~1.04e-16 (-33.36dB)
+[@     3m04s] Timestep:        33705 || Speed:   72.5 MC/s (  178 TS/s) || Energy: ~3.35e-17 (-38.28dB)
+[@     3m08s] Timestep:        34440 || Speed:   74.0 MC/s (  182 TS/s) || Energy: ~3.04e-17 (-38.69dB)
+[@     3m12s] Timestep:        35280 || Speed:   83.1 MC/s (  204 TS/s) || Energy: ~1.27e-16 (-32.50dB)
+[@     3m16s] Timestep:        36225 || Speed:   86.1 MC/s (  212 TS/s) || Energy: ~2.96e-17 (-38.81dB)
+[@     3m20s] Timestep:        36855 || Speed:   64.0 MC/s (  157 TS/s) || Energy: ~3.90e-17 (-37.61dB)
+[@     3m24s] Timestep:        37695 || Speed:   81.7 MC/s (  201 TS/s) || Energy: ~4.38e-18 (-47.11dB)
+RunFDTD: end-criteria of -40dB reached after 37695 timesteps (-47.11dB)
+Time for 37695 iterations with 406720 cells : 204.958 sec
+Speed: 74.8023 MCells/s 
+{
+  "local_minima": [
+    {
+      "MHz": 930.0,
+      "S11_dB": -27.62827941496303
+    },
+    {
+      "MHz": 1090.0,
+      "S11_dB": -29.55518545242203
+    }
+  ],
+  "targets": {
+    "930": {
+      "S11_dB": -27.62827941496303,
+      "Z_real_ohm": 53.20312421191202,
+      "Z_imag_ohm": -2.8536010517152772,
+      "accepted_power_fraction": 0.9982734782312229
+    },
+    "1090": {
+      "S11_dB": -29.55518545242203,
+      "Z_real_ohm": 53.417796160711205,
+      "Z_imag_ohm": 0.4093785164972259,
+      "accepted_power_fraction": 0.9988921487430982
+    }
+  }
+}

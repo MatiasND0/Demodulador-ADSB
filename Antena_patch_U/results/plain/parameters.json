@@ -1,0 +1,26 @@
+{
+  "case": "plain",
+  "board_mm": [
+    96,
+    96
+  ],
+  "patch_mm": [
+    84,
+    65.4
+  ],
+  "substrate_mm": 1.6,
+  "epsilon_r": 4.4,
+  "loss_tangent_at_1GHz": 0.02,
+  "feed_mm": [
+    0,
+    -20.0
+  ],
+  "reference_ohm": 50,
+  "metal": "PEC sheet",
+  "feed": "ideal lumped vertical port",
+  "mesh_mm": 3.0,
+  "max_timesteps": 80000,
+  "end_criteria": 0.0001,
+  "boundary": "PML_8",
+  "solver_threads": 4
+}

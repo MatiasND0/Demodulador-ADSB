@@ -1,0 +1,33 @@
+{
+  "case": "u",
+  "board_mm": [
+    96,
+    96
+  ],
+  "patch_mm": [
+    75.3,
+    61.65
+  ],
+  "substrate_mm": 1.6,
+  "epsilon_r": 4.4,
+  "loss_tangent_at_1GHz": 0.02,
+  "feed_mm": [
+    20.0,
+    -19.0
+  ],
+  "reference_ohm": 50,
+  "metal": "PEC sheet",
+  "feed": "ideal lumped vertical port",
+  "mesh_mm": 3.0,
+  "max_timesteps": 160000,
+  "end_criteria": 0.0001,
+  "boundary": "PML_8",
+  "solver_threads": 1,
+  "slot_mm": {
+    "width": 20.0,
+    "height": 7.0,
+    "bottom": 20.0,
+    "gap": 1.5
+  },
+  "solver_engine": "cpu"
+}
