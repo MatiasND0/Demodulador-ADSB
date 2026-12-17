@@ -1,0 +1,2172 @@
+
+\chapter{Condiciones de operación}
+\label{chap:condiciones-operacion}
+
+El diseño del demodulador requiere establecer las condiciones bajo
+las cuales se recibirán las transmisiones ADS--B y operarán los
+circuitos que conforman el sistema.
+
+La geometría orbital, las características del enlace radioeléctrico,
+el entorno electromagnético y las restricciones de la plataforma
+satelital constituyen las principales entradas para el
+dimensionamiento del receptor.
+
+En este capítulo se caracterizan estas condiciones con el propósito
+de establecer los parámetros necesarios para la posterior derivación
+de los requisitos del sistema.
+
+
+\section{Entorno orbital y geometría de recepción}
+\label{sec:entorno-orbital}
+
+\subsection{Parámetros de misión}
+\label{subsec:parametros-mision}
+
+Se considera como escenario de operación un CubeSat de configuración
+2U situado en una órbita baja terrestre (LEO), de geometría circular
+y con orientación nominal hacia la superficie terrestre.
+
+Los parámetros de misión se adoptan a partir del análisis orbital
+realizado para el proyecto BEAM--TTM y se presentan
+en la Tabla~\ref{tab:parametros-mision}.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Parámetros de misión considerados para el diseño.}
+	\label{tab:parametros-mision}
+	
+	\begin{tabular}{lcc}
+		\toprule
+		Parámetro & Símbolo & Valor \\
+		\midrule
+		
+		Régimen orbital &
+		-- & LEO \\
+		
+		Radio terrestre &
+		$R_E$ & \SI{6378.137}{\kilo\metre} \\
+		
+		Altitud orbital &
+		$h$ & \SI{530}{\kilo\metre} \\
+		
+		Inclinación orbital &
+		$i$ & \SI{50}{\degree} \\
+		
+		Excentricidad &
+		$e$ & 0 \\
+		
+		Velocidad orbital &
+		$v_s$ & \SI{7.596}{\kilo\metre\per\second} \\
+		
+		Período orbital &
+		$T$ & \SI{95.236}{\minute} \\
+		
+		Orientación nominal &
+		-- & Nadir \\
+		
+		Vida operacional de diseño &
+		-- & 12 meses \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+La orientación nominal a nadir permite disponer la antena de
+recepción sobre una de las caras del satélite, con su dirección
+principal de radiación orientada hacia la superficie terrestre.
+
+Desde el punto de vista del demodulador, los parámetros orbitales
+resultan relevantes principalmente por su influencia sobre la
+distancia de propagación y la velocidad relativa entre las aeronaves
+y el satélite.
+
+
+\subsection{Distancia de propagación}
+\label{subsec:distancia-propagacion}
+
+La distancia entre una aeronave y el satélite depende de sus
+posiciones relativas. En consecuencia, la longitud del trayecto
+de propagación no coincide necesariamente con la altitud orbital.
+
+Para representar esta geometría se considera una Tierra esférica
+de radio $R_E$, un satélite situado a una altitud $h$ y una
+aeronave situada a una altitud $h_a$.
+
+\begin{figure}[htbp]
+	\centering
+	
+	\begin{tikzpicture}[
+		>=latex,
+		scale=1.1
+		]
+		
+		\coordinate (O) at (0,0);
+		\coordinate (S) at (0,4.5);
+		\coordinate (A) at (62:3.2);
+		\coordinate (N) at (0,3);
+		
+		% Superficie terrestre y altitudes
+		\fill[blue!5] (O) circle (3);
+		\draw[thick,blue!60!black] (O) circle (3);
+		
+		\draw[dashed,gray!60] (O) circle (3.2);
+		\draw[dashed,gray!50] (O) circle (4.5);
+		
+		% Radios y trayecto de propagación
+		\draw[thick] (O) -- (S)
+		node[pos=0.35,left] {$r_s$};
+		
+		\draw[thick] (O) -- (A)
+		node[midway,below right] {$r_a$};
+		
+		\draw[very thick,blue!70!black]
+		(S) -- (A)
+		node[midway,above right] {$d$};
+		
+		% Ángulo geocéntrico
+		\draw (90:0.9)
+		arc[start angle=90,end angle=62,radius=0.9];
+		
+		\node at (76:1.2) {$\psi$};
+		
+		% Altitud orbital
+		\draw[<->] (-0.7,3) -- (-0.7,4.5)
+		node[midway,left] {$h$};
+		
+		% Radio terrestre
+		\draw[->] (O) -- (210:3)
+		node[midway,above left] {$R_E$};
+		
+		% Puntos de referencia
+		\fill (O) circle (1.5pt);
+		\fill (S) circle (2pt);
+		\fill (A) circle (2pt);
+		\fill (N) circle (1.5pt);
+		
+		\node[below] at (O) {$O$};
+		\node[above] at (S) {Satélite};
+		\node[right] at (A) {Aeronave};
+		\node[above left] at (N) {Nadir};
+		
+		\node at (0,-1.5) {Tierra};
+		
+	\end{tikzpicture}
+	
+	\caption{Geometría del enlace entre la aeronave y el satélite.
+		Representación esquemática sin escala.}
+	\label{fig:geometria-enlace}
+	
+\end{figure}
+
+Los radios correspondientes a las posiciones del satélite y de
+la aeronave se definen como:
+
+\begin{align}
+	r_s &= R_E+h,\\
+	r_a &= R_E+h_a.
+\end{align}
+
+Aplicando el teorema del coseno al triángulo formado por el
+centro terrestre y ambos sistemas, la distancia oblicua del
+enlace resulta:
+
+\begin{equation}
+	\boxed{
+		d=\sqrt{
+			r_s^2+r_a^2-2r_sr_a\cos\psi
+		}
+	}
+	\label{eq:distancia-oblicua}
+\end{equation}
+
+donde $\psi$ representa el ángulo geocéntrico entre la
+aeronave y el satélite.
+
+Para el caso particular de recepción a nadir, $\psi=0$,
+por lo que:
+
+\begin{equation}
+	d_\mathrm{nadir}=h-h_a.
+\end{equation}
+
+Para el dimensionamiento preliminar se adopta la superficie
+terrestre como referencia geométrica, considerando $h_a=0$.
+De esta manera, la distancia de referencia a nadir resulta:
+
+\begin{equation}
+	d_\mathrm{nadir}=\SI{530}{\kilo\metre}.
+\end{equation}
+
+Por otra parte, la máxima distancia geométrica hasta un
+punto situado sobre la superficie terrestre corresponde
+a una trayectoria tangente a la Tierra:
+
+\begin{equation}
+	d_\mathrm{horizonte}
+	=
+	\sqrt{(R_E+h)^2-R_E^2}.
+	\label{eq:distancia-horizonte}
+\end{equation}
+
+Para las condiciones orbitales consideradas:
+
+\begin{equation}
+	d_\mathrm{horizonte}
+	=
+	\SI{2653.63}{\kilo\metre}.
+\end{equation}
+
+Esta distancia establece una referencia geométrica y no
+representa un alcance radioeléctrico garantizado.
+
+Como casos representativos para el presupuesto de enlace
+se consideran las distancias indicadas en la
+Tabla~\ref{tab:distancias-referencia}.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Distancias de propagación consideradas.}
+	\label{tab:distancias-referencia}
+	
+	\begin{tabular}{lr}
+		\toprule
+		Condición de recepción & Distancia (km) \\
+		\midrule
+		
+		Nadir & 530.00 \\
+		Fuera de nadir, referencia de diseño & 910.91 \\
+		Horizonte geométrico terrestre & 2653.63 \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+La distancia intermedia de \SI{910.91}{\kilo\metre}
+corresponde a la proyección geométrica del contorno promedio
+de media potencia de una antena previamente estudiada para
+la misión \cite{beam_payload}.
+
+Se utiliza únicamente como escenario de propagación de
+referencia, sin imponer su patrón de radiación al diseño
+de la antena que se desarrollará posteriormente.
+
+
+\subsection{Desplazamiento Doppler}
+\label{subsec:doppler}
+
+El movimiento relativo entre la aeronave y el satélite
+produce un desplazamiento de la frecuencia recibida
+respecto de la frecuencia transmitida.
+
+Para velocidades considerablemente inferiores a la velocidad
+de la luz, este desplazamiento puede aproximarse mediante:
+
+\begin{equation}
+	\boxed{
+		\Delta f=-f_c\frac{v_r}{c}
+	}
+	\label{eq:doppler}
+\end{equation}
+
+donde:
+
+\begin{itemize}
+	
+	\item $f_c$ es la frecuencia nominal de transmisión.
+	
+	\item $v_r$ es la velocidad radial relativa, considerada
+	positiva cuando aumenta la distancia entre el transmisor
+	y el receptor.
+	
+	\item $c$ es la velocidad de la luz en el vacío.
+	
+\end{itemize}
+
+Utilizando la velocidad orbital como referencia para
+establecer el orden de magnitud del desplazamiento:
+
+\begin{align}
+	|\Delta f|
+	&\approx
+	1090\cdot10^6
+	\frac{7596}{299792458}\\
+	&\approx
+	\SI{27.62}{\kilo\hertz}.
+\end{align}
+
+En consecuencia, se adopta como intervalo de ingeniería:
+
+\begin{equation}
+	\boxed{
+		|\Delta f_\mathrm{Doppler}|
+		\leq \SI{30}{\kilo\hertz}
+	}
+	\label{eq:doppler-referencia}
+\end{equation}
+
+Este intervalo constituye una hipótesis de dimensionamiento
+y no una cota absoluta de la velocidad radial durante
+la misión.
+
+La frecuencia recibida puede expresarse como:
+
+\begin{equation}
+	f_\mathrm{RX}
+	=
+	f_c+\Delta f_\mathrm{Doppler}
+	+\Delta f_\mathrm{TX},
+	\label{eq:frecuencia-recibida}
+\end{equation}
+
+donde $\Delta f_\mathrm{TX}$ representa la desviación de la
+frecuencia de transmisión respecto de su valor nominal.
+
+El ancho de banda del receptor deberá contemplar tanto estas
+variaciones de frecuencia como el contenido espectral propio
+de la modulación ADS--B.
+
+
+\section{Presupuesto de enlace}
+\label{sec:presupuesto-enlace}
+
+El presupuesto de enlace permite determinar la potencia disponible
+en los terminales de la antena receptora a partir de las
+características de transmisión, las condiciones de propagación
+y las propiedades de las antenas involucradas.
+
+Los resultados obtenidos constituyen una entrada para el
+dimensionamiento de la cadena de radiofrecuencia del demodulador,
+particularmente para determinar su sensibilidad, figura de ruido
+y ganancia requerida.
+
+
+\subsection{Potencia de transmisión}
+\label{subsec:potencia-transmision}
+
+La potencia de transmisión de las señales ADS--B depende de las
+características del transpondedor instalado en cada aeronave.
+
+Para el análisis se adoptan tres escenarios de potencia pico,
+correspondientes a los casos considerados en el diseño de
+misión BEAM--TTM \cite{beam_payload}.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Potencias pico de transmisión consideradas.}
+	\label{tab:potencias-transmision}
+	
+	\begin{tabular}{lrr}
+		\toprule
+		Condición & Potencia (W) & Potencia (dBm) \\
+		\midrule
+		
+		Señal débil de referencia & 70  & 48.45 \\
+		Caso principal de diseño & 125 & 50.97 \\
+		Señal fuerte de referencia & 500 & 56.99 \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+La conversión de potencia expresada en vatios a decibelios
+referidos a un milivatio se realiza mediante:
+
+\begin{equation}
+	P[\mathrm{dBm}]
+	=
+	10\log_{10}
+	\left(
+	\frac{P[\mathrm{W}]}{10^{-3}}
+	\right).
+	\label{eq:conversion-dbm}
+\end{equation}
+
+Las potencias indicadas corresponden a los niveles de
+transmisión durante los pulsos de radiofrecuencia y no a la
+potencia media del transpondedor.
+
+Los casos considerados constituyen referencias de
+dimensionamiento y no representan necesariamente los límites
+absolutos de potencia de todas las aeronaves.
+
+
+\subsection{Pérdidas de propagación}
+\label{subsec:perdidas-propagacion}
+
+La propagación de una onda electromagnética en espacio libre
+produce una disminución de su densidad de potencia a medida
+que aumenta la distancia respecto del transmisor.
+
+La ecuación de transmisión de Friis permite relacionar la
+potencia transmitida con la potencia recibida:
+
+\begin{equation}
+	P_\mathrm{RX}
+	=
+	P_\mathrm{TX}
+	G_\mathrm{TX}
+	G_\mathrm{RX}
+	\left(
+	\frac{\lambda}{4\pi d}
+	\right)^2,
+	\label{eq:transmision-friis}
+\end{equation}
+
+donde las potencias y ganancias se encuentran expresadas en
+unidades lineales.
+
+Las variables involucradas se presentan en la
+Tabla~\ref{tab:variables-friis}.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Variables de la ecuación de transmisión de Friis.}
+	\label{tab:variables-friis}
+	
+	\begin{tabular}{cl}
+		\toprule
+		Variable & Descripción \\
+		\midrule
+		
+		$P_\mathrm{TX}$ & Potencia transmitida \\
+		$P_\mathrm{RX}$ & Potencia recibida \\
+		$G_\mathrm{TX}$ & Ganancia de la antena transmisora \\
+		$G_\mathrm{RX}$ & Ganancia de la antena receptora \\
+		$\lambda$ & Longitud de onda \\
+		$d$ & Distancia de propagación \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+La longitud de onda correspondiente a la frecuencia nominal
+de operación resulta:
+
+\begin{align}
+	\lambda
+	&= \frac{c}{f_c}\\
+	&= \frac{299792458}{1090\cdot10^6}\\
+	&= \SI{275.04}{\milli\metre}.
+\end{align}
+
+A partir de la ecuación de Friis se define la pérdida de
+propagación en espacio libre
+(\emph{Free Space Path Loss}, FSPL):
+
+\begin{equation}
+	L_\mathrm{FS}
+	=
+	\left(
+	\frac{4\pi d}{\lambda}
+	\right)^2.
+\end{equation}
+
+Expresando esta magnitud en decibelios:
+
+\begin{equation}
+	L_\mathrm{FS}[\mathrm{dB}]
+	=
+	20\log_{10}
+	\left(
+	\frac{4\pi d f_c}{c}
+	\right).
+\end{equation}
+
+Para distancias expresadas en kilómetros y frecuencias en
+megahercios, la expresión anterior puede escribirse
+aproximadamente como \cite{itu_p525_5}:
+
+\begin{equation}
+	\boxed{
+		L_\mathrm{FS}[\mathrm{dB}]
+		=
+		32.44
+		+20\log_{10}(d)
+		+20\log_{10}(f_c)
+	}
+	\label{eq:fspl}
+\end{equation}
+
+Para el caso de recepción a nadir, considerando una distancia
+de propagación de \SI{530}{\kilo\metre} y una frecuencia de
+\SI{1090}{\mega\hertz}, se obtiene:
+
+\begin{align}
+	L_\mathrm{FS}
+	&= 32.44
+	+20\log_{10}(530)
+	+20\log_{10}(1090)\\
+	&= \SI{147.67}{\dB}.
+\end{align}
+
+Aplicando la misma expresión a las distancias de propagación
+establecidas anteriormente, se obtienen los resultados
+presentados en la Tabla~\ref{tab:perdidas-propagacion}.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Pérdidas de propagación en espacio libre
+		a \SI{1090}{\mega\hertz}.}
+	\label{tab:perdidas-propagacion}
+	
+	\begin{tabular}{lrr}
+		\toprule
+		
+		Condición &
+		Distancia (km) &
+		$L_\mathrm{FS}$ (dB) \\
+		
+		\midrule
+		
+		Nadir & 530.00 & 147.67 \\
+		Fuera de nadir & 910.91 & 152.38 \\
+		Horizonte geométrico & 2653.63 & 161.67 \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+	\centering
+	
+	\begin{tikzpicture}
+		\begin{axis}[
+			width=0.9\linewidth,
+			height=6cm,
+			xlabel={Distancia de propagación (km)},
+			ylabel={Pérdida de propagación (dB)},
+			xmin=400,
+			xmax=2800,
+			ymin=145,
+			ymax=165,
+			grid=major,
+			minor tick num=1,
+			tick label style={font=\small},
+			label style={font=\small}
+			]
+			
+			\addplot[
+			blue!70!black,
+			thick,
+			domain=400:2800,
+			samples=150
+			]
+			{
+				32.44
+				+20*ln(x)/ln(10)
+				+20*ln(1090)/ln(10)
+			};
+			
+			\addplot[
+			only marks,
+			mark=*,
+			mark size=2pt,
+			blue!70!black
+			]
+			coordinates {
+				(530,147.67)
+				(910.91,152.38)
+				(2653.63,161.67)
+			};
+			
+			\node[
+			anchor=north west,
+			font=\small
+			] at (axis cs:530,147.67)
+			{Nadir};
+			
+			\node[
+			anchor=south east,
+			font=\small
+			] at (axis cs:910.91,152.38)
+			{Fuera de nadir};
+			
+			\node[
+			anchor=south east,
+			font=\small
+			] at (axis cs:2653.63,161.67)
+			{Horizonte};
+			
+		\end{axis}
+	\end{tikzpicture}
+	
+	\caption{Pérdida de propagación en espacio libre en
+		función de la distancia del enlace.}
+	\label{fig:perdidas-propagacion}
+\end{figure}
+
+Además de las pérdidas de espacio libre, la propagación
+atmosférica introduce fenómenos de absorción gaseosa,
+atenuación por lluvia y nubes, y efectos ionosféricos.
+
+A \SI{1090}{\mega\hertz}, la atenuación gaseosa específica
+es del orden de \SI{0.005}{\decibel\per\kilo\metre}
+en condiciones atmosféricas próximas al nivel del mar.
+Para trayectorias de elevación moderada o alta, las
+pérdidas atmosféricas ordinarias son del orden de
+centésimas a décimas de decibelio, frente a los
+\SI{147.67}{\decibel} de pérdidas de espacio libre
+calculadas a nadir.
+
+Entre los mecanismos de absorción atmosférica se destaca
+la absorción molecular, cuya dependencia con la frecuencia
+se representa en la Figura~\ref{fig:absorcion-atmosferica}.
+La frecuencia de operación se encuentra considerablemente
+alejada de las principales bandas de absorción del vapor
+de agua (\SI{22}{\giga\hertz}) y del oxígeno
+(\SI{60}{\giga\hertz}).
+
+\begin{figure}[htbp]
+	\centering
+	
+	\begin{tikzpicture}
+		\begin{loglogaxis}[
+			width=0.90\linewidth,
+			height=6.5cm,
+			xlabel={Frecuencia (GHz)},
+			ylabel={Atenuación específica (dB/km)},
+			xmin=1,
+			xmax=100,
+			ymin=0.001,
+			ymax=30,
+			xtick={1,2,5,10,20,50,100},
+			xticklabels={1,2,5,10,20,50,100},
+			grid=both,
+			tick label style={font=\small},
+			label style={font=\small}
+			]
+			
+			% Representación aproximada de absorción gaseosa
+			\addplot[
+			blue!70!black,
+			thick,
+			smooth
+			]
+			coordinates {
+				(1,0.0055)
+				(2,0.0065)
+				(5,0.009)
+				(10,0.014)
+				(15,0.030)
+				(20,0.11)
+				(22,0.19)
+				(24,0.15)
+				(30,0.09)
+				(35,0.11)
+				(40,0.16)
+				(45,0.30)
+				(50,0.45)
+				(55,4.0)
+				(57,10.0)
+				(60,15.0)
+				(63,10.0)
+				(65,4.0)
+				(70,0.50)
+				(80,0.35)
+				(90,0.40)
+				(100,0.50)
+			};
+			
+			% Frecuencia de operación ADS-B
+			\draw[
+			red!80!black,
+			thick,
+			dashed
+			]
+			(axis cs:1.09,0.001)
+			--
+			(axis cs:1.09,30);
+			
+			\node[
+			anchor=west,
+			font=\small,
+			text=red!80!black
+			]
+			at (axis cs:1.15,2)
+			{ADS--B (1.09 GHz)};
+			
+			% Banda de absorción del vapor de agua
+			\node[
+			anchor=south east,
+			align=center,
+			font=\small
+			]
+			at (axis cs:22,0.25)
+			{Vapor de agua\\22 GHz};
+			
+			% Banda de absorción del oxígeno
+			\node[
+			anchor=east,
+			align=center,
+			font=\small
+			]
+			at (axis cs:53,10)
+			{Oxígeno\\60 GHz};
+			
+		\end{loglogaxis}
+	\end{tikzpicture}
+	
+	\caption{Representación aproximada de la atenuación
+		específica por gases atmosféricos en función de la
+		frecuencia, basada en el comportamiento descrito
+		por la recomendación ITU-R P.676.}
+	
+	\label{fig:absorcion-atmosferica}
+\end{figure}
+
+En consecuencia, para el presente análisis se omiten
+las pérdidas adicionales del medio:
+
+\begin{equation}
+	L_\mathrm{otras}=\SI{0}{\decibel}.
+\end{equation}
+
+Esta simplificación no contempla posibles desvanecimientos
+producidos por el centelleo ionosférico.
+
+\subsection{Ganancia y polarización de las antenas}
+\label{subsec:ganancia-polarizacion}
+
+La potencia recibida depende de la ganancia de las antenas
+transmisora y receptora en la dirección del enlace, así como
+del acoplamiento entre sus respectivos estados de polarización.
+
+Las antenas utilizadas por los transpondedores aeronáuticos
+presentan generalmente polarización lineal. Debido a la
+variabilidad de sus patrones de radiación instalados, se
+adopta una ganancia de transmisión de referencia de:
+
+\begin{equation}
+	G_\mathrm{TX}=\SI{0}{\dBi}.
+\end{equation}
+
+Este valor constituye una hipótesis de cálculo y no representa
+necesariamente la ganancia efectiva de la antena de una
+aeronave en dirección al satélite.
+
+\subsubsection{Desacoplamiento de polarización}
+
+Si se utilizan dos antenas de polarización lineal, la potencia
+recibida depende del ángulo $\theta$ existente entre sus
+direcciones de polarización.
+
+El factor de acoplamiento resulta:
+
+\begin{equation}
+	\mathrm{PLF}_\mathrm{LL}=\cos^2\theta.
+\end{equation}
+
+La pérdida asociada puede expresarse como:
+
+\begin{equation}
+	L_\mathrm{pol}
+	=-10\log_{10}\left(\cos^2\theta\right).
+	\label{eq:perdida-polarizacion-lineal}
+\end{equation}
+
+Para polarizaciones paralelas, el acoplamiento es máximo,
+mientras que para polarizaciones ortogonales la potencia
+recibida resulta idealmente nula.
+
+En una aplicación de recepción satelital, la orientación
+relativa entre las antenas no puede garantizarse debido a
+las variaciones de posición y actitud de las aeronaves,
+los errores de apuntamiento del satélite y los efectos de
+rotación de la polarización durante la propagación
+ionosférica.
+
+Una alternativa consiste en utilizar una antena receptora
+de polarización circular. Para el acoplamiento ideal entre
+una onda linealmente polarizada y una antena de polarización
+circular, el factor de acoplamiento resulta:
+
+\begin{equation}
+	\mathrm{PLF}_\mathrm{LC}=\frac{1}{2}.
+\end{equation}
+
+Por lo tanto, la pérdida por desacoplamiento de polarización
+es independiente de la orientación angular de la
+polarización lineal:
+
+\begin{equation}
+	L_\mathrm{pol}
+	=
+	-10\log_{10}\left(\frac{1}{2}\right)
+	\approx\SI{3}{\dB}.
+	\label{eq:perdida-polarizacion-circular}
+\end{equation}
+
+\begin{figure}[htbp]
+	\centering
+	
+	\begin{tikzpicture}
+		\begin{axis}[
+			width=0.90\linewidth,
+			height=6.5cm,
+			xlabel={Ángulo entre polarizaciones lineales ($^\circ$)},
+			ylabel={Pérdida de polarización (dB)},
+			xmin=0,
+			xmax=180,
+			ymin=0,
+			ymax=30,
+			xtick={0,30,60,90,120,150,180},
+			ytick={0,3,5,10,15,20,25,30},
+			grid=major,
+			legend pos=north east,
+			legend style={
+				font=\small,
+				draw=none,
+				fill=white
+			},
+			tick label style={font=\small},
+			label style={font=\small}
+			]
+			
+			% Acoplamiento lineal-lineal
+			\addplot[
+			blue!70!black,
+			thick,
+			domain=0:180,
+			samples=361
+			]
+			{
+				-10*ln(max(cos(x)^2,0.001))/ln(10)
+			};
+			
+			\addlegendentry{Lineal--lineal}
+			
+			% Acoplamiento lineal-circular
+			\addplot[
+			red!80!black,
+			thick,
+			dashed,
+			domain=0:180,
+			samples=2
+			]
+			{
+				10*ln(2)/ln(10)
+			};
+			
+			\addlegendentry{Lineal--circular}
+			
+		\end{axis}
+	\end{tikzpicture}
+	
+	\caption{Comparación de las pérdidas por desacoplamiento
+		entre polarizaciones lineales y entre polarizaciones
+		lineal y circular ideales. La pérdida lineal--lineal
+		tiende a infinito para polarizaciones ortogonales y
+		se limita gráficamente a \SI{30}{\dB}.}
+	
+	\label{fig:perdidas-polarizacion}
+\end{figure}
+
+Como se observa en la Figura~\ref{fig:perdidas-polarizacion},
+la recepción mediante polarización circular introduce una
+pérdida constante de aproximadamente \SI{3}{\dB}, pero
+evita los nulos de acoplamiento asociados a la recepción
+mediante polarización lineal ideal.
+
+Por este motivo, se adopta la polarización circular como
+criterio preliminar para el diseño de la antena receptora,
+considerando en el presupuesto de enlace:
+
+\begin{equation}
+	\boxed{
+		L_\mathrm{pol}=\SI{3}{\dB}
+	}
+\end{equation}
+
+Este valor corresponde a una condición ideal de
+acoplamiento lineal--circular. En una antena real, las
+pérdidas dependerán adicionalmente de su relación axial
+y de sus características de polarización en las
+distintas direcciones de recepción.
+
+\subsection{Potencia recibida}
+\label{subsec:potencia-recibida}
+
+Expresando las magnitudes del presupuesto de enlace en
+unidades logarítmicas, la potencia disponible en los
+terminales de la antena receptora resulta:
+
+\begin{equation}
+	\boxed{
+		\begin{aligned}
+			P_A={}&P_\mathrm{TX}
+			+G_\mathrm{TX}
+			+G_\mathrm{RX}\\
+			&-L_\mathrm{FS}
+			-L_\mathrm{pol}
+			-L_\mathrm{otras}.
+		\end{aligned}
+	}
+	\label{eq:presupuesto-enlace}
+\end{equation}
+
+Se define el plano de referencia $A$ en los terminales
+de salida de la antena, antes de cualquier etapa de
+amplificación o acondicionamiento electrónico.
+
+\begin{figure}[htbp]
+	\centering
+	
+	\begin{tikzpicture}[
+		>=latex,
+		bloque/.style={
+			draw,
+			rounded corners=2pt,
+			align=center,
+			minimum height=12mm
+		}
+		]
+		
+		\node[bloque] (tx)
+		{Transmisor\\ADS--B};
+		
+		\node[
+		bloque,
+		fill=blue!8,
+		right=18mm of tx
+		] (ant)
+		{Antena\\receptora};
+		
+		\node[
+		bloque,
+		right=18mm of ant
+		] (rf)
+		{Cadena RF};
+		
+		\draw[->,dashed]
+		(tx) --
+		node[above,font=\small] {Propagación}
+		(ant);
+		
+		\draw[->]
+		(ant) -- (rf);
+		
+		\coordinate (ref)
+		at ($(ant.east)!0.5!(rf.west)$);
+		
+		\draw[dashed,gray]
+		([yshift=-10mm]ref)
+		--
+		([yshift=10mm]ref);
+		
+		\fill (ref) circle (1.5pt);
+		
+		\node[above]
+		at ([yshift=10mm]ref) {$A$};
+		
+		\node[below]
+		at ([yshift=-10mm]ref) {$P_A$};
+		
+	\end{tikzpicture}
+	
+	\caption{Plano de referencia utilizado para determinar
+		la potencia disponible en recepción.}
+	\label{fig:plano-referencia-a}
+	
+\end{figure}
+
+De acuerdo con las hipótesis establecidas en las
+subsecciones anteriores, se consideran las siguientes
+condiciones de referencia:
+
+\begin{align}
+	G_\mathrm{TX} &= \SI{0}{\dBi},\\
+	G_\mathrm{RX} &= \SI{0}{\dBi},\\
+	L_\mathrm{pol} &= \SI{3}{\dB},\\
+	L_\mathrm{otras} &= \SI{0}{\dB}.
+\end{align}
+
+Estos valores permiten establecer una referencia de
+potencia recibida independiente de las características
+constructivas de la antena receptora.
+
+Bajo estas hipótesis, la expresión del presupuesto de
+enlace se reduce a:
+
+\begin{equation}
+	P_A=P_\mathrm{TX}-L_\mathrm{FS}-3,
+	\label{eq:potencia-recibida-referencia}
+\end{equation}
+
+donde $P_A$ y $P_\mathrm{TX}$ se expresan en dBm,
+mientras que $L_\mathrm{FS}$ se expresa en dB.
+
+
+\subsubsection{Caso principal de diseño}
+
+Para una potencia pico de transmisión de
+\SI{125}{\watt} y una distancia de propagación de
+\SI{530}{\kilo\metre}, las contribuciones del
+presupuesto de enlace se presentan en la
+Tabla~\ref{tab:presupuesto-enlace-nominal}.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Presupuesto de enlace para el caso principal
+		de diseño.}
+	\label{tab:presupuesto-enlace-nominal}
+	
+	\begin{tabular}{lcrl}
+		\toprule
+		
+		Parámetro &
+		Símbolo &
+		Valor &
+		Unidad \\
+		
+		\midrule
+		
+		Frecuencia de operación
+		& $f_c$ & 1090 & MHz \\
+		
+		Distancia de propagación
+		& $d$ & 530 & km \\
+		
+		Potencia de transmisión
+		& $P_\mathrm{TX}$ & 50.97 & dBm \\
+		
+		Ganancia de transmisión
+		& $G_\mathrm{TX}$ & 0.00 & dBi \\
+		
+		Ganancia de recepción
+		& $G_\mathrm{RX}$ & 0.00 & dBi \\
+		
+		Pérdida de espacio libre
+		& $L_\mathrm{FS}$ & 147.67 & dB \\
+		
+		Pérdida por polarización
+		& $L_\mathrm{pol}$ & 3.00 & dB \\
+		
+		Pérdidas adicionales
+		& $L_\mathrm{otras}$ & 0.00 & dB \\
+		
+		\midrule
+		
+		\textbf{Potencia recibida}
+		& $P_A$
+		& \textbf{-99.70}
+		& \textbf{dBm} \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Sustituyendo estos valores en la
+Ecuación~\ref{eq:presupuesto-enlace}:
+
+\begin{align}
+	P_A
+	&=50.97+0+0-147.67-3\\
+	&=\SI{-99.70}{\dBm}.
+\end{align}
+
+La conversión de potencia a unidades lineales se realiza
+mediante:
+
+\begin{equation}
+	P_A[\mathrm{W}]
+	=
+	10^{\frac{P_A[\mathrm{dBm}]-30}{10}}.
+\end{equation}
+
+Por lo tanto:
+
+\begin{equation}
+	\boxed{
+		P_A\approx\SI{0.107}{\pico\watt}
+	}
+\end{equation}
+
+
+\subsubsection{Escenarios de recepción}
+
+Aplicando el presupuesto de enlace a las distintas
+potencias de transmisión y distancias de propagación
+establecidas anteriormente, se obtienen los resultados
+presentados en la Tabla~\ref{tab:escenarios-enlace}.
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Potencias pico disponibles en recepción
+		para los escenarios considerados.}
+	\label{tab:escenarios-enlace}
+	
+	\begin{tabular}{lrrrr}
+		\toprule
+		
+		Condición &
+		Distancia &
+		\multicolumn{3}{c}{$P_A$ (dBm)} \\
+		
+		\cmidrule(lr){3-5}
+		
+		& (km) & 70 W & 125 W & 500 W \\
+		
+		\midrule
+		
+		Nadir
+		& 530.00
+		& -102.22
+		& -99.70
+		& -93.68 \\
+		
+		Fuera de nadir
+		& 1000.00
+		& -107.74
+		& -105.22
+		& -99.20 \\
+		
+		Horizonte geométrico
+		& 2653.63
+		& -116.22
+		& -113.70
+		& -107.68 \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+La variación de la potencia recibida en función de
+la distancia de propagación se representa en la
+Figura~\ref{fig:potencia-recibida-distancia}.
+
+\begin{figure}[htbp]
+	\centering
+	
+	\begin{tikzpicture}
+		\begin{axis}[
+			width=0.90\linewidth,
+			height=7cm,
+			xlabel={Distancia de propagación (km)},
+			ylabel={Potencia recibida (dBm)},
+			xmin=530,
+			xmax=2653.63,
+			ymin=-120,
+			ymax=-90,
+			grid=major,
+			minor tick num=1,
+			tick label style={font=\small},
+			label style={font=\small},
+			legend pos=north east,
+			legend style={
+				draw=none,
+				fill=white,
+				font=\small
+			}
+			]
+			
+			% Potencia transmitida: 70 W
+			\addplot[
+			red!75!black,
+			thick,
+			domain=530:2653.63,
+			samples=200
+			]
+			{
+				10*ln(70000)/ln(10)
+				-32.44
+				-20*ln(x)/ln(10)
+				-20*ln(1090)/ln(10)
+				-3
+			};
+			
+			\addlegendentry{$P_\mathrm{TX}=70$ W}
+			
+			% Potencia transmitida: 125 W
+			\addplot[
+			blue!75!black,
+			thick,
+			domain=530:2653.63,
+			samples=200
+			]
+			{
+				10*ln(125000)/ln(10)
+				-32.44
+				-20*ln(x)/ln(10)
+				-20*ln(1090)/ln(10)
+				-3
+			};
+			
+			\addlegendentry{$P_\mathrm{TX}=125$ W}
+			
+			% Potencia transmitida: 500 W
+			\addplot[
+			green!50!black,
+			thick,
+			domain=530:2653.63,
+			samples=200
+			]
+			{
+				10*ln(500000)/ln(10)
+				-32.44
+				-20*ln(x)/ln(10)
+				-20*ln(1090)/ln(10)
+				-3
+			};
+			
+			\addlegendentry{$P_\mathrm{TX}=500$ W}
+			
+			% Distancia intermedia de referencia
+			\draw[dashed,gray]
+			(axis cs:1000,-120)
+			--
+			(axis cs:1000,-90);
+			
+		\end{axis}
+	\end{tikzpicture}
+	
+	\caption{Potencia pico recibida en función de la
+		distancia de propagación para diferentes potencias
+		de transmisión, considerando ganancias de antena
+		de \SI{0}{\dBi} y una pérdida de polarización
+		de \SI{3}{\dB}.}
+	\label{fig:potencia-recibida-distancia}
+	
+\end{figure}
+
+Los escenarios considerados establecen un intervalo
+teórico de potencia recibida comprendido entre:
+
+\begin{equation}
+	\boxed{
+		-116.22\,\mathrm{dBm}
+		\leq P_A
+		\leq
+		-93.68\,\mathrm{dBm}
+	}
+	\label{eq:intervalo-potencia-recibida}
+\end{equation}
+
+Este intervalo caracteriza las variaciones de potencia
+asociadas a los escenarios de transmisión y propagación
+evaluados, sin constituir un requisito de rango dinámico
+ni garantizar la recuperación de todas las señales
+comprendidas dentro del mismo.
+
+En particular, los valores correspondientes al horizonte
+geométrico representan referencias de propagación y no
+condiciones de recepción garantizada.
+
+La sensibilidad requerida se determinará posteriormente
+a partir del ruido presente en recepción, el ancho de
+banda y las condiciones necesarias para la detección
+de los pulsos.
+
+El presupuesto de enlace será actualizado durante el
+diseño de la antena, incorporando su ganancia direccional,
+patrón de radiación, características de polarización
+y pérdidas de integración.
+
+
+\section{Interferencias y recepción simultánea}
+\label{sec:interferencias}
+
+El receptor deberá operar en un entorno electromagnético
+en el cual coexisten transmisiones aeronáuticas y emisiones
+provenientes de los propios subsistemas del satélite.
+
+La presencia de estas señales condiciona la selectividad,
+la linealidad y el rango dinámico de la cadena de recepción.
+
+
+\subsection{Interferencias dentro de banda}
+\label{subsec:interferencias-dentro-banda}
+
+La frecuencia de \SI{1090}{\mega\hertz} es compartida
+por las transmisiones ADS--B y otras emisiones de los
+sistemas de vigilancia aeronáutica, incluyendo las
+respuestas de transpondedores Mode~S y Mode~A/C.
+
+Debido a que estas señales ocupan una región espectral
+común, no pueden separarse exclusivamente mediante
+filtrado en radiofrecuencia.
+
+La identificación de los diferentes tipos de mensajes
+corresponde al procesamiento digital posterior, siempre
+que la cadena de recepción permita recuperar
+adecuadamente sus características temporales.
+
+En consecuencia, el demodulador deberá operar en presencia
+de señales pulsadas dentro de la banda de interés,
+independientemente de que correspondan o no a
+transmisiones ADS--B.
+
+
+\subsection{Interferencias fuera de banda}
+\label{subsec:interferencias-fuera-banda}
+
+En las proximidades de la frecuencia de recepción ADS--B
+operan diversos sistemas de vigilancia, radionavegación
+y comunicaciones aeronáuticas. Entre ellos se destacan
+SSR, TCAS, DME, TACAN, UAT y LDACS, además de los sistemas
+de navegación por satélite (GNSS).
+
+Asimismo, debe considerarse la interferencia producida
+por el transmisor de comunicaciones de la propia
+plataforma satelital, cuya frecuencia nominal de
+operación es de \SI{915}{\mega\hertz}.
+
+A partir de las características de transmisión documentadas
+en el informe ITU-R M.2413-0 \cite{itu_m2413_0} y de las
+condiciones establecidas en el presupuesto de enlace,
+se estiman los niveles de potencia recibida correspondientes
+a las principales fuentes de interferencia.
+
+Para las fuentes terrestres y aeronáuticas se considera
+una distancia de propagación de \SI{530}{\kilo\metre},
+una ganancia de recepción de \SI{0}{\dBi} y una pérdida
+por polarización de \SI{3}{\dB}, sin considerar
+discriminación angular de las antenas transmisoras.
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Comparación de los niveles de potencia
+		recibida de referencia.}
+	\label{tab:potencia-interferencias-externas}
+	
+	\begin{tabular}{lrrr}
+		\toprule
+		
+		Sistema &
+		$f_i$ &
+		$\Delta f$ &
+		$P_I$ \\
+		
+		& (MHz) & (MHz) & (dBm) \\
+		
+		\midrule
+		
+		Comunicaciones propias
+		& 915 & 175 & -20.00 \\
+		
+		UAT
+		& 978 & 112 & -95.72 \\
+		
+		SSR / TCAS
+		& 1030 & 60 & -84.16 \\
+		
+		DME
+		& 1085 & 5 & -83.63 \\
+		
+		\midrule
+		
+		\textbf{ADS--B (125 W)}
+		& \textbf{1090}
+		& \textbf{0}
+		& \textbf{-99.70} \\
+		
+		\midrule
+		
+		DME
+		& 1095 & 5 & -83.71 \\
+		
+		TACAN
+		& 1100 & 10 & -75.75 \\
+		
+		LDACS
+		& 1110 & 20 & -103.83 \\
+		
+		GPS L5 / Galileo E5a
+		& 1176.45 & 86.45 & $\sim -125$ \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Los valores de potencia recibida corresponden a escenarios
+de referencia y no representan niveles máximos orbitales
+garantizados. Para UAT, SSR y LDACS se consideran potencias
+de transmisión de referencia de \SI{250}{\watt},
+\SI{4}{\kilo\watt} y una PIRE de \SI{47}{\dBm},
+respectivamente. El nivel GNSS corresponde a una referencia
+de recepción terrestre.
+
+Para el transmisor de comunicaciones propio se adopta
+una potencia de \SI{20}{\dBm} y un aislamiento
+electromagnético de \SI{40}{\dB}.
+
+\begin{figure}[htbp]
+	\centering
+	
+	\begin{tikzpicture}
+		\begin{axis}[
+			width=0.98\linewidth,
+			height=8cm,
+			xlabel={Frecuencia (MHz)},
+			ylabel={Potencia recibida (dBm)},
+			xmin=890,
+			xmax=1220,
+			ymin=-140,
+			ymax=0,
+			xtick={900,950,1000,1050,1090,1150,1200},
+			ytick={-140,-120,-100,-80,-60,-40,-20,0},
+			grid=major,
+			tick label style={font=\small},
+			label style={font=\small},
+			/pgf/number format/1000 sep={},
+			clip=false
+			]
+			
+			% Nivel de referencia ADS-B
+			\draw[
+			dashed,
+			blue!70!black,
+			thick
+			]
+			(axis cs:890,-99.70)
+			--
+			(axis cs:1220,-99.70);
+			
+			% Comunicaciones propias
+			\draw[very thick,orange!80!black]
+			(axis cs:915,-140)
+			--
+			(axis cs:915,-20);
+			
+			\node[
+			above,
+			align=center,
+			font=\scriptsize
+			] at (axis cs:915,-20)
+			{LoRa\\$-20$ dBm};
+			
+			% UAT
+			\draw[very thick,orange!80!black]
+			(axis cs:978,-140)
+			--
+			(axis cs:978,-95.72);
+			
+			\node[
+			above,
+			align=center,
+			font=\scriptsize
+			] at (axis cs:978,-95.72)
+			{UAT\\$-95.7$};
+			
+			% SSR / TCAS
+			\draw[very thick,orange!80!black]
+			(axis cs:1030,-140)
+			--
+			(axis cs:1030,-84.16);
+			
+			\node[
+			above,
+			align=center,
+			font=\scriptsize
+			] at (axis cs:1030,-84.16)
+			{SSR / TCAS\\$-84.2$};
+			
+			% DME: canales adyacentes
+			\draw[very thick,orange!80!black]
+			(axis cs:1085,-140)
+			--
+			(axis cs:1085,-83.63);
+			
+			\draw[very thick,orange!80!black]
+			(axis cs:1095,-140)
+			--
+			(axis cs:1095,-83.71);
+			
+			\node[
+			above left,
+			align=center,
+			font=\scriptsize
+			] at (axis cs:1085,-83.63)
+			{DME\\$-83.6$};
+			
+			% ADS-B
+			\draw[very thick,blue!70!black]
+			(axis cs:1090,-140)
+			--
+			(axis cs:1090,-99.70);
+			
+			\node[
+			below,
+			align=center,
+			font=\scriptsize,
+			text=blue!70!black
+			] at (axis cs:1090,-141)
+			{ADS--B\\1090 MHz};
+			
+			% TACAN
+			\draw[very thick,orange!80!black]
+			(axis cs:1100,-140)
+			--
+			(axis cs:1100,-75.75);
+			
+			\node[
+			above right,
+			align=center,
+			font=\scriptsize
+			] at (axis cs:1100,-75.75)
+			{TACAN\\$-75.8$};
+			
+			% LDACS
+			\draw[very thick,orange!80!black]
+			(axis cs:1110,-140)
+			--
+			(axis cs:1110,-103.83);
+			
+			\node[
+			right,
+			align=center,
+			font=\scriptsize
+			] at (axis cs:1110,-108)
+			{LDACS\\$-103.8$};
+			
+			% GNSS
+			\draw[very thick,orange!80!black]
+			(axis cs:1176.45,-140)
+			--
+			(axis cs:1176.45,-125);
+			
+			\node[
+			above,
+			align=center,
+			font=\scriptsize
+			] at (axis cs:1176.45,-125)
+			{GNSS\\$-125$};
+			
+		\end{axis}
+	\end{tikzpicture}
+	
+	\caption{Ubicación espectral y niveles de potencia
+		recibida de referencia de las principales fuentes
+		de interferencia. Las líneas verticales representan
+		las frecuencias centrales y los niveles de potencia
+		estimados, no la distribución espectral de potencia
+		de cada señal.}
+	
+	\label{fig:interferencias-espectrales}
+	
+\end{figure}
+
+Como se observa en la
+Figura~\ref{fig:interferencias-espectrales},
+los sistemas DME y TACAN resultan relevantes debido
+a su proximidad espectral y a sus niveles de potencia.
+
+Por otra parte, el transmisor de comunicaciones propio
+puede introducir interferencias considerablemente
+superiores a la señal de interés debido a su proximidad
+física con el receptor.
+
+La presencia de estas señales puede producir fenómenos
+de compresión, bloqueo, intermodulación y desensibilización
+en las etapas activas, por lo que deberán considerarse
+durante el dimensionamiento del filtro y de la cadena
+de amplificación RF.
+
+\subsection{Superposición de transmisiones}
+\label{subsec:superposicion-transmisiones}
+
+La región observada desde una plataforma orbital puede
+contener múltiples aeronaves transmitiendo señales
+ADS--B de manera independiente.
+
+Debido a que estas transmisiones no se encuentran
+sincronizadas entre sí, existe la posibilidad de que
+sus señales coincidan temporalmente en el receptor.
+
+En condiciones de propagación lineal, la señal de entrada
+puede representarse mediante:
+
+\begin{equation}
+	r(t)
+	=
+	\sum_{i=1}^{N_a}
+	s_i(t-\tau_i)
+	+n(t)+j(t),
+	\label{eq:superposicion-senales}
+\end{equation}
+
+donde:
+
+\begin{itemize}
+	
+	\item $N_a$ es el número de fuentes consideradas.
+	
+	\item $s_i(t)$ es la contribución de la señal
+	correspondiente a la aeronave $i$, incluyendo
+	los efectos de amplitud, fase y desplazamiento
+	de frecuencia.
+	
+	\item $\tau_i$ es el retardo de propagación
+	correspondiente a dicha señal.
+	
+	\item $n(t)$ representa el ruido presente
+	en recepción.
+	
+	\item $j(t)$ representa las restantes señales
+	interferentes.
+	
+\end{itemize}
+
+Las diferencias de amplitud, fase y frecuencia entre
+las señales superpuestas pueden modificar la envolvente
+resultante y dificultar la recuperación de los pulsos
+originales.
+
+Este fenómeno, denominado \emph{garbling}, constituye
+una limitación inherente a la recepción de transmisiones
+que comparten un mismo canal radioeléctrico.
+
+\begin{figure}[htbp]
+	\centering
+	
+	\begin{tikzpicture}[
+		x=0.85cm,
+		y=0.85cm,
+		>=latex
+		]
+		
+		% Región de coincidencia
+		\fill[orange!10]
+		(4,0.3) rectangle (8,4.8);
+		
+		\node[above,font=\small]
+		at (6,4.8)
+		{Intervalo de superposición};
+		
+		% Primera transmisión
+		\node[above left,font=\small]
+		at (0,4.1)
+		{Señal A};
+		
+		\draw[thick,blue!70!black]
+		(0,3.4)
+		-- (0,4.1)
+		-- (0.5,4.1)
+		-- (0.5,3.4)
+		-- (1,3.4)
+		-- (1,4.1)
+		-- (1.5,4.1)
+		-- (1.5,3.4)
+		-- (3.5,3.4)
+		-- (3.5,4.1)
+		-- (4,4.1)
+		-- (4,3.4)
+		-- (4.5,3.4)
+		-- (4.5,4.1)
+		-- (5,4.1)
+		-- (5,3.4)
+		-- (6,3.4)
+		-- (6,4.1)
+		-- (6.5,4.1)
+		-- (6.5,3.4)
+		-- (7.5,3.4)
+		-- (7.5,4.1)
+		-- (8,4.1)
+		-- (8,3.4)
+		-- (12,3.4);
+		
+		% Segunda transmisión
+		\node[above left,font=\small]
+		at (0,2.5)
+		{Señal B};
+		
+		\draw[thick,green!50!black]
+		(0,1.8)
+		-- (4,1.8)
+		-- (4,2.5)
+		-- (4.5,2.5)
+		-- (4.5,1.8)
+		-- (5,1.8)
+		-- (5,2.5)
+		-- (5.5,2.5)
+		-- (5.5,1.8)
+		-- (7.5,1.8)
+		-- (7.5,2.5)
+		-- (8,2.5)
+		-- (8,1.8)
+		-- (8.5,1.8)
+		-- (8.5,2.5)
+		-- (9,2.5)
+		-- (9,1.8)
+		-- (10,1.8)
+		-- (10,2.5)
+		-- (10.5,2.5)
+		-- (10.5,1.8)
+		-- (11.5,1.8)
+		-- (11.5,2.5)
+		-- (12,2.5)
+		-- (12,1.8);
+		
+		% Referencias temporales
+		\draw[dashed,gray]
+		(4,0.5) -- (4,4.6);
+		
+		\draw[dashed,gray]
+		(8,0.5) -- (8,4.6);
+		
+		\draw[->]
+		(0,0.5) -- (12.3,0.5)
+		node[right] {$t$};
+		
+	\end{tikzpicture}
+	
+	\caption{Superposición temporal de dos transmisiones
+		recibidas. Se representan esquemáticamente las
+		envolventes individuales, sin escala temporal.}
+	\label{fig:superposicion-transmisiones}
+	
+\end{figure}
+
+La capacidad del demodulador para operar bajo estas
+condiciones dependerá de su rango dinámico, linealidad,
+tiempo de recuperación frente a señales intensas y
+características de detección.
+
+La separación de mensajes superpuestos queda fuera
+del alcance del presente desarrollo. Sin embargo,
+el comportamiento de la cadena de recepción ante
+señales simultáneas deberá considerarse durante su
+dimensionamiento y caracterización.
+
+
+\section{Entorno ambiental}
+\label{sec:entorno-ambiental}
+
+El funcionamiento del demodulador se encuentra
+condicionado por las características del entorno
+espacial y por las restricciones físicas y eléctricas
+de la plataforma satelital.
+
+Estas condiciones deberán considerarse durante la
+selección de componentes, el dimensionamiento eléctrico
+y la implementación física del sistema.
+
+
+\subsection{Condiciones térmicas}
+\label{subsec:condiciones-termicas}
+
+Las variaciones de temperatura experimentadas durante
+la operación orbital pueden modificar las características
+eléctricas y electromagnéticas de los elementos que
+conforman el demodulador.
+
+Entre los parámetros particularmente sensibles a
+la temperatura se encuentran:
+
+\begin{itemize}
+	
+	\item La ganancia y la figura de ruido de los
+	amplificadores de radiofrecuencia.
+	
+	\item La frecuencia central y las pérdidas de
+	inserción de los filtros.
+	
+	\item Las propiedades dieléctricas del sustrato
+	de la antena y de las líneas de transmisión.
+	
+	\item La respuesta de transferencia del detector.
+	
+	\item Los umbrales y retardos de propagación de
+	los circuitos de comparación.
+	
+\end{itemize}
+
+Para el dimensionamiento del demodulador se adoptan
+los intervalos térmicos indicados en la
+Tabla~\ref{tab:condiciones-termicas}.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Intervalos térmicos adoptados para el diseño.}
+	\label{tab:condiciones-termicas}
+	
+	\begin{tabular}{lcc}
+		\toprule
+		
+		Condición &
+		Temperatura mínima &
+		Temperatura máxima \\
+		
+		\midrule
+		
+		Operación &
+		\SI{-20}{\celsius} &
+		\SI{60}{\celsius} \\
+		
+		Supervivencia &
+		\SI{-40}{\celsius} &
+		\SI{85}{\celsius} \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+El intervalo de operación representa las temperaturas
+locales de referencia dentro de las cuales se pretende
+mantener el funcionamiento del demodulador.
+
+El intervalo de supervivencia representa las condiciones
+de exposición térmica, con el equipo desenergizado,
+tras las cuales el sistema deberá conservar su
+integridad y recuperar su funcionamiento.
+
+Estos intervalos constituyen hipótesis de ingeniería
+adoptadas para la selección y caracterización de
+componentes, y no corresponden a temperaturas obtenidas
+mediante una simulación térmica de la plataforma ni
+a niveles de calificación ambiental verificados.
+
+
+\subsection{Vacío y radiación}
+\label{subsec:vacio-radiacion}
+
+En el entorno orbital considerado, la transferencia
+de calor por convección resulta despreciable.
+
+La disipación de potencia deberá realizarse principalmente
+mediante conducción a través de la placa de circuito
+impreso y sus elementos de fijación, y mediante
+radiación térmica.
+
+Por este motivo, el diseño deberá contemplar caminos
+adecuados de conducción térmica y materiales compatibles
+con condiciones de vacío, particularmente en lo
+referente a la liberación de compuestos volátiles
+(\emph{outgassing}).
+
+Por otra parte, la exposición a radiación ionizante
+y partículas energéticas puede producir degradaciones
+acumulativas de los componentes electrónicos, así como
+alteraciones transitorias o permanentes de su
+funcionamiento.
+
+Entre los efectos relevantes se encuentran:
+
+\begin{itemize}
+	
+	\item Dosis ionizante total
+	(\emph{Total Ionizing Dose}, TID).
+	
+	\item Efectos de evento único
+	(\emph{Single Event Effects}, SEE).
+	
+	\item Daño por desplazamiento
+	(\emph{Displacement Damage}, DD).
+	
+\end{itemize}
+
+Estos fenómenos pueden afectar parámetros tales como
+la ganancia, la figura de ruido, las corrientes de
+polarización y los umbrales de detección de los
+componentes electrónicos.
+
+Se considera una vida operacional de diseño de doce
+meses en la órbita de referencia. La aptitud de los
+componentes frente a radiación depende de la exposición
+acumulada, su ubicación dentro del satélite y las
+características del blindaje.
+
+La determinación de los niveles de radiación y la
+calificación de los componentes frente a dichos
+fenómenos quedan fuera del alcance del presente
+desarrollo.
+
+
+\subsection{Condiciones mecánicas}
+\label{subsec:condiciones-mecanicas}
+
+Durante el lanzamiento y la separación del vehículo
+lanzador, la plataforma satelital se encuentra expuesta
+a aceleraciones, vibraciones y choques mecánicos.
+
+Estas solicitaciones pueden afectar la integridad de
+la antena, la placa de circuito impreso, las soldaduras
+y las interconexiones de radiofrecuencia.
+
+La implementación física del demodulador deberá
+contemplar una fijación adecuada de sus elementos,
+evitando conexiones susceptibles de perder continuidad
+eléctrica o modificar sus características radioeléctricas
+como consecuencia de las solicitaciones mecánicas.
+
+El análisis estructural y la calificación mecánica
+del sistema no forman parte del alcance del presente
+desarrollo.
+
+
+\subsection{Restricciones físicas y eléctricas}
+\label{subsec:restricciones-fisicas-electricas}
+
+La plataforma de referencia corresponde a un CubeSat
+de configuración 2U, cuyas dimensiones nominales
+exteriores son aproximadamente:
+
+\begin{equation}
+	100 \times 100 \times 227\ \mathrm{mm}.
+\end{equation}
+
+La antena deberá integrarse sobre una de las caras
+de sección transversal del satélite, para lo cual
+se adopta una superficie máxima de diseño de:
+
+\begin{equation}
+	\boxed{
+		96 \times 96\ \mathrm{mm}
+	}
+\end{equation}
+
+Esta restricción condiciona directamente la geometría
+de la antena, particularmente al considerar que la
+longitud de onda correspondiente a la frecuencia de
+operación es de aproximadamente
+\SI{275}{\milli\metre}.
+
+Desde el punto de vista eléctrico, se adopta una tensión
+nominal de alimentación de \SI{3.3}{\volt}, proporcionada
+por el sistema de alimentación eléctrica de la plataforma
+satelital.
+
+Para el dimensionamiento de las etapas electrónicas
+se considera una tolerancia de alimentación de
+$\pm5\,\%$.
+
+Las tensiones mínima y máxima correspondientes resultan:
+
+\begin{align}
+	V_\mathrm{min}
+	&=3.3(1-0.05)\\
+	&=\SI{3.135}{\volt},\\[4pt]
+	V_\mathrm{max}
+	&=3.3(1+0.05)\\
+	&=\SI{3.465}{\volt}.
+\end{align}
+
+Asimismo, se establece una asignación de potencia
+máxima de \SI{1}{\watt} para el demodulador, incluyendo
+las etapas de radiofrecuencia, detección y
+acondicionamiento electrónico.
+
+Esta asignación no incluye el consumo del sistema
+de procesamiento digital posterior.
+
+La corriente correspondiente a la potencia máxima
+y a la tensión nominal de alimentación resulta:
+
+\begin{equation}
+	I_\mathrm{nom,max}
+	=
+	\frac{P_\mathrm{max}}{V_\mathrm{nom}}
+	=
+	\frac{1}{3.3}
+	\approx\SI{303}{\milli\ampere}.
+\end{equation}
+
+Para la tensión mínima de alimentación, suponiendo
+que el demodulador consume la totalidad de la potencia
+asignada, se obtiene:
+
+\begin{equation}
+	I_\mathrm{max}
+	=
+	\frac{P_\mathrm{max}}{V_\mathrm{min}}
+	=
+	\frac{1}{3.135}
+	\approx\SI{319}{\milli\ampere}.
+\end{equation}
+
+Estos valores establecen el límite de corriente
+correspondiente al presupuesto de potencia adoptado
+en régimen permanente y no representan una estimación
+del consumo efectivo del circuito.
+
+La Tabla~\ref{tab:restricciones-fisicas-electricas}
+resume las condiciones de integración consideradas
+para el desarrollo.
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Restricciones físicas y eléctricas
+		consideradas para el demodulador.}
+	\label{tab:restricciones-fisicas-electricas}
+	
+	\begin{tabular}{lcc}
+		\toprule
+		
+		Parámetro &
+		Valor &
+		Carácter \\
+		
+		\midrule
+		
+		Configuración del satélite &
+		2U &
+		Misión \\
+		
+		Superficie máxima de antena &
+		$96\times96$ mm &
+		Adoptado \\
+		
+		Tensión nominal &
+		\SI{3.3}{\volt} &
+		Adoptado \\
+		
+		Tolerancia de alimentación &
+		$\pm5\,\%$ &
+		Adoptado \\
+		
+		Tensión mínima &
+		\SI{3.135}{\volt} &
+		Derivado \\
+		
+		Tensión máxima &
+		\SI{3.465}{\volt} &
+		Derivado \\
+		
+		Potencia máxima &
+		\SI{1}{\watt} &
+		Adoptado \\
+		
+		Corriente a tensión nominal &
+		\SI{303}{\milli\ampere} &
+		Derivado \\
+		
+		Corriente a tensión mínima &
+		\SI{319}{\milli\ampere} &
+		Derivado \\
+		
+		Vida operacional &
+		12 meses &
+		Misión \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+
+\section{Resumen de las condiciones de operación}
+\label{sec:resumen-condiciones-operacion}
+
+Las condiciones establecidas a lo largo del capítulo
+constituyen las entradas de diseño a partir de las
+cuales se derivarán las especificaciones funcionales,
+radioeléctricas, temporales y eléctricas del demodulador.
+
+La Tabla~\ref{tab:resumen-condiciones-operacion}
+consolida los principales parámetros considerados.
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Resumen de las condiciones de operación
+		consideradas para el dimensionamiento del demodulador.}
+	\label{tab:resumen-condiciones-operacion}
+	
+	\begin{tabular}{ll}
+		\toprule
+		
+		Parámetro & Valor \\
+		
+		\midrule
+		
+		\multicolumn{2}{l}{
+			\textbf{Condiciones orbitales}
+		} \\
+		
+		Altitud orbital
+		& \SI{530}{\kilo\metre} \\
+		
+		Orientación nominal
+		& Nadir \\
+		
+		Distancia mínima de referencia
+		& \SI{530}{\kilo\metre} \\
+		
+		Distancia al horizonte terrestre
+		& \SI{2653.63}{\kilo\metre} \\
+		
+		\midrule
+		
+		\multicolumn{2}{l}{
+			\textbf{Condiciones radioeléctricas}
+		} \\
+		
+		Frecuencia nominal de recepción
+		& \SI{1090}{\mega\hertz} \\
+		
+		Desplazamiento Doppler de diseño
+		& $\pm\SI{30}{\kilo\hertz}$ \\
+		
+		Potencia pico transmitida de referencia
+		& 70, 125 y 500 W \\
+		
+		Polarización incidente
+		& Lineal, orientación variable \\
+		
+		Pérdida de polarización asignada
+		& \SI{3}{\dB} \\
+		
+		Potencia recibida a nadir (125 W)
+		& \SI{-99.70}{\dBm} \\
+		
+		Intervalo teórico de potencia recibida
+		& $-116.22$ a $-93.68$ dBm \\
+		
+		Interferencias externas consideradas
+		& 1030 y 1090 MHz \\
+		
+		Transmisor de comunicaciones interno
+		& \SI{915}{\mega\hertz} \\
+		
+		\midrule
+		
+		\multicolumn{2}{l}{
+			\textbf{Condiciones ambientales}
+		} \\
+		
+		Temperatura de operación
+		& $-20$ a $+60$\,${}^\circ$C \\
+		
+		Temperatura de supervivencia
+		& $-40$ a $+85$\,${}^\circ$C \\
+		
+		Medio de operación
+		& Vacío orbital \\
+		
+		Vida operacional de diseño
+		& 12 meses \\
+		
+		\midrule
+		
+		\multicolumn{2}{l}{
+			\textbf{Restricciones físicas y eléctricas}
+		} \\
+		
+		Configuración de la plataforma
+		& CubeSat 2U \\
+		
+		Superficie máxima de antena
+		& $96\times96$ mm \\
+		
+		Tensión nominal de alimentación
+		& \SI{3.3}{\volt} \\
+		
+		Intervalo de alimentación
+		& 3.135 a 3.465 V \\
+		
+		Potencia máxima asignada
+		& \SI{1}{\watt} \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Los niveles de potencia recibida corresponden a las
+hipótesis de ganancia y desacoplamiento de polarización
+adoptadas para el presupuesto de enlace preliminar.
+
+La determinación de las características definitivas
+de la antena y de la cadena de recepción permitirá
+actualizar dichos valores y evaluar el cumplimiento
+de las especificaciones del sistema.

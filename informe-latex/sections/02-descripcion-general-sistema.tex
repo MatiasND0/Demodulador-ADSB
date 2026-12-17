@@ -1,0 +1,354 @@
+\chapter{Descripción general del sistema}
+\label{chap:descripcion-general-sistema}
+
+\section{Contexto de la misión}
+\label{sec:contexto-mision}
+
+El sistema objeto de este desarrollo forma parte de una misión
+satelital destinada a la recepción de información aeronáutica
+mediante la captación de transmisiones ADS--B desde una plataforma
+en órbita baja terrestre.
+
+La misión considera la utilización de un satélite basado en el
+estándar CubeSat, cuya arquitectura modular permite integrar los
+distintos subsistemas necesarios para su operación. Entre ellos se
+encuentran el sistema de alimentación eléctrica (EPS), la computadora
+de a bordo (OBC), el sistema de determinación y control de actitud
+(ADCS), el sistema de comunicaciones y la carga útil.
+
+La carga útil constituye el conjunto de elementos destinados al
+cumplimiento del objetivo principal de la misión. En el caso
+considerado, su función consiste en recibir las transmisiones ADS--B
+provenientes de las aeronaves ubicadas dentro de la región observada
+por el satélite y recuperar la información contenida en ellas.
+
+El sistema de recepción se divide funcionalmente en dos etapas.
+La primera comprende la captación, recepción y demodulación de las
+señales radioeléctricas, mientras que la segunda se encarga del
+procesamiento digital y la recuperación de la información
+aeronáutica.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[
+		node distance=7mm,
+		bloque/.style={
+			draw,
+			rounded corners=2pt,
+			align=center,
+			minimum width=43mm,
+			minimum height=10mm
+		},
+		auxiliar/.style={
+			bloque,
+			minimum width=16mm
+		},
+		destacado/.style={
+			bloque,
+			thick,
+			fill=blue!8
+		}
+		]
+		
+		\node[bloque] (aircraft)
+		{Aeronaves\\Transmisiones ADS--B};
+		
+		\node[destacado, below=13mm of aircraft] (demod)
+		{Demodulador ADS--B};
+		
+		\node[bloque, below=of demod] (digital)
+		{Procesamiento digital};
+		
+		\node[bloque, below=of digital] (obc)
+		{Computadora de a bordo};
+		
+		\node[bloque, below=of obc] (comms)
+		{Comunicaciones};
+		
+		\node[bloque, below=15mm of comms] (ground)
+		{Estación terrena};
+		
+		\node[auxiliar, left=12mm of demod] (eps)
+		{EPS};
+		
+		\node[auxiliar, left=12mm of obc] (adcs)
+		{ADCS};
+		
+		\draw[->] (aircraft) --
+		node[right] {\SI{1090}{\mega\hertz}} (demod);
+		
+		\draw[->] (demod) --
+		node[right] {\small Pulsos digitales} (digital);
+		
+		\draw[->] (digital) -- (obc);
+		\draw[->] (obc) -- (comms);
+		\draw[->] (comms) -- (ground);
+		\draw[->] (eps) -- (demod);
+		\draw[dashed] (adcs) -- (obc);
+		
+		\begin{scope}[on background layer]
+			\node[
+			draw,
+			dashed,
+			rounded corners,
+			fit=(demod)(digital),
+			inner sep=4mm,
+			label=above right:{\small Carga útil ADS--B}
+			] (payload) {};
+			
+			\node[
+			draw,
+			dashed,
+			rounded corners,
+			fit=(payload)(eps)(adcs)(obc)(comms),
+			inner sep=6mm,
+			label=above left:{\small CubeSat}
+			] {};
+		\end{scope}
+		
+	\end{tikzpicture}
+	\caption{Ubicación funcional del demodulador ADS--B dentro
+		de la arquitectura general de la misión.}
+	\label{fig:contexto-mision}
+\end{figure}
+
+La información recuperada por el sistema de procesamiento digital
+puede ser transferida a la computadora de a bordo para su
+almacenamiento, procesamiento adicional y posterior transmisión
+hacia el segmento terreno.
+
+Dentro de esta arquitectura, el demodulador constituye la primera
+etapa de adquisición de información de la carga útil. Su desempeño
+condiciona la capacidad del sistema para recuperar los mensajes
+transmitidos por las aeronaves, dado que cualquier pérdida o
+deformación significativa de la información durante la recepción
+puede comprometer su procesamiento posterior.
+
+
+\section{Funciones del demodulador}
+\label{sec:funciones-demodulador}
+
+El demodulador ADS--B tiene como función principal transformar
+las señales electromagnéticas recibidas en una representación
+digital que conserve la información contenida en la modulación
+de la señal original.
+
+Las transmisiones consideradas se encuentran centradas nominalmente
+en \SI{1090}{\mega\hertz} y utilizan una modulación por posición
+de pulsos. En consecuencia, la información transmitida se encuentra
+asociada a la ubicación temporal de los pulsos que conforman la
+señal, por lo que su preservación constituye una condición
+fundamental para el funcionamiento del sistema.
+
+Desde una perspectiva funcional, el demodulador debe satisfacer
+las funciones enumeradas en la Tabla~\ref{tab:funciones-demodulador}.
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Funciones principales del demodulador ADS--B.}
+	\label{tab:funciones-demodulador}
+	
+	\begin{tabular}{
+			p{0.13\linewidth}
+			p{0.23\linewidth}
+			p{0.54\linewidth}
+		}
+		\toprule
+		Identificador & Función & Descripción \\
+		\midrule
+		
+		FUN-01 &
+		Captación &
+		Captar las ondas electromagnéticas provenientes
+		de las aeronaves. \\
+		
+		FUN-02 &
+		Selectividad &
+		Seleccionar la banda de frecuencias de interés
+		y atenuar las señales fuera de ella. \\
+		
+		FUN-03 &
+		Amplificación &
+		Adecuar los niveles de potencia de las señales
+		recibidas para su posterior detección. \\
+		
+		FUN-04 &
+		Detección &
+		Recuperar la envolvente de la señal modulada. \\
+		
+		FUN-05 &
+		Acondicionamiento &
+		Adecuar la señal detectada preservando sus
+		características temporales. \\
+		
+		FUN-06 &
+		Conversión digital &
+		Transformar la señal acondicionada en una
+		secuencia de pulsos de niveles lógicos definidos. \\
+		
+		FUN-07 &
+		Transferencia &
+		Proporcionar la señal resultante al sistema
+		de procesamiento digital. \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Estas funciones establecen las operaciones que debe realizar
+el sistema, independientemente de la tecnología o de los
+componentes electrónicos seleccionados para su implementación.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[
+		bloque/.style={
+			draw,
+			thick,
+			rounded corners=2pt,
+			minimum width=40mm,
+			minimum height=25mm,
+			align=center,
+			fill=blue!8
+		}
+		]
+		
+		\node[bloque] (demod)
+		{Demodulador\\ADS--B};
+		
+		\draw[<-] (demod.west) -- ++(-22mm,0)
+		node[midway,above,align=center]
+		{\small Señal RF\\\small \SI{1090}{\mega\hertz}};
+		
+		\draw[->] (demod.east) -- ++(22mm,0)
+		node[midway,above,align=center]
+		{\small Pulsos\\\small digitales};
+		
+		\draw[<-] (demod.north) -- ++(0,12mm)
+		node[midway,right]
+		{\small Alimentación};
+		
+		\draw[dashed] (demod.south) -- ++(0,-10mm)
+		node[below]
+		{\small Condiciones ambientales};
+		
+	\end{tikzpicture}
+	\caption{Representación funcional del demodulador
+		como caja negra.}
+	\label{fig:demodulador-caja-negra}
+\end{figure}
+
+La señal digital obtenida a la salida del demodulador no representa
+directamente los bits que conforman el mensaje ADS--B, sino una
+secuencia de pulsos cuya distribución temporal permite recuperar
+posteriormente la información transmitida.
+
+Esta distinción permite separar las funciones de recepción y
+demodulación de aquellas correspondientes a la sincronización,
+recuperación de bits, detección de errores y decodificación
+de mensajes.
+
+
+\section{Límites e interfaces del sistema}
+\label{sec:limites-interfaces}
+
+La definición de los límites del sistema permite identificar los
+elementos que forman parte del desarrollo y establecer las
+interacciones entre el demodulador y su entorno.
+
+El límite de entrada se establece en la captación de las ondas
+electromagnéticas incidentes sobre la antena de recepción, mientras
+que el límite de salida corresponde a la entrega de una señal
+digital al dispositivo encargado de su procesamiento.
+
+Además del flujo principal de información, el demodulador
+presenta interfaces eléctricas, mecánicas, térmicas y
+electromagnéticas asociadas a su integración dentro de la
+plataforma satelital.
+
+Las principales interfaces externas se identifican en la
+Tabla~\ref{tab:interfaces-demodulador}.
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Interfaces externas del demodulador ADS--B.}
+	\label{tab:interfaces-demodulador}
+	
+	\begin{tabular}{
+			p{0.09\linewidth}
+			p{0.20\linewidth}
+			p{0.24\linewidth}
+			p{0.36\linewidth}
+		}
+		\toprule
+		ID & Interfaz & Elemento relacionado &
+		Parámetros principales \\
+		\midrule
+		
+		IF-01 &
+		Radioeléctrica &
+		Entorno de propagación &
+		Frecuencia, potencia, polarización y dirección
+		de incidencia. \\
+		
+		IF-02 &
+		Alimentación &
+		EPS &
+		Tensión, corriente, consumo y calidad
+		de alimentación. \\
+		
+		IF-03 &
+		Digital &
+		MCU o FPGA &
+		Niveles lógicos, temporización e impedancia
+		de carga. \\
+		
+		IF-04 &
+		Mecánica &
+		Estructura del CubeSat &
+		Dimensiones, masa, montaje y fijación. \\
+		
+		IF-05 &
+		Térmica &
+		Plataforma satelital &
+		Temperatura de operación y transferencia de calor. \\
+		
+		IF-06 &
+		Electromagnética &
+		Subsistemas electrónicos y de comunicaciones &
+		Emisiones, inmunidad, acoplamiento e
+		interferencias. \\
+		
+		IF-07 &
+		Orientación &
+		ADCS &
+		Dirección de apuntamiento y estabilidad angular. \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+La interfaz radioeléctrica establece las condiciones bajo las
+cuales las señales provenientes de las aeronaves ingresan al
+sistema. Sus características dependen tanto de las propiedades
+de las transmisiones como de la geometría del enlace y del
+entorno electromagnético.
+
+La interfaz de alimentación determina las condiciones eléctricas
+disponibles para el funcionamiento de los circuitos que conforman
+el demodulador, mientras que la interfaz digital establece las
+condiciones necesarias para transferir los pulsos recuperados
+al dispositivo de procesamiento posterior.
+
+Las interfaces mecánica, térmica y electromagnética condicionan
+la implementación física del sistema y su compatibilidad con
+los restantes subsistemas del CubeSat. Por su parte, la orientación
+de la plataforma determina la dirección de observación de la
+antena y, consecuentemente, las condiciones de recepción.
+
+La caracterización de estas interfaces permitirá establecer
+posteriormente los requisitos del demodulador y constituirá
+la base para la selección y el dimensionamiento de su
+arquitectura interna.

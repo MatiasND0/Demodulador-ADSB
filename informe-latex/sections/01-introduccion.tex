@@ -1,77 +1,167 @@
-\section{Introducción}
-\label{sec:introduccion}
+\chapter{Introducción}
+\label{chap:introduccion}
 
-El sistema ADS--B permite que las aeronaves transmitan periódicamente información
-relativa a su identificación, posición y estado de vuelo. La recepción de estas
-señales se realiza habitualmente mediante estaciones terrestres, cuya cobertura
-se encuentra condicionada por la línea de vista radioeléctrica y por la
-disponibilidad de infraestructura de recepción.
+La vigilancia del tránsito aéreo constituye una herramienta fundamental
+para conocer la posición, identificación y estado de vuelo de las
+aeronaves. Entre las tecnologías utilizadas para este propósito se
+encuentra el sistema \emph{Automatic Dependent Surveillance--Broadcast}
+(ADS--B), mediante el cual las aeronaves transmiten periódicamente
+información obtenida de sus sistemas de navegación y demás instrumentos
+de a bordo.
 
-Como consecuencia, existen regiones donde la cobertura terrestre puede resultar
-limitada o inexistente, particularmente sobre océanos, zonas remotas y áreas con
-baja densidad de estaciones receptoras. Esta dependencia de infraestructura en
-tierra puede producir discontinuidades en la disponibilidad de información sobre
-las aeronaves que atraviesan dichas regiones.
+La recepción de estas transmisiones se realiza habitualmente mediante
+estaciones terrestres distribuidas geográficamente. Sin embargo, debido
+a las características de propagación de las señales radioeléctricas
+y a la necesidad de disponer de infraestructura de recepción, la
+cobertura de estos sistemas presenta limitaciones en determinadas
+regiones.
 
-La recepción de señales ADS--B desde una plataforma en órbita baja terrestre
-(LEO) permite abordar este problema desde una geometría diferente. Un receptor
-embarcado puede observar simultáneamente una extensa región de la superficie y
-recibir transmisiones provenientes de aeronaves que se encuentran fuera del
-alcance de estaciones terrestres. De esta manera, la plataforma orbital puede
-complementar las redes existentes y contribuir a extender la disponibilidad de
-información ADS--B sobre regiones con cobertura limitada.
+La utilización de plataformas satelitales en órbita baja terrestre
+permite abordar esta problemática mediante la recepción de señales
+desde el espacio. En particular, los satélites basados en el estándar
+CubeSat constituyen una alternativa para el desarrollo de sistemas
+de recepción embarcados, sujetos a restricciones dimensionales,
+energéticas y ambientales propias de este tipo de plataformas.
 
-Esta capacidad presenta, sin embargo, condiciones de recepción considerablemente
-más exigentes que las de un sistema terrestre. La mayor distancia entre las
-aeronaves y el receptor produce una elevada atenuación del enlace, mientras que
-la geometría orbital genera variaciones continuas en la distancia, orientación
-y condiciones de recepción. A esto se suman los reducidos niveles de potencia
-recibida y la posibilidad de recibir simultáneamente señales provenientes de
-múltiples aeronaves dentro del área de cobertura.
-
-En este contexto, se estudia el desarrollo de una cadena de recepción embarcada
-capaz de captar señales ADS--B en \SI{1090}{\mega\hertz}, acondicionarlas y
-convertirlas en una representación digital apta para su procesamiento posterior.
-El receptor constituye la interfaz entre las transmisiones radioeléctricas
-provenientes de las aeronaves y el sistema de procesamiento a bordo del
-satélite.
-
-\subsection{Objetivo}
-\label{subsec:objetivo}
-
-Desarrollar un receptor y demodulador ADS--B capaz de operar con los niveles de
-señal esperados en una plataforma en órbita baja terrestre y de proporcionar una
-salida digital que preserve las características temporales necesarias para la
-posterior recuperación de la información transmitida por las aeronaves.
-
-El desarrollo contempla el dimensionamiento de la cadena de radiofrecuencia, el
-filtrado y la amplificación de las señales recibidas, la adaptación de
-impedancias, la detección de envolvente y el acondicionamiento de la señal hasta
-obtener niveles digitales compatibles con las etapas posteriores de
+En este contexto, el presente trabajo aborda el diseño y desarrollo
+de un demodulador de señales ADS--B de \SI{1090}{\mega\hertz}
+destinado a operar como parte de la carga útil de un CubeSat.
+El sistema comprende las etapas necesarias para captar las
+transmisiones de las aeronaves, acondicionar las señales recibidas
+y obtener una representación digital adecuada para su posterior
 procesamiento.
 
-\subsection{Alcance}
-\label{subsec:alcance}
 
-El desarrollo abarca la cadena de recepción y demodulación comprendida entre la
-captación de las transmisiones ADS--B en \SI{1090}{\mega\hertz} y la generación
-de una señal digital que conserve la información temporal necesaria para su
-procesamiento posterior.
+\section{Motivación}
+\label{sec:motivacion}
 
-Se consideran dentro del alcance el análisis de las condiciones del enlace entre
-las aeronaves y la plataforma orbital, la estimación de los niveles de potencia
-esperados en recepción, la selección y caracterización de la antena, la
-amplificación y el filtrado en radiofrecuencia, la adaptación entre etapas, la
-detección de la señal, el filtrado en banda base y su conversión a niveles
-digitales.
+La cobertura proporcionada por las estaciones terrestres de
+recepción ADS--B se encuentra condicionada por su ubicación
+geográfica, la altura de las aeronaves y la disponibilidad de
+una trayectoria de propagación adecuada. Estas condiciones
+dificultan la recepción de transmisiones sobre regiones oceánicas,
+zonas remotas y territorios con escasa infraestructura de vigilancia.
 
-También forman parte del desarrollo la evaluación del comportamiento de la
-cadena frente al rango esperado de señales de entrada y la verificación de que
-las etapas de acondicionamiento preserven adecuadamente las características
-temporales necesarias para una posterior demodulación y decodificación.
+La incorporación de receptores ADS--B en plataformas orbitales
+permite complementar los sistemas terrestres mediante la
+observación de extensas regiones de la superficie terrestre,
+sin requerir infraestructura de recepción distribuida dentro
+de cada área observada.
 
-El procesamiento posterior de los mensajes ADS--B, incluyendo la detección del
-preámbulo, la recuperación de los bits transmitidos, la decodificación de los
-campos del mensaje y la interpretación de la información aeronáutica, se
-considera fuera del alcance de este desarrollo y corresponde a etapas
-posteriores del sistema.
+Sin embargo, la recepción desde el espacio presenta condiciones
+considerablemente diferentes de las encontradas en aplicaciones
+terrestres. Las mayores distancias de propagación, los bajos
+niveles de potencia recibida, el desplazamiento Doppler y la
+presencia simultánea de múltiples transmisiones plantean desafíos
+particulares para el diseño de la cadena de recepción.
+
+A estas condiciones se suman las restricciones impuestas por
+la plataforma satelital, tales como la disponibilidad limitada
+de energía, masa y espacio físico, así como la exposición a
+condiciones ambientales diferentes de aquellas presentes en
+aplicaciones terrestres.
+
+La motivación del presente desarrollo radica en estudiar y
+resolver estas problemáticas mediante el diseño de un sistema
+de recepción y demodulación específico para esta aplicación.
+Se busca establecer una solución fundamentada en el análisis
+de las condiciones de operación, el dimensionamiento de sus
+etapas y la evaluación de su desempeño, permitiendo comprender
+los fenómenos físicos y eléctricos que condicionan la recepción
+de señales ADS--B desde una plataforma orbital.
+
+
+\section{Objetivos}
+\label{sec:objetivos}
+
+\subsection{Objetivo general}
+\label{subsec:objetivo-general}
+
+Diseñar y desarrollar un demodulador de señales ADS--B de
+\SI{1090}{\mega\hertz} destinado a operar a bordo de un CubeSat
+en órbita baja terrestre, capaz de recibir las transmisiones
+provenientes de las aeronaves y convertirlas en una señal digital
+que preserve la información temporal necesaria para su posterior
+procesamiento.
+
+
+\subsection{Objetivos específicos}
+\label{subsec:objetivos-especificos}
+
+\begin{itemize}
+	
+	\item Caracterizar las señales ADS--B desde el punto de
+	vista radioeléctrico, espectral y temporal.
+	
+	\item Analizar las condiciones del enlace entre las
+	aeronaves y la plataforma satelital.
+	
+	\item Identificar las restricciones funcionales, eléctricas,
+	físicas y ambientales impuestas por el CubeSat.
+	
+	\item Derivar las especificaciones y los requisitos técnicos
+	del sistema de recepción.
+	
+	\item Definir y justificar la arquitectura del demodulador.
+	
+	\item Diseñar y caracterizar la antena de recepción.
+	
+	\item Dimensionar las etapas de amplificación, filtrado y
+	adaptación de impedancias de la cadena de radiofrecuencia.
+	
+	\item Diseñar las etapas de detección de envolvente y
+	acondicionamiento en banda base.
+	
+	\item Establecer las características eléctricas y temporales
+	de la interfaz con el sistema de procesamiento digital.
+	
+	\item Evaluar el desempeño del sistema mediante cálculos
+	analíticos, simulaciones y ensayos experimentales.
+	
+	\item Verificar el cumplimiento de los requisitos
+	establecidos.
+	
+\end{itemize}
+
+
+\section{Alcance}
+\label{sec:alcance}
+
+El presente trabajo comprende el desarrollo de la cadena de
+recepción y demodulación de señales ADS--B de
+\SI{1090}{\mega\hertz}, desde la captación de las ondas
+electromagnéticas mediante la antena hasta la generación de
+una señal digital compatible con un sistema de procesamiento
+basado en un microcontrolador o una FPGA.
+
+El desarrollo contempla el análisis de las condiciones orbitales,
+el presupuesto de enlace radioeléctrico y la caracterización de
+las señales e interferencias esperadas. A partir de estos
+análisis se establecen los requisitos que condicionan la
+arquitectura y el dimensionamiento del sistema.
+
+Desde el punto de vista del diseño electrónico, se consideran
+la antena de recepción, las etapas de amplificación y filtrado
+en radiofrecuencia, las redes de adaptación de impedancias,
+la detección de envolvente, el filtrado en banda base y la
+conversión de la señal analógica a niveles lógicos.
+
+Asimismo, se contempla el análisis de las restricciones
+asociadas a la integración del demodulador dentro de un
+CubeSat, incluyendo aspectos eléctricos, dimensionales,
+térmicos y ambientales, en la medida en que estos condicionen
+su diseño y funcionamiento.
+
+La verificación del sistema comprende la evaluación de sus
+características radioeléctricas, eléctricas y temporales
+mediante herramientas analíticas, simulaciones y ensayos
+experimentales.
+
+Quedan fuera del alcance el diseño de los restantes subsistemas
+del satélite, la implementación completa del procesamiento
+digital de los mensajes ADS--B, la interpretación de la
+información aeronáutica recibida y su transmisión hacia
+estaciones terrestres. La interacción con dichos sistemas
+se considera únicamente a efectos de establecer las interfaces
+y condiciones necesarias para el funcionamiento del
+demodulador.

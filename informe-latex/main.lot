@@ -1,0 +1,30 @@
+\babel@toc {spanish}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Funciones principales del demodulador ADS--B.}}{11}{table.caption.5}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces Interfaces externas del demodulador ADS--B.}}{12}{table.caption.7}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Estructura del bloque de datos DF17.}}{17}{table.caption.11}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Posiciones temporales de los pulsos del preámbulo.}}{17}{table.caption.13}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Características temporales de la señal ADS--B.}}{19}{table.caption.15}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Parámetros de misión considerados para el diseño.}}{21}{table.caption.17}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Distancias de propagación consideradas.}}{23}{table.caption.19}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Potencias pico de transmisión consideradas.}}{24}{table.caption.20}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Variables de la ecuación de transmisión de Friis.}}{25}{table.caption.21}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Pérdidas de propagación en espacio libre a \SI {1090}{\mega \hertz }.}}{25}{table.caption.22}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Presupuesto de enlace para el caso principal de diseño.}}{29}{table.caption.27}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces Potencias pico disponibles en recepción para los escenarios considerados.}}{29}{table.caption.28}%
+\contentsline {table}{\numberline {4.8}{\ignorespaces Comparación de los niveles de potencia recibida de referencia.}}{31}{table.caption.30}%
+\contentsline {table}{\numberline {4.9}{\ignorespaces Intervalos térmicos adoptados para el diseño.}}{33}{table.caption.33}%
+\contentsline {table}{\numberline {4.10}{\ignorespaces Restricciones físicas y eléctricas consideradas para el demodulador.}}{35}{table.caption.34}%
+\contentsline {table}{\numberline {4.11}{\ignorespaces Resumen de las condiciones de operación consideradas para el dimensionamiento del demodulador.}}{36}{table.caption.35}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }

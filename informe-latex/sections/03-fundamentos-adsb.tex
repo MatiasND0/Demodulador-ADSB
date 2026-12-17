@@ -1,0 +1,815 @@
+\chapter{Fundamentos ADS--B}
+\label{chap:fundamentos-adsb}
+
+El diseño de un sistema de recepción requiere conocer previamente
+las características de las señales que deberá procesar. En este
+capítulo se presentan los fundamentos del enlace ADS--B de
+\SI{1090}{\mega\hertz}, su principio de modulación, la estructura
+de sus transmisiones y las características temporales que
+condicionan el diseño del demodulador.
+
+
+\section{Enlace 1090ES}
+\label{sec:enlace-1090es}
+
+El sistema \emph{Automatic Dependent Surveillance--Broadcast}
+(ADS--B) permite que las aeronaves transmitan periódicamente
+información relativa a su identificación, posición, velocidad
+y estado de vuelo. Esta información es obtenida a partir de
+los sistemas de navegación y demás instrumentos instalados
+a bordo.
+
+Una de las tecnologías utilizadas para implementar ADS--B
+es el enlace \emph{1090 MHz Extended Squitter} (1090ES),
+desarrollado como una extensión del sistema de vigilancia
+aeronáutica Mode~S.
+
+El sistema Mode~S utiliza dos frecuencias diferenciadas para
+establecer sus comunicaciones. Las interrogaciones provenientes
+de radares secundarios y sistemas anticolisión se realizan a
+\SI{1030}{\mega\hertz}, mientras que las respuestas de los
+transpondedores se transmiten a \SI{1090}{\mega\hertz}.
+
+A diferencia de las respuestas convencionales del transpondedor,
+los mensajes Extended Squitter se transmiten espontáneamente,
+sin requerir una interrogación previa.
+
+El canal de \SI{1090}{\mega\hertz} no se encuentra destinado
+exclusivamente a ADS--B, sino que es compartido con otras
+transmisiones de los sistemas de vigilancia aeronáutica.
+Por este motivo, el receptor debe operar en presencia de
+señales que presentan características espectrales y temporales
+similares a las transmisiones de interés.
+
+Las transmisiones 1090ES se realizan mediante mensajes de
+112 bits, utilizando una modulación por posición de pulsos
+y una tasa de transmisión de \SI{1}{\mega\bit\per\second}.
+
+
+\section{Modulación por posición de pulsos}
+\label{sec:modulacion-ppm}
+
+La modulación por posición de pulsos
+(\emph{Pulse Position Modulation}, PPM) es una técnica en la
+cual la información se representa mediante la ubicación temporal
+de un pulso dentro de un intervalo determinado.
+
+En el enlace 1090ES, cada bit ocupa un intervalo temporal
+de duración constante:
+
+\begin{equation}
+	T_b = \SI{1}{\micro\second}.
+	\label{eq:periodo-bit}
+\end{equation}
+
+Este intervalo se divide en dos regiones de igual duración,
+dentro de las cuales puede ubicarse un pulso de radiofrecuencia
+de duración nominal:
+
+\begin{equation}
+	T_p = \frac{T_b}{2}
+	= \SI{0.5}{\micro\second}.
+	\label{eq:duracion-pulso}
+\end{equation}
+
+Cuando se transmite un bit de valor lógico uno, el pulso
+ocupa la primera mitad del intervalo. Cuando se transmite
+un bit de valor lógico cero, el pulso ocupa la segunda mitad.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[
+		x=3cm,
+		y=0.8cm,
+		>=latex
+		]
+		
+		\foreach \offset/\bit in {0/1,1.6/0} {
+			
+			\begin{scope}[shift={(\offset,0)}]
+				
+				\draw[->] (-0.1,0) -- (1.15,0)
+				node[right] {$t$};
+				
+				\draw[->] (0,-0.15) -- (0,1.7)
+				node[above] {$m(t)$};
+				
+				\draw[dashed,gray]
+				(0.5,0) -- (0.5,1.4);
+				
+				\draw[dashed,gray]
+				(1,0) -- (1,1.4);
+				
+				\ifnum\bit=1
+				\draw[thick,blue!70!black]
+				(0,0) -- (0,1)
+				-- (0.5,1) -- (0.5,0)
+				-- (1,0);
+				\else
+				\draw[thick,blue!70!black]
+				(0,0) -- (0.5,0)
+				-- (0.5,1) -- (1,1)
+				-- (1,0);
+				\fi
+				
+				\node[above] at (0.5,1.5)
+				{Bit \bit};
+				
+				\node[below] at (0,0) {$0$};
+				\node[below] at (0.5,0) {$T_p$};
+				\node[below] at (1,0) {$T_b$};
+				
+				\node[left] at (0,1) {$1$};
+				
+				\draw[<->]
+				(0,-0.65) -- (1,-0.65)
+				node[midway,below]
+				{\SI{1}{\micro\second}};
+				
+			\end{scope}
+		}
+		
+	\end{tikzpicture}
+	\caption{Representación de los estados lógicos
+		mediante modulación PPM.}
+	\label{fig:modulacion-ppm}
+\end{figure}
+
+La tasa de transmisión resulta del inverso de la duración
+de cada intervalo de bit:
+
+\begin{equation}
+	R_b = \frac{1}{T_b}
+	= \frac{1}{1 \cdot 10^{-6}}
+	= \SI{1}{\mega\bit\per\second}.
+	\label{eq:tasa-transmision}
+\end{equation}
+
+
+\subsection{Representación matemática de la señal}
+\label{subsec:modelo-matematico-ppm}
+
+La portadora de radiofrecuencia puede representarse mediante
+una función sinusoidal:
+
+\begin{equation}
+	s_c(t) = A_c \cos(2\pi f_c t+\phi),
+	\label{eq:portadora-rf}
+\end{equation}
+
+donde $A_c$ representa la amplitud de la portadora,
+$f_c$ su frecuencia y $\phi$ su fase.
+
+Para el enlace considerado:
+
+\begin{equation}
+	f_c = \SI{1090}{\mega\hertz}.
+\end{equation}
+
+Para representar la modulación se define inicialmente un
+pulso rectangular unitario:
+
+\begin{equation}
+	p(t)=
+	\begin{cases}
+		1, & 0 \leq t < T_p,\\
+		0, & \text{en otro caso}.
+	\end{cases}
+	\label{eq:pulso-rectangular}
+\end{equation}
+
+Siendo $b_k \in \{0,1\}$ el valor del bit correspondiente
+al intervalo $k$, la posición temporal del pulso dentro
+de dicho intervalo queda determinada por:
+
+\begin{equation}
+	\tau_k = (1-b_k)T_p.
+	\label{eq:posicion-pulso}
+\end{equation}
+
+De esta manera:
+
+\begin{equation}
+	\tau_k =
+	\begin{cases}
+		0,   & b_k=1,\\
+		T_p, & b_k=0.
+	\end{cases}
+\end{equation}
+
+La envolvente correspondiente a una secuencia de $N$ bits
+puede expresarse como:
+
+\begin{equation}
+	m(t)=
+	\sum_{k=0}^{N-1}
+	p\left(t-kT_b-(1-b_k)T_p\right).
+	\label{eq:envolvente-ppm}
+\end{equation}
+
+Finalmente, la señal modulada ideal correspondiente al
+bloque de datos resulta:
+
+\begin{equation}
+	\boxed{
+		s(t)=A_c\,m(t)\cos(2\pi f_c t+\phi)
+	}
+	\label{eq:senal-modulada-ppm}
+\end{equation}
+
+Esta expresión representa una portadora de radiofrecuencia
+cuya presencia o ausencia queda determinada por la posición
+de los pulsos de la envolvente.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[
+		x=1.35cm,
+		y=0.8cm,
+		>=latex
+		]
+		
+		\foreach \k/\b in {0/1,1/0,2/1,3/1,4/0,5/0,6/1,7/0} {
+			
+			\draw[dashed,gray!50]
+			(\k,-2.5) -- (\k,1.8);
+			
+			\draw[dotted,gray!40]
+			({\k+0.5},-2.5) -- ({\k+0.5},1.3);
+			
+			\node[above] at ({\k+0.5},1.8) {\b};
+			
+			\pgfmathsetmacro{\inicio}{\k+(1-\b)*0.5}
+			\pgfmathsetmacro{\fin}{\inicio+0.5}
+			
+			% Envolvente ideal
+			\draw[thick,blue!70!black]
+			(\k,0) -- (\inicio,0)
+			-- (\inicio,1) -- (\fin,1)
+			-- (\fin,0) -- ({\k+1},0);
+			
+			% Portadora ilustrativa
+			\draw[thick]
+			(\k,-2) -- (\inicio,-2);
+			
+			\draw[
+			blue!70!black,
+			domain=\inicio:\fin,
+			samples=80,
+			smooth
+			]
+			plot (\x,{-2+0.6*sin(360*8*(\x-\inicio))});
+			
+			\draw[thick]
+			(\fin,-2) -- ({\k+1},-2);
+		}
+		
+		\draw[dashed,gray!50] (8,-2.5) -- (8,1.8);
+		
+		\node[left] at (0,0.5) {$m(t)$};
+		\node[left] at (0,-2) {$s(t)$};
+		
+		\draw[->] (0,-3) -- (8.3,-3)
+		node[right] {$t$};
+		
+		\foreach \k in {0,...,8} {
+			\draw (\k,-2.9) -- (\k,-3.1);
+			\node[below] at (\k,-3.1) {\k};
+		}
+		
+		\node[below] at (4,-3.65)
+		{Tiempo (\si{\micro\second})};
+		
+	\end{tikzpicture}
+	\caption{Representación de una secuencia de bits
+		mediante modulación PPM y su correspondiente señal
+		de radiofrecuencia. La frecuencia de la portadora
+		se representa de manera ilustrativa.}
+	\label{fig:senal-modulada-ppm}
+\end{figure}
+
+Dado que la información se encuentra contenida en la posición
+temporal de los pulsos y no en la fase de la portadora,
+es posible recuperar la modulación mediante una técnica
+de detección no coherente basada en la extracción de
+su envolvente.
+
+Esta propiedad constituye uno de los fundamentos para el
+desarrollo de la arquitectura del demodulador.
+
+
+\section{Estructura de los mensajes}
+\label{sec:estructura-mensajes}
+
+Una transmisión 1090ES se encuentra compuesta por dos
+regiones diferenciadas: un preámbulo de sincronización
+y un bloque de datos.
+
+El preámbulo posee una duración de \SI{8}{\micro\second}
+y está formado por cuatro pulsos de radiofrecuencia ubicados
+en posiciones temporales preestablecidas. Su función
+consiste en proporcionar una referencia que permita identificar
+el comienzo de una posible transmisión Mode~S y establecer
+la temporización necesaria para recuperar los bits posteriores.
+
+El bloque de datos se encuentra inmediatamente después del
+preámbulo y está constituido por 112 bits transmitidos
+mediante PPM.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[
+		bloque/.style={
+			draw,
+			minimum height=13mm,
+			align=center
+		},
+		>=latex
+		]
+		
+		\node[
+		bloque,
+		minimum width=28mm,
+		fill=gray!10
+		] (pre) {Preámbulo\\4 pulsos};
+		
+		\node[
+		bloque,
+		minimum width=85mm,
+		fill=blue!8,
+		right=0mm of pre
+		] (datos) {Bloque de datos\\112 bits};
+		
+		\draw[<->]
+		([yshift=4mm]pre.north west)
+		--
+		([yshift=4mm]pre.north east)
+		node[midway,above]
+		{\SI{8}{\micro\second}};
+		
+		\draw[<->]
+		([yshift=4mm]datos.north west)
+		--
+		([yshift=4mm]datos.north east)
+		node[midway,above]
+		{\SI{112}{\micro\second}};
+		
+		\draw[<->]
+		([yshift=-4mm]pre.south west)
+		--
+		([yshift=-4mm]datos.south east)
+		node[midway,below]
+		{\SI{120}{\micro\second}};
+		
+	\end{tikzpicture}
+	\caption{Estructura general de una transmisión
+		ADS--B 1090ES. Representación no proporcional.}
+	\label{fig:estructura-mensaje-adsb}
+\end{figure}
+
+La duración total de la transmisión resulta:
+
+\begin{equation}
+	T_\mathrm{mensaje}=T_\mathrm{pre}+NT_b.
+	\label{eq:duracion-mensaje}
+\end{equation}
+
+Reemplazando los valores correspondientes:
+
+\begin{align}
+	T_\mathrm{mensaje}
+	&= \SI{8}{\micro\second}
+	+112\cdot\SI{1}{\micro\second}\\
+	&= \SI{120}{\micro\second}.
+\end{align}
+
+Para los mensajes ADS--B transmitidos por aeronaves mediante
+el formato DF17 (\emph{Downlink Format 17}), los 112 bits
+se distribuyen en los cinco campos presentados en la
+Tabla~\ref{tab:estructura-df17}.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Estructura del bloque de datos DF17.}
+	\label{tab:estructura-df17}
+	
+	\begin{tabular}{lcl}
+		\toprule
+		Campo & Longitud (bits) & Descripción \\
+		\midrule
+		DF & 5  & Formato del mensaje \\
+		CA & 3  & Capacidades del transpondedor \\
+		AA & 24 & Dirección ICAO de la aeronave \\
+		ME & 56 & Información ADS--B \\
+		PI & 24 & Campo de paridad \\
+		\midrule
+		Total & 112 & \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+El contenido de estos campos permite transmitir diferentes
+tipos de información, incluyendo la identificación, posición
+y velocidad de la aeronave.
+
+Desde el punto de vista del demodulador, el significado
+de los bits transmitidos no modifica el principio de recepción.
+El sistema debe preservar la información temporal de la
+totalidad del mensaje, independientemente de su contenido.
+
+Asimismo, existen mensajes Mode~S de 56 bits que comparten
+el mismo canal radioeléctrico y principio de modulación.
+Aunque estos mensajes no corresponden al formato ADS--B
+Extended Squitter considerado, su presencia resulta relevante
+para caracterizar el entorno de recepción.
+
+
+\section{Características temporales}
+\label{sec:caracteristicas-temporales}
+
+\subsection{Preámbulo}
+\label{subsec:preambulo-adsb}
+
+Los cuatro pulsos que conforman el preámbulo presentan una
+duración nominal de \SI{0.5}{\micro\second} y sus instantes
+de inicio, medidos respecto del comienzo de la transmisión,
+son 0, 1, 3.5 y \SI{4.5}{\micro\second}.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[
+		x=1.15cm,
+		y=1.2cm,
+		>=latex
+		]
+		
+		\fill[gray!6] (0,0) rectangle (8,1.4);
+		\fill[blue!5] (8,0) rectangle (10,1.4);
+		
+		\foreach \t in {0,0.5,...,10} {
+			\draw[dotted,gray!50]
+			(\t,0) -- (\t,1.4);
+		}
+		
+		\draw[->] (-0.2,0) -- (10.4,0)
+		node[right] {$t$};
+		
+		\draw[->] (0,-0.1) -- (0,1.7)
+		node[above] {$m(t)$};
+		
+		\draw[thick,blue!70!black]
+		(0,0)   -- (0,1)
+		-- (0.5,1) -- (0.5,0)
+		-- (1,0)   -- (1,1)
+		-- (1.5,1) -- (1.5,0)
+		-- (3.5,0) -- (3.5,1)
+		-- (4,1)   -- (4,0)
+		-- (4.5,0) -- (4.5,1)
+		-- (5,1)   -- (5,0)
+		-- (8,0)   -- (8,1)
+		-- (8.5,1) -- (8.5,0)
+		-- (9.5,0) -- (9.5,1)
+		-- (10,1)  -- (10,0);
+		
+		\foreach \t/\i in {0/1,1/2,3.5/3,4.5/4} {
+			\node[above] at ({\t+0.25},1)
+			{$P_{\i}$};
+		}
+		
+		\foreach \t in {0,...,10} {
+			\node[below] at (\t,0) {\t};
+		}
+		
+		\draw[dashed,thick] (8,0) -- (8,1.5);
+		
+		\draw[<->] (0,1.7) -- (8,1.7)
+		node[midway,above] {Preámbulo};
+		
+		\draw[<->] (8,1.7) -- (10,1.7)
+		node[midway,above] {Datos};
+		
+		\node[below] at (5,-0.4)
+		{Tiempo (\si{\micro\second})};
+		
+	\end{tikzpicture}
+	\caption{Distribución temporal de los pulsos del
+		preámbulo y comienzo del bloque de datos.}
+	\label{fig:preambulo-adsb}
+\end{figure}
+
+\begin{table}[htbp]
+	\centering
+	\caption{Posiciones temporales de los pulsos del preámbulo.}
+	\label{tab:pulsos-preambulo}
+	
+	\begin{tabular}{lcc}
+		\toprule
+		Pulso & Inicio (\si{\micro\second})
+		& Finalización (\si{\micro\second}) \\
+		\midrule
+		$P_1$ & 0.0 & 0.5 \\
+		$P_2$ & 1.0 & 1.5 \\
+		$P_3$ & 3.5 & 4.0 \\
+		$P_4$ & 4.5 & 5.0 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Los \SI{3}{\micro\second} posteriores a la finalización
+del último pulso completan el intervalo de
+\SI{8}{\micro\second} correspondiente al preámbulo.
+A continuación, comienza el bloque de datos.
+
+La expresión matemática desarrollada en la
+Sección~\ref{subsec:modelo-matematico-ppm} puede extenderse
+para incluir el preámbulo:
+
+\begin{equation}
+	m_\mathrm{pre}(t)=
+	\sum_{i=1}^{4}p(t-t_i),
+	\label{eq:envolvente-preambulo}
+\end{equation}
+
+siendo:
+
+\begin{equation}
+	(t_1,t_2,t_3,t_4)
+	=(0,1,3.5,4.5)\,\si{\micro\second}.
+\end{equation}
+
+Por lo tanto, la envolvente completa de la transmisión
+queda definida por:
+
+\begin{equation}
+	m_\mathrm{ADS-B}(t)=
+	m_\mathrm{pre}(t)+m(t-T_\mathrm{pre}).
+	\label{eq:envolvente-adsb-completa}
+\end{equation}
+
+Finalmente, la señal modulada correspondiente resulta:
+
+\begin{equation}
+	\boxed{
+		s_\mathrm{ADS-B}(t)=
+		A_c\,m_\mathrm{ADS-B}(t)
+		\cos(2\pi f_c t+\phi)
+	}
+	\label{eq:senal-adsb-completa}
+\end{equation}
+
+
+\subsection{Forma y duración de los pulsos}
+\label{subsec:forma-pulsos-adsb}
+
+El modelo rectangular utilizado para representar la modulación
+constituye una aproximación ideal de la señal transmitida.
+En una implementación real, los pulsos presentan tiempos
+de crecimiento y decrecimiento finitos, asociados a las
+características de los circuitos de generación y modulación
+de radiofrecuencia.
+
+Los parámetros utilizados para caracterizar la forma temporal
+de un pulso son su amplitud, duración, tiempo de subida
+y tiempo de bajada.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[
+		x=1cm,
+		y=3.4cm,
+		>=latex
+		]
+		
+		\draw[->] (0,0) -- (9,0)
+		node[right] {$t$};
+		
+		\draw[->] (0,0) -- (0,1.2)
+		node[above] {$m(t)$};
+		
+		\foreach \y/\etiqueta in {
+			0.1/{10\%},
+			0.5/{50\%},
+			0.9/{90\%},
+			1.0/{100\%}
+		} {
+			\draw[dashed,gray!60]
+			(0,\y) -- (8.5,\y);
+			
+			\node[left] at (0,\y) {\etiqueta};
+		}
+		
+		% Pulso real idealizado
+		\draw[thick,blue!70!black]
+		(0,0) -- (1,0)
+		.. controls (1.5,0) and (1.5,0.1)
+		.. (1.7,0.1)
+		.. controls (2,0.1) and (2,0.9)
+		.. (2.3,0.9)
+		.. controls (2.5,1) and (2.7,1)
+		.. (3,1)
+		-- (5.5,1)
+		.. controls (5.8,1) and (6,1)
+		.. (6.2,0.9)
+		.. controls (6.7,0.9) and (6.7,0.1)
+		.. (7.2,0.1)
+		.. controls (7.4,0) and (7.7,0)
+		.. (8,0)
+		-- (8.5,0);
+		
+		% Duración de pulso al 50 %
+		\draw[<->,thick]
+		(2,0.5) -- (6.7,0.5)
+		node[midway,above] {$T_p$};
+		
+		% Tiempo de subida
+		\draw[dashed] (1.7,0.1) -- (1.7,-0.15);
+		\draw[dashed] (2.3,0.9) -- (2.3,-0.15);
+		
+		\draw[<->]
+		(1.7,-0.15) -- (2.3,-0.15)
+		node[midway,below] {$t_r$};
+		
+		% Tiempo de bajada
+		\draw[dashed] (6.2,0.9) -- (6.2,-0.15);
+		\draw[dashed] (7.2,0.1) -- (7.2,-0.15);
+		
+		\draw[<->]
+		(6.2,-0.15) -- (7.2,-0.15)
+		node[midway,below] {$t_f$};
+		
+	\end{tikzpicture}
+	\caption{Parámetros temporales de un pulso real.
+		Representación esquemática sin escala.}
+	\label{fig:caracteristicas-pulso-real}
+\end{figure}
+
+La duración del pulso $T_p$ se determina entre los puntos
+correspondientes al 50\,\% de su amplitud.
+
+El tiempo de subida $t_r$ se mide entre los niveles del
+10\,\% y el 90\,\%, mientras que el tiempo de bajada $t_f$
+se determina entre los niveles del 90\,\% y el 10\,\%.
+
+Los valores correspondientes a las características temporales
+de transmisión se resumen en la
+Tabla~\ref{tab:parametros-temporales-adsb}.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Características temporales de la señal ADS--B.}
+	\label{tab:parametros-temporales-adsb}
+	
+	\begin{tabular}{lcc}
+		\toprule
+		Parámetro & Símbolo & Valor \\
+		\midrule
+		
+		Frecuencia nominal &
+		$f_c$ &
+		\SI{1090}{\mega\hertz} \\
+		
+		Duración de bit &
+		$T_b$ &
+		\SI{1}{\micro\second} \\
+		
+		Duración de pulso &
+		$T_p$ &
+		\SI{0.5 \pm 0.05}{\micro\second} \\
+		
+		Tiempo de subida &
+		$t_r$ &
+		\SIrange{50}{100}{\nano\second} \\
+		
+		Tiempo de bajada &
+		$t_f$ &
+		\SIrange{50}{200}{\nano\second} \\
+		
+		Duración del preámbulo &
+		$T_\mathrm{pre}$ &
+		\SI{8}{\micro\second} \\
+		
+		Duración del bloque de datos &
+		$T_d$ &
+		\SI{112}{\micro\second} \\
+		
+		Duración total nominal &
+		$T_m$ &
+		\SI{120}{\micro\second} \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Las tolerancias de duración y transición de los pulsos
+corresponden a las características de transmisión de Mode~S
+y 1090ES. No constituyen los requisitos temporales de salida
+del receptor, los cuales deberán derivarse posteriormente.
+
+
+\subsection{Continuidad entre pulsos consecutivos}
+\label{subsec:continuidad-pulsos}
+
+Debido a la distribución temporal de los pulsos PPM,
+determinadas combinaciones de bits pueden producir intervalos
+consecutivos de actividad o ausencia de portadora.
+
+Cuando se transmite un bit cero seguido de un bit uno,
+los pulsos correspondientes a ambos intervalos resultan
+contiguos, generando idealmente un intervalo continuo de
+actividad de \SI{1}{\micro\second}.
+
+De manera análoga, la transmisión de un bit uno seguido
+de un bit cero produce un intervalo de ausencia de portadora
+de \SI{1}{\micro\second}.
+
+\begin{figure}[htbp]
+	\centering
+	\begin{tikzpicture}[
+		x=4cm,
+		y=0.8cm,
+		>=latex
+		]
+		
+		\foreach \a/\b/\fila in {
+			0/0/0,
+			0/1/1,
+			1/0/2,
+			1/1/3
+		} {
+			
+			\begin{scope}[shift={(0,{-1.7*\fila})}]
+				
+				\node[left] at (-0.15,0.5)
+				{\texttt{\a\b}};
+				
+				\foreach \t in {0,0.5,1,1.5,2} {
+					\draw[dotted,gray!50]
+					(\t,0) -- (\t,1.2);
+				}
+				
+				\draw[dashed,gray]
+				(1,-0.15) -- (1,1.25);
+				
+				\pgfmathsetmacro{\pA}{1-\a}
+				\pgfmathsetmacro{\pB}{1-\b}
+				
+				\draw[thick,blue!70!black]
+				(0,0)
+				-- (0,\a)
+				-- (0.5,\a)
+				-- (0.5,\pA)
+				-- (1,\pA)
+				-- (1,\b)
+				-- (1.5,\b)
+				-- (1.5,\pB)
+				-- (2,\pB)
+				-- (2,0);
+				
+			\end{scope}
+		}
+		
+		\draw[->] (0,-6) -- (2.15,-6)
+		node[right] {$t$};
+		
+		\foreach \t in {0,0.5,1,1.5,2} {
+			\draw (\t,-5.9) -- (\t,-6.1);
+			\node[below] at (\t,-6.1) {\t};
+		}
+		
+		\node[below] at (1,-6.65)
+		{Tiempo (\si{\micro\second})};
+		
+	\end{tikzpicture}
+	\caption{Distribución temporal de los pulsos para
+		las cuatro combinaciones posibles de dos bits
+		consecutivos.}
+	\label{fig:pulsos-consecutivos}
+\end{figure}
+
+En consecuencia, el sistema de detección debe preservar
+tanto los pulsos individuales de \SI{0.5}{\micro\second}
+como los intervalos continuos de actividad o ausencia de
+portadora que resultan de la concatenación de bits.
+
+
+\subsection{Implicancias para el diseño del demodulador}
+\label{subsec:implicancias-temporales}
+
+Las características temporales de la señal establecen
+condicionamientos directos sobre la respuesta de las etapas
+de radiofrecuencia y banda base.
+
+La limitación del ancho de banda, las variaciones del
+retardo de grupo, los tiempos de respuesta del detector
+y el retardo de propagación del comparador pueden modificar
+la forma y posición temporal de los pulsos recuperados.
+
+Por lo tanto, el diseño no debe considerar únicamente
+la capacidad de detectar señales de baja potencia, sino
+también la capacidad de preservar sus características
+temporales.
+
+Los parámetros establecidos en este capítulo constituirán
+la base para el dimensionamiento del ancho de banda,
+la respuesta transitoria y la interfaz digital del
+demodulador.
