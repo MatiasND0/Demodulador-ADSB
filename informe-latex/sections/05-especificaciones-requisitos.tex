@@ -1,43 +1,1119 @@
-\chapter{Arquitectura funcional y requerimientos del sistema}
-\label{chap:arquitectura-requerimientos}
+\chapter{Especificaciones y requerimientos del sistema}
+\label{chap:especificaciones-requisitos}
 
-\section{Arquitectura funcional del demodulador}
+El dimensionamiento del demodulador requiere establecer
+las prestaciones mínimas que deberá satisfacer para
+operar bajo las condiciones analizadas en los capítulos
+anteriores.
 
-\subsection{Diagrama de bloques}
+Los requerimientos del sistema se derivan principalmente
+de:
 
-\subsection{Descripción funcional de las etapas}
+\begin{itemize}
+	
+	\item Las características espectrales y temporales
+	de las señales ADS--B.
+	
+	\item Los niveles de potencia recibida, las
+	variaciones de frecuencia y las interferencias
+	presentes en el enlace radioeléctrico.
+	
+	\item Las restricciones físicas, eléctricas y
+	ambientales de la plataforma satelital.
+	
+\end{itemize}
 
-\subsection{Planos de referencia}
+A partir de estas condiciones se establecen las
+especificaciones del demodulador, independientemente
+de su arquitectura interna y de los componentes
+utilizados para su implementación.
+
+Aquellos parámetros que dependan de la solución
+tecnológica adoptada serán determinados durante
+el diseño y dimensionamiento de las correspondientes
+etapas.
+
+\section{Requerimientos funcionales}
+\label{sec:requerimientos-funcionales}
+
+A partir de las funciones e interfaces identificadas en
+el Capítulo~\ref{chap:descripcion-general-sistema},
+se establecen las operaciones que deberá realizar el
+demodulador para transformar las señales ADS--B recibidas
+en una representación digital apta para su procesamiento
+posterior.
+
+\paragraph{REQ-FUN-01. Recepción.}
+El sistema deberá captar las transmisiones ADS--B a
+\SI{1090}{\mega\hertz}, caracterizadas en la
+Sección~\ref{sec:enlace-1090es}, considerando las
+condiciones de propagación asociadas a la geometría
+orbital establecida en la
+Sección~\ref{sec:entorno-orbital}.
+
+\paragraph{REQ-FUN-02. Acondicionamiento de la señal.}
+Los niveles de potencia recibida obtenidos en la
+Sección~\ref{subsec:potencia-recibida} requieren un
+acondicionamiento que permita adecuar la señal a las
+condiciones necesarias para su detección, evitando
+degradaciones que comprometan la información transmitida.
+
+\paragraph{REQ-FUN-03. Selectividad.}
+El demodulador deberá atenuar las emisiones fuera de
+la banda de interés, caracterizadas en la
+Sección~\ref{subsec:interferencias-fuera-banda},
+con el propósito de reducir su influencia sobre
+la recepción y evitar la degradación de la
+sensibilidad del sistema.
+
+\paragraph{REQ-FUN-04. Demodulación.}
+El sistema deberá recuperar la envolvente de la señal
+de radiofrecuencia, preservando la información
+codificada mediante la modulación por posición de
+pulsos (PPM), cuyo principio de funcionamiento se
+describe en la Sección~\ref{sec:modulacion-ppm}.
+
+\paragraph{REQ-FUN-05. Conversión digital.}
+La señal demodulada deberá convertirse en una secuencia
+de pulsos digitales que conserve las características
+temporales establecidas en la
+Sección~\ref{sec:caracteristicas-temporales},
+permitiendo la posterior identificación del preámbulo
+y la recuperación de los bits transmitidos.
+
+\paragraph{REQ-FUN-06. Interfaz de salida.}
+El demodulador deberá proporcionar una salida compatible
+con las características eléctricas y temporales del
+dispositivo de procesamiento digital, conforme a los
+límites e interfaces del sistema definidos en la
+Sección~\ref{sec:limites-interfaces}.
 
 \section{Requerimientos radioeléctricos}
+\label{sec:requerimientos-radioelectricos}
+
+Los requerimientos radioeléctricos establecen las
+condiciones de frecuencia, sensibilidad, ancho de banda,
+ruido y selectividad que deberá satisfacer el demodulador.
+
+Su determinación parte de las características de la señal
+ADS--B desarrolladas en el
+Capítulo~\ref{chap:fundamentos-adsb} y de los resultados
+del presupuesto de enlace y del análisis de interferencias
+presentados en el
+Capítulo~\ref{chap:condiciones-operacion}.
+
 
 \subsection{Frecuencia de operación}
+\label{subsec:req-frecuencia-operacion}
 
-\subsection{Ancho de banda}
+La frecuencia nominal de operación del sistema corresponde
+a la portadora del enlace 1090ES:
+
+\begin{equation}
+	f_c=\SI{1090}{\mega\hertz}.
+\end{equation}
+
+Los transpondedores Mode~S presentan una tolerancia
+de frecuencia de transmisión de
+$\pm\SI{1}{\mega\hertz}$ \cite{itu_m2413_0}.
+
+A esta tolerancia se adiciona el desplazamiento Doppler
+establecido en la Sección~\ref{subsec:doppler}, cuyo
+intervalo de diseño es de
+$\pm\SI{30}{\kilo\hertz}$.
+
+Considerando la coincidencia de ambas desviaciones
+en el mismo sentido, la desviación máxima de frecuencia
+adoptada resulta:
+
+\begin{align}
+	|\Delta f_\mathrm{max}|
+	&=
+	|\Delta f_\mathrm{TX}|
+	+|\Delta f_\mathrm{Doppler}|\\
+	&=1+0.03\\
+	&=\SI{1.03}{\mega\hertz}.
+\end{align}
+
+Por lo tanto, el intervalo de frecuencias posibles
+de la portadora recibida resulta:
+
+\begin{equation}
+	\boxed{
+		\SI{1088.97}{\mega\hertz}
+		\leq f_\mathrm{RX}
+		\leq
+		\SI{1091.03}{\mega\hertz}
+	}
+	\label{eq:req-intervalo-frecuencia}
+\end{equation}
+
+\paragraph{REQ-RF-01. Frecuencia de operación.}
+El demodulador deberá operar a una frecuencia nominal de
+\SI{1090}{\mega\hertz}, admitiendo desviaciones de la
+frecuencia portadora de hasta
+$\pm\SI{1.03}{\mega\hertz}$.
+
+
+\subsection{Cobertura espectral y ancho de banda}
+\label{subsec:req-ancho-banda}
+
+Para determinar el ancho de banda de recepción se
+consideran inicialmente los límites espectrales
+establecidos por la normativa aplicable a las
+transmisiones Mode~S.
+
+El Anexo~10, Volumen~IV de la OACI establece una
+máscara espectral para las señales transmitidas,
+cuyos puntos característicos se presentan en la
+Tabla~\ref{tab:mascara-espectral-mode-s}
+\cite{icao_annex10_vol4}.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Límites espectrales de las transmisiones Mode~S.}
+	\label{tab:mascara-espectral-mode-s}
+	
+	\begin{tabular}{cc}
+		\toprule
+		Desviación respecto de la portadora &
+		Nivel relativo \\
+		(MHz) & (dB) \\
+		\midrule
+		
+		$\pm 1.3$ & -3  \\
+		$\pm 7$   & -20 \\
+		$\pm 23$  & -40 \\
+		$\pm 78$  & -60 \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Considerando los puntos correspondientes a
+\SI{-3}{\dB}, se obtiene un ancho espectral de
+referencia de:
+
+\begin{equation}
+	B_\mathrm{ref}=2(1.3)=\SI{2.6}{\mega\hertz}.
+\end{equation}
+
+Al incorporar la tolerancia de frecuencia del
+transmisor de $\pm\SI{1}{\mega\hertz}$, el intervalo
+resultante es de \SI{4.6}{\mega\hertz}, valor utilizado
+como referencia de ancho de banda en estudios de
+recepción satelital ADS--B \cite{itu_m2413_0}.
+
+Considerando adicionalmente el desplazamiento Doppler
+establecido en la Sección~\ref{subsec:doppler}:
+
+\begin{align}
+	B_\mathrm{ref}
+	&=2.6+2(1+0.03)\\
+	&=\SI{4.66}{\mega\hertz}.
+\end{align}
+
+Sin embargo, estos límites corresponden a las
+características espectrales de la señal transmitida
+y no determinan directamente el ancho de banda
+necesario para preservar la forma temporal de los
+pulsos durante la recepción.
+
+
+\subsubsection{Análisis espectral del pulso}
+
+Con el propósito de establecer una referencia adicional
+a partir de las características temporales de la señal,
+se considera el modelo de pulso rectangular presentado
+en la Sección~\ref{subsec:modelo-matematico-ppm}:
+
+\begin{equation}
+	p(t)=
+	\begin{cases}
+		1, & 0\leq t<T_p,\\
+		0, & \text{en otro caso}.
+	\end{cases}
+\end{equation}
+
+Aplicando la transformada de Fourier:
+
+\begin{equation}
+	P(f)=
+	\int_{-\infty}^{+\infty}
+	p(t)e^{-j2\pi ft}\,dt.
+\end{equation}
+
+Debido a que el pulso presenta una duración finita,
+la expresión se reduce a:
+
+\begin{equation}
+	P(f)=\int_0^{T_p}e^{-j2\pi ft}\,dt.
+\end{equation}
+
+Resolviendo la integral:
+
+\begin{align}
+	P(f)
+	&=
+	\frac{1-e^{-j2\pi fT_p}}{j2\pi f}\\
+	&=
+	T_p
+	\frac{\sin(\pi fT_p)}{\pi fT_p}
+	e^{-j\pi fT_p}.
+\end{align}
+
+Definiendo la función sinc como:
+
+\begin{equation}
+	\operatorname{sinc}(x)
+	=
+	\frac{\sin(\pi x)}{\pi x},
+\end{equation}
+
+la magnitud del espectro resulta:
+
+\begin{equation}
+	\boxed{
+		|P(f)|
+		=
+		T_p\left|
+		\operatorname{sinc}(fT_p)
+		\right|
+	}
+	\label{eq:espectro-pulso-rectangular}
+\end{equation}
+
+Los nulos espectrales se producen para:
+
+\begin{equation}
+	f_n=\frac{n}{T_p},
+	\qquad n=\pm1,\pm2,\ldots
+\end{equation}
+
+Para la duración nominal de pulso de
+\SI{500}{\nano\second}, los primeros nulos se
+encuentran en:
+
+\begin{equation}
+	f_{\pm1}
+	=
+	\pm\frac{1}{500\cdot10^{-9}}
+	=
+	\pm\SI{2}{\mega\hertz}.
+\end{equation}
+
+El ancho del lóbulo principal del espectro resulta:
+
+\begin{equation}
+	B_\mathrm{nulos}
+	=
+	\frac{2}{T_p}
+	=
+	\SI{4}{\mega\hertz}.
+\end{equation}
+
+Al modular la portadora de \SI{1090}{\mega\hertz},
+el espectro se desplaza hacia dicha frecuencia.
+
+Considerando adicionalmente las desviaciones extremas
+de la portadora establecidas en la
+Ecuación~\ref{eq:req-intervalo-frecuencia}, se obtiene:
+
+\begin{align}
+	B_\mathrm{espectral}
+	&=
+	B_\mathrm{nulos}
+	+2|\Delta f_\mathrm{max}|\\
+	&=4+2(1.03)\\
+	&=\SI{6.06}{\mega\hertz}.
+\end{align}
+
+\begin{figure}[htbp]
+	\centering
+	
+	\begin{tikzpicture}
+		\begin{axis}[
+			width=0.95\linewidth,
+			height=7cm,
+			xlabel={Frecuencia (MHz)},
+			ylabel={Amplitud espectral normalizada},
+			xmin=1084,
+			xmax=1096,
+			ymin=0,
+			ymax=1.25,
+			xtick={1084,1086,1088,1090,1092,1094,1096},
+			grid=major,
+			legend pos=south east,
+			legend style={
+				font=\small,
+				draw=none,
+				fill=white
+			},
+			tick label style={font=\small},
+			label style={font=\small},
+			/pgf/number format/1000 sep={}
+			]
+			
+			% Intervalo espectral entre nulos extremos
+			\fill[blue!5]
+			(axis cs:1086.97,0)
+			rectangle
+			(axis cs:1093.03,1.18);
+			
+			% Portadora nominal
+			\addplot[
+			blue!70!black,
+			thick,
+			domain=1084:1096,
+			samples=401
+			]
+			{
+				abs(x-1090)<0.0001
+				? 1
+				: abs(
+				sin(180*(x-1090)/2)
+				/(pi*(x-1090)/2)
+				)
+			};
+			
+			\addlegendentry{Portadora nominal}
+			
+			% Desviación negativa
+			\addplot[
+			red!75!black,
+			dashed,
+			thick,
+			domain=1084:1096,
+			samples=401
+			]
+			{
+				abs(x-1088.97)<0.0001
+				? 1
+				: abs(
+				sin(180*(x-1088.97)/2)
+				/(pi*(x-1088.97)/2)
+				)
+			};
+			
+			\addlegendentry{$\Delta f=-1.03$ MHz}
+			
+			% Desviación positiva
+			\addplot[
+			green!50!black,
+			dashed,
+			thick,
+			domain=1084:1096,
+			samples=401
+			]
+			{
+				abs(x-1091.03)<0.0001
+				? 1
+				: abs(
+				sin(180*(x-1091.03)/2)
+				/(pi*(x-1091.03)/2)
+				)
+			};
+			
+			\addlegendentry{$\Delta f=+1.03$ MHz}
+			
+			% Límites del ancho espectral de referencia
+			\draw[dashed,orange!80!black]
+			(axis cs:1087.67,0)
+			-- (axis cs:1087.67,1.05);
+			
+			\draw[dashed,orange!80!black]
+			(axis cs:1092.33,0)
+			-- (axis cs:1092.33,1.05);
+			
+			\draw[<->,orange!80!black,thick]
+			(axis cs:1087.67,1.05)
+			--
+			(axis cs:1092.33,1.05)
+			node[midway,above,font=\small]
+			{4.66 MHz};
+			
+			% Límites entre nulos extremos
+			\draw[dashed,blue!70!black]
+			(axis cs:1086.97,0)
+			-- (axis cs:1086.97,1.18);
+			
+			\draw[dashed,blue!70!black]
+			(axis cs:1093.03,0)
+			-- (axis cs:1093.03,1.18);
+			
+			\draw[<->,blue!70!black,thick]
+			(axis cs:1086.97,1.18)
+			--
+			(axis cs:1093.03,1.18)
+			node[midway,above,font=\small]
+			{6.06 MHz};
+			
+		\end{axis}
+	\end{tikzpicture}
+	
+	\caption{Comparación entre el ancho de banda de
+		referencia de \SI{4.66}{\mega\hertz} y el
+		intervalo comprendido entre los primeros nulos
+		espectrales extremos de un pulso rectangular
+		ideal de \SI{500}{\nano\second}.}
+	\label{fig:espectro-pulso-desviaciones}
+	
+\end{figure}
+
+Considerando adicionalmente la tolerancia de duración
+del pulso establecida en la
+Sección~\ref{subsec:forma-pulsos-adsb}, el caso de
+mayor extensión espectral corresponde a un pulso
+de \SI{450}{\nano\second}:
+
+\begin{align}
+	B_\mathrm{espectral,max}
+	&=
+	\frac{2}{T_{p,\mathrm{min}}}
+	+2|\Delta f_\mathrm{max}|\\
+	&=
+	4.44+2(1.03)\\
+	&=
+	\SI{6.50}{\mega\hertz}.
+\end{align}
+
+
+\subsubsection{Determinación del ancho de banda}
+
+La Tabla~\ref{tab:criterios-ancho-banda} resume los
+resultados obtenidos mediante los distintos criterios
+de análisis.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Comparación de los criterios para determinar
+		el ancho de banda de referencia.}
+	\label{tab:criterios-ancho-banda}
+	
+	\begin{tabular}{lr}
+		\toprule
+		Criterio & Ancho de banda (MHz) \\
+		\midrule
+		
+		Referencia espectral a \SI{-3}{\dB} & 4.66 \\
+		
+		Primeros nulos, pulso nominal & 6.06 \\
+		
+		Primeros nulos, pulso mínimo & 6.50 \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+El análisis espectral permite establecer un intervalo
+de referencia más amplio que aquel obtenido a partir
+de los puntos de \SI{-3}{\dB} de la máscara espectral.
+
+La ampliación del ancho de banda permite conservar
+una mayor proporción del contenido espectral de los
+pulsos, favoreciendo la preservación de su forma
+temporal. Sin embargo, también incrementa la potencia
+de ruido admitida por el receptor.
+
+Como compromiso entre ambos criterios, se adopta
+un ancho de banda nominal preliminar de:
+
+\begin{equation}
+	\boxed{
+		B_\mathrm{RF,nom}=\SI{6}{\mega\hertz}
+	}
+	\label{eq:req-ancho-banda-nominal}
+\end{equation}
+
+Este valor constituye una aproximación de diseño
+basada en el espectro del pulso nominal y no implica
+la conservación completa de su lóbulo principal
+para todas las condiciones de transmisión.
+
+La respuesta definitiva de la cadena de recepción
+deberá determinarse considerando la atenuación,
+el retardo de grupo y la distorsión temporal
+introducida por los filtros seleccionados.
+
+\paragraph{REQ-RF-02. Ancho de banda.}
+La cadena de recepción deberá proporcionar un ancho
+de banda suficiente para preservar las características
+temporales de las transmisiones ADS--B, adoptándose
+\SI{6}{\mega\hertz} como valor nominal para su
+dimensionamiento preliminar.
 
 \subsection{Sensibilidad y margen de enlace}
+\label{subsec:req-sensibilidad}
 
-\subsection{Relación señal a ruido}
+La sensibilidad representa la mínima potencia de señal
+a la entrada del receptor para la cual resulta posible
+realizar la demodulación bajo un criterio de desempeño
+establecido.
 
-\subsection{Figura de ruido}
+De acuerdo con los resultados obtenidos en la
+Sección~\ref{subsec:potencia-recibida}, la potencia pico
+disponible en los terminales de la antena para el caso
+principal de diseño resulta:
+
+\begin{equation}
+	P_A=\SI{-99.70}{\dBm}.
+\end{equation}
+
+Para contemplar posibles desviaciones respecto de las
+condiciones nominales del enlace, se adopta un margen
+mínimo de diseño de:
+
+\begin{equation}
+	M_\mathrm{min}=\SI{3}{\dB}.
+\end{equation}
+
+El margen disponible se define como:
+
+\begin{equation}
+	M=P_A-P_\mathrm{sens}.
+\end{equation}
+
+Por lo tanto, la sensibilidad objetivo deberá satisfacer:
+
+\begin{align}
+	P_\mathrm{sens}
+	&\leq P_A-M_\mathrm{min}\\
+	&\leq -99.70-3.
+\end{align}
+
+Resultando:
+
+\begin{equation}
+	\boxed{
+		P_\mathrm{sens}
+		\leq\SI{-102.70}{\dBm}
+	}
+	\label{eq:req-sensibilidad-objetivo}
+\end{equation}
+
+Este resultado corresponde a las hipótesis del presupuesto
+de enlace preliminar, incluyendo una ganancia de recepción
+de \SI{0}{\dBi} y una pérdida por polarización de
+\SI{3}{\dB}.
+
+La incorporación de una antena con ganancia superior
+incrementará el margen disponible para el caso principal
+de diseño.
+
+\paragraph{REQ-RF-03. Sensibilidad.}
+El receptor deberá alcanzar una sensibilidad objetivo
+igual o inferior a \SI{-102.70}{\dBm}, referida al
+plano $A$ definido en la
+Figura~\ref{fig:plano-referencia-a}.
+
+\paragraph{REQ-RF-04. Margen de enlace.}
+Se establece un margen mínimo de diseño de \SI{3}{\dB}
+para una potencia transmitida de \SI{125}{\watt}
+y una distancia de propagación de
+\SI{530}{\kilo\metre}.
+
+El cumplimiento de estos objetivos deberá evaluarse
+mediante la capacidad efectiva de recuperación de los
+pulsos y no únicamente a partir de la ganancia de la
+cadena de recepción.
+
+
+\subsection{Relación señal a ruido y presupuesto de ruido}
+\label{subsec:req-presupuesto-ruido}
+
+La capacidad de detectar señales de baja potencia
+se encuentra condicionada por el ruido presente en
+la entrada del receptor y por el ruido introducido
+por sus propias etapas.
+
+La potencia de ruido térmico disponible en un ancho
+de banda equivalente de ruido $B_n$ se expresa como:
+
+\begin{equation}
+	P_N=kT B_n,
+	\label{eq:potencia-ruido-termico}
+\end{equation}
+
+donde $k$ representa la constante de Boltzmann y $T$
+la temperatura de ruido considerada.
+
+Adoptando una temperatura de referencia de
+\SI{290}{\kelvin}:
+
+\begin{equation}
+	k=\SI{1.380649e-23}{\joule\per\kelvin}.
+\end{equation}
+
+La densidad espectral de potencia de ruido térmico
+resulta:
+
+\begin{equation}
+	N_0\approx-\SI{174}{\dBm}/\mathrm{Hz}.
+\end{equation}
+
+Expresando la potencia de ruido en dBm:
+
+\begin{equation}
+	P_N[\mathrm{dBm}]
+	=
+	-174+10\log_{10}(B_n),
+	\label{eq:ruido-termico-dbm}
+\end{equation}
+
+donde $B_n$ se expresa en hertz.
+
+Para analizar la influencia del ancho de banda sobre
+el nivel de ruido, se consideran los valores de
+la Tabla~\ref{tab:ruido-ancho-banda}.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Potencia de ruido térmico para diferentes
+		anchos de banda equivalentes de ruido.}
+	\label{tab:ruido-ancho-banda}
+	
+	\begin{tabular}{rrr}
+		\toprule
+		
+		$B_n$ (MHz) &
+		$P_N$ (dBm) &
+		$\mathrm{SNR}_\mathrm{ideal}$ (dB) \\
+		
+		\midrule
+		
+		3 & -109.21 & 9.51 \\
+		4 & -107.98 & 8.28 \\
+		5 & -107.01 & 7.31 \\
+		6 & -106.22 & 6.52 \\
+		8 & -104.97 & 5.27 \\
+		10 & -104.00 & 4.30 \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+La relación señal a ruido ideal presentada en la tabla
+corresponde a una potencia de señal de
+\SI{-99.70}{\dBm}, sin considerar el ruido adicional
+introducido por el receptor.
+
+\begin{figure}[htbp]
+	\centering
+	
+	\begin{tikzpicture}
+		\begin{axis}[
+			width=0.9\linewidth,
+			height=6.5cm,
+			xlabel={Ancho de banda equivalente de ruido (MHz)},
+			ylabel={Relación señal a ruido (dB)},
+			xmin=1,
+			xmax=10,
+			ymin=0,
+			ymax=15,
+			grid=major,
+			legend pos=north east,
+			legend style={
+				font=\small,
+				draw=none,
+				fill=white
+			},
+			tick label style={font=\small},
+			label style={font=\small}
+			]
+			
+			% SNR para el caso nominal
+			\addplot[
+			blue!70!black,
+			thick,
+			domain=1:10,
+			samples=150
+			]
+			{
+				-99.7+174
+				-10*ln(x*1e6)/ln(10)
+			};
+			
+			\addlegendentry{$P_A=-99.70$ dBm}
+			
+			% SNR para la sensibilidad objetivo
+			\addplot[
+			orange!80!black,
+			thick,
+			domain=1:10,
+			samples=150
+			]
+			{
+				-102.7+174
+				-10*ln(x*1e6)/ln(10)
+			};
+			
+			\addlegendentry{$P_A=-102.70$ dBm}
+			
+			% Ancho de banda de referencia
+			\draw[dashed,gray]
+			(axis cs:5,0)
+			-- (axis cs:5,15);
+			
+			\addplot[
+			only marks,
+			mark=*,
+			blue!70!black
+			]
+			coordinates {(5,7.31)};
+			
+			\addplot[
+			only marks,
+			mark=*,
+			orange!80!black
+			]
+			coordinates {(5,4.31)};
+			
+			\node[above right,font=\small]
+			at (axis cs:5,7.31)
+			{7.31 dB};
+			
+			\node[below left,font=\small]
+			at (axis cs:5,4.31)
+			{4.31 dB};
+			
+		\end{axis}
+	\end{tikzpicture}
+	
+	\caption{Relación señal a ruido ideal en función
+		del ancho de banda equivalente de ruido,
+		considerando una temperatura de referencia
+		de \SI{290}{\kelvin}.}
+	\label{fig:snr-ancho-banda}
+	
+\end{figure}
+
+La figura de ruido del receptor representa la degradación
+adicional de la relación señal a ruido introducida por
+la cadena de recepción:
+
+\begin{equation}
+	NF=
+	\mathrm{SNR}_\mathrm{entrada}
+	-
+	\mathrm{SNR}_\mathrm{salida},
+\end{equation}
+
+con todas las magnitudes expresadas en decibelios.
+
+La sensibilidad del receptor puede relacionarse con
+su figura de ruido y con la mínima relación señal a
+ruido requerida por el proceso de detección mediante:
+
+\begin{equation}
+	\boxed{
+		P_\mathrm{sens}
+		=
+		-174
+		+10\log_{10}(B_n)
+		+NF
+		+\mathrm{SNR}_\mathrm{min}
+	}
+	\label{eq:sensibilidad-ruido}
+\end{equation}
+
+Esta expresión considera una temperatura de referencia
+de entrada de \SI{290}{\kelvin}.
+
+Adoptando inicialmente un ancho de banda equivalente
+de ruido de \SI{5}{\mega\hertz} y la sensibilidad
+objetivo obtenida en la
+Ecuación~\ref{eq:req-sensibilidad-objetivo}:
+
+\begin{equation}
+	-102.70
+	\geq
+	-107.01+NF+\mathrm{SNR}_\mathrm{min}.
+\end{equation}
+
+Reordenando:
+
+\begin{equation}
+	\boxed{
+		NF+\mathrm{SNR}_\mathrm{min}
+		\leq\SI{4.31}{\dB}
+	}
+	\label{eq:req-presupuesto-ruido}
+\end{equation}
+
+Este resultado establece una restricción conjunta
+sobre la figura de ruido de la cadena y la relación
+señal a ruido mínima requerida por el demodulador.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Relación entre la figura de ruido y la
+		máxima SNR mínima admisible para alcanzar
+		la sensibilidad objetivo.}
+	\label{tab:presupuesto-nf-snr}
+	
+	\begin{tabular}{cc}
+		\toprule
+		
+		Figura de ruido (dB) &
+		$\mathrm{SNR}_\mathrm{min}$ admisible (dB) \\
+		
+		\midrule
+		
+		0.5 & 3.81 \\
+		1.0 & 3.31 \\
+		1.5 & 2.81 \\
+		2.0 & 2.31 \\
+		3.0 & 1.31 \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+La determinación de la figura de ruido máxima admisible
+dependerá, por lo tanto, del método de detección adoptado
+y de su capacidad para recuperar los pulsos en presencia
+de ruido.
+
+El ancho de banda equivalente de ruido deberá calcularse
+a partir de la respuesta real de la cadena de recepción,
+ya que no coincide necesariamente con su ancho de banda
+a \SI{-3}{\dB}.
+
+\paragraph{REQ-RF-05. Presupuesto de ruido.}
+La combinación de ancho de banda equivalente de ruido,
+figura de ruido y relación señal a ruido mínima requerida
+por el detector deberá satisfacer la
+Ecuación~\ref{eq:sensibilidad-ruido} para la sensibilidad
+objetivo establecida.
+
+Para un ancho de banda equivalente de ruido de
+\SI{5}{\mega\hertz}, la suma de la figura de ruido y
+la relación señal a ruido mínima no deberá superar
+los \SI{4.31}{\dB}.
+
 
 \subsection{Rango dinámico}
+\label{subsec:req-rango-dinamico}
+
+El rango dinámico requerido se encuentra determinado
+por la variación de los niveles de potencia de las
+señales recibidas.
+
+De acuerdo con los escenarios de enlace presentados
+en la Tabla~\ref{tab:escenarios-enlace}, la máxima
+potencia recibida entre los casos considerados corresponde
+a una aeronave transmitiendo con una potencia pico
+de \SI{500}{\watt} a una distancia de
+\SI{530}{\kilo\metre}:
+
+\begin{equation}
+	P_{A,\mathrm{max,ref}}
+	=
+	\SI{-93.68}{\dBm}.
+\end{equation}
+
+Considerando como límite inferior de funcionamiento
+la sensibilidad objetivo:
+
+\begin{equation}
+	P_{A,\mathrm{min}}
+	=
+	\SI{-102.70}{\dBm}.
+\end{equation}
+
+El rango dinámico mínimo de referencia resulta:
+
+\begin{align}
+	RD_\mathrm{min}
+	&=
+	P_{A,\mathrm{max,ref}}-P_{A,\mathrm{min}}\\
+	&=-93.68-(-102.70)\\
+	&=\SI{9.02}{\dB}.
+\end{align}
+
+Por otra parte, si se consideran todos los escenarios
+geométricos analizados, la variación teórica de potencia
+recibida resulta:
+
+\begin{align}
+	RD_\mathrm{teorico}
+	&=-93.68-(-116.22)\\
+	&=\SI{22.54}{\dB}.
+\end{align}
+
+Este último intervalo representa la variación de potencia
+entre los escenarios considerados, pero no implica
+que el sistema deba garantizar la recepción hasta
+el horizonte geométrico terrestre.
+
+\paragraph{REQ-RF-06. Rango dinámico.}
+El demodulador deberá admitir, como mínimo, señales
+de interés comprendidas entre \SI{-102.70}{\dBm}
+y \SI{-93.68}{\dBm}, sin introducir deformaciones
+temporales que impidan su recuperación.
+
+Este intervalo deberá actualizarse a partir del patrón
+de radiación de la antena seleccionada y ampliarse
+considerando la presencia de señales interferentes.
+
 
 \subsection{Selectividad y tolerancia a interferencias}
+\label{subsec:req-selectividad}
+
+Los niveles de potencia de las señales interferentes
+identificadas en la
+Sección~\ref{subsec:interferencias-fuera-banda}
+pueden ser considerablemente superiores a los niveles
+de las señales ADS--B de interés.
+
+A partir de los valores de referencia de la
+Tabla~\ref{tab:potencia-interferencias-externas},
+se calcula la diferencia entre la potencia de cada
+interferente y la potencia ADS--B correspondiente al
+caso principal de diseño:
+
+\begin{equation}
+	\Delta P_I=P_I-P_A.
+\end{equation}
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Nivel relativo de las principales señales
+		interferentes respecto de la señal ADS--B
+		nominal de \SI{-99.70}{\dBm}.}
+	\label{tab:req-interferencias}
+	
+	\begin{tabular}{lrrr}
+		\toprule
+		
+		Sistema &
+		$f_I$ (MHz) &
+		$P_I$ (dBm) &
+		$\Delta P_I$ (dB) \\
+		
+		\midrule
+		
+		Comunicaciones propias & 915  & -20.00  & 79.70 \\
+		UAT                    & 978  & -95.72  & 3.98  \\
+		SSR / TCAS             & 1030 & -84.16  & 15.54 \\
+		DME                    & 1085 & -83.63  & 16.07 \\
+		DME                    & 1095 & -83.71  & 15.99 \\
+		TACAN                  & 1100 & -75.75  & 23.95 \\
+		LDACS                  & 1110 & -103.83 & -4.13 \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+	\centering
+	
+	\begin{tikzpicture}
+		\begin{axis}[
+			width=0.95\linewidth,
+			height=7cm,
+			xbar,
+			bar width=9pt,
+			xmin=-10,
+			xmax=90,
+			xlabel={Potencia relativa a ADS--B (dB)},
+			symbolic y coords={
+				LDACS,
+				TACAN,
+				DME 1095,
+				DME 1085,
+				SSR/TCAS,
+				UAT,
+				COM 915
+			},
+			ytick=data,
+			grid=major,
+			tick label style={font=\small},
+			label style={font=\small},
+			nodes near coords,
+			every node near coord/.append style={
+				font=\scriptsize
+			},
+			enlarge y limits=0.12
+			]
+			
+			\addplot[
+			draw=orange!80!black,
+			fill=orange!40
+			]
+			coordinates {
+				(-4.13,LDACS)
+				(23.95,TACAN)
+				(15.99,DME 1095)
+				(16.07,DME 1085)
+				(15.54,SSR/TCAS)
+				(3.98,UAT)
+				(79.70,COM 915)
+			};
+			
+		\end{axis}
+	\end{tikzpicture}
+	
+	\caption{Diferencia de potencia entre las señales
+		interferentes y la señal ADS--B nominal.}
+	\label{fig:req-potencia-relativa-interferencias}
+	
+\end{figure}
+
+La atenuación requerida para cada interferente dependerá
+del máximo nivel admisible en las etapas de recepción.
+
+Para un determinado plano de referencia, el rechazo
+necesario puede expresarse como:
+
+\begin{equation}
+	A_I(f_I)
+	\geq
+	P_I+G_\mathrm{previo}-P_{I,\mathrm{adm}},
+	\label{eq:req-atenuacion-interferente}
+\end{equation}
+
+donde $G_\mathrm{previo}$ representa la ganancia neta
+a la frecuencia interferente, introducida antes del
+plano considerado, excluyendo el rechazo $A_I$ que se
+pretende determinar.
+
+Los niveles admisibles dependerán de la linealidad,
+la capacidad de bloqueo y las características de
+detección de los componentes seleccionados.
+
+Por lo tanto, la diferencia de potencia entre una señal
+interferente y la señal de interés no constituye por
+sí misma un requerimiento de atenuación del filtro.
+
+\paragraph{REQ-RF-07. Selectividad.}
+El receptor deberá proporcionar el rechazo necesario
+frente a las señales fuera de banda identificadas,
+prestando particular atención a las emisiones DME
+y TACAN por su proximidad espectral y al transmisor
+de comunicaciones propio por su nivel de potencia.
+
+\paragraph{REQ-RF-08. Tolerancia a interferencias.}
+La cadena de recepción deberá tolerar los niveles de
+interferencia adoptados como referencia sin experimentar
+fenómenos de compresión, bloqueo o desensibilización
+que impidan la recepción de las señales ADS--B bajo
+las condiciones de funcionamiento establecidas.
+
+El rechazo definitivo y su distribución entre las
+distintas etapas serán determinados durante el diseño
+de la arquitectura y de la cadena de radiofrecuencia.
 
 \section{Requerimientos temporales}
 
 \subsection{Duración y distorsión de pulsos}
 
-\subsection{Tiempo de respuesta}
+\subsection{Resolución temporal}
 
 \subsection{Retardo de propagación y jitter}
 
-\section{Requerimientos de la interfaz digital}
-
-\subsection{Niveles lógicos}
-
-\subsection{Resolución temporal}
+\section{Requerimientos de interfaz digital}
 
 \section{Requerimientos físicos y eléctricos}
 
@@ -47,4 +1123,4 @@
 
 \subsection{Condiciones ambientales}
 
-\section{Resumen de requerimientos}
+\section{Consolidación de requerimientos}

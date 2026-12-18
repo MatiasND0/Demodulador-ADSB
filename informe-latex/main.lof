@@ -20,6 +20,9 @@
 \contentsline {figure}{\numberline {4.7}{\ignorespaces Ubicación espectral y niveles de potencia recibida de referencia de las principales fuentes de interferencia. Las líneas verticales representan las frecuencias centrales y los niveles de potencia estimados, no la distribución espectral de potencia de cada señal.}}{32}{figure.caption.31}%
 \contentsline {figure}{\numberline {4.8}{\ignorespaces Superposición temporal de dos transmisiones recibidas. Se representan esquemáticamente las envolventes individuales, sin escala temporal.}}{32}{figure.caption.32}%
 \addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Comparación entre el ancho de banda de referencia de \SI {4.66}{\mega \hertz } y el intervalo comprendido entre los primeros nulos espectrales extremos de un pulso rectangular ideal de \SI {500}{\nano \second }.}}{40}{figure.caption.44}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Relación señal a ruido ideal en función del ancho de banda equivalente de ruido, considerando una temperatura de referencia de \SI {290}{\kelvin }.}}{43}{figure.caption.50}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Diferencia de potencia entre las señales interferentes y la señal ADS--B nominal.}}{45}{figure.caption.55}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }

@@ -1,0 +1,137 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{beam_payload}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=cb0e15a92fd8723ed935f9d527b61895}{%
+           family={{Equipo BEAM-TTM}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Universidad Nacional de La Matanza}%
+      }
+      \strng{namehash}{cb0e15a92fd8723ed935f9d527b61895}
+      \strng{fullhash}{cb0e15a92fd8723ed935f9d527b61895}
+      \strng{fullhashraw}{cb0e15a92fd8723ed935f9d527b61895}
+      \strng{bibnamehash}{cb0e15a92fd8723ed935f9d527b61895}
+      \strng{authorbibnamehash}{cb0e15a92fd8723ed935f9d527b61895}
+      \strng{authornamehash}{cb0e15a92fd8723ed935f9d527b61895}
+      \strng{authorfullhash}{cb0e15a92fd8723ed935f9d527b61895}
+      \strng{authorfullhashraw}{cb0e15a92fd8723ed935f9d527b61895}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Anexo A -- ADS-B Payload Design}
+      \field{type}{Nota técnica del proyecto}
+      \field{version}{1.2}
+      \field{year}{2026}
+    \endentry
+    \entry{itu_p525_5}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=7ddfb261130d2af8916054bd686f0614}{%
+           family={{International Telecommunication Union}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \strng{namehash}{7ddfb261130d2af8916054bd686f0614}
+      \strng{fullhash}{7ddfb261130d2af8916054bd686f0614}
+      \strng{fullhashraw}{7ddfb261130d2af8916054bd686f0614}
+      \strng{bibnamehash}{7ddfb261130d2af8916054bd686f0614}
+      \strng{authorbibnamehash}{7ddfb261130d2af8916054bd686f0614}
+      \strng{authornamehash}{7ddfb261130d2af8916054bd686f0614}
+      \strng{authorfullhash}{7ddfb261130d2af8916054bd686f0614}
+      \strng{authorfullhashraw}{7ddfb261130d2af8916054bd686f0614}
+      \field{extraname}{1}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{11}
+      \field{number}{P.525-5}
+      \field{title}{Calculation of Free-Space Attenuation}
+      \field{type}{Recommendation ITU-R}
+      \field{year}{2024}
+    \endentry
+    \entry{itu_m2413_0}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=7ddfb261130d2af8916054bd686f0614}{%
+           family={{International Telecommunication Union}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {ITU Radiocommunication Sector}%
+      }
+      \strng{namehash}{7ddfb261130d2af8916054bd686f0614}
+      \strng{fullhash}{7ddfb261130d2af8916054bd686f0614}
+      \strng{fullhashraw}{7ddfb261130d2af8916054bd686f0614}
+      \strng{bibnamehash}{7ddfb261130d2af8916054bd686f0614}
+      \strng{authorbibnamehash}{7ddfb261130d2af8916054bd686f0614}
+      \strng{authornamehash}{7ddfb261130d2af8916054bd686f0614}
+      \strng{authorfullhash}{7ddfb261130d2af8916054bd686f0614}
+      \strng{authorfullhashraw}{7ddfb261130d2af8916054bd686f0614}
+      \field{extraname}{2}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{11}
+      \field{number}{M.2413-0}
+      \field{title}{Reception of automatic dependent surveillance broadcast via satellite and compatibility studies with incumbent systems in the frequency band 1087.7--1092.3 MHz}
+      \field{type}{Report ITU-R}
+      \field{year}{2017}
+      \verb{urlraw}
+      \verb https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-M.2413-2017-PDF-E.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-M.2413-2017-PDF-E.pdf
+      \endverb
+    \endentry
+    \entry{icao_annex10_vol4}{manual}{}{}
+      \name{author}{1}{}{%
+        {{hash=a65e1805611d67a7aa59578c593ca553}{%
+           family={{International Civil Aviation Organization}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {ICAO}%
+      }
+      \strng{namehash}{a65e1805611d67a7aa59578c593ca553}
+      \strng{fullhash}{a65e1805611d67a7aa59578c593ca553}
+      \strng{fullhashraw}{a65e1805611d67a7aa59578c593ca553}
+      \strng{bibnamehash}{a65e1805611d67a7aa59578c593ca553}
+      \strng{authorbibnamehash}{a65e1805611d67a7aa59578c593ca553}
+      \strng{authornamehash}{a65e1805611d67a7aa59578c593ca553}
+      \strng{authorfullhash}{a65e1805611d67a7aa59578c593ca553}
+      \strng{authorfullhashraw}{a65e1805611d67a7aa59578c593ca553}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{5}
+      \field{note}{Section 3.1.2.2 and Figure 3-5}
+      \field{subtitle}{Volume IV -- Surveillance and Collision Avoidance Systems}
+      \field{title}{Annex 10 to the Convention on International Civil Aviation -- Aeronautical Telecommunications}
+      \field{year}{2014}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+
