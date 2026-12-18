@@ -1,5 +1,7 @@
 # Referencias
 
+[Bibliografía técnica centralizada del desarrollo TC4, 18/12/2026](bibliografia/README.md).
+
 ## Bibliografía de Teoría de Circuitos I a IV
 
 ### Teoría de Circuitos I

@@ -1,0 +1,5 @@
+﻿Refs;Cantidad;Ideal;Comercial;Fabricante;MPN;Package;Tolerancia;DigiKey;PDF;Notas
+L1 L3;2;635.31 nH;620 nH;Coilcraft;1008CS-621XGRC;1008;2%;https://www.digikey.com/en/products/detail/coilcraft/1008CS-621XGRC/15794376;Coilcraft_1008CS.pdf;"SRF min 375 MHz; modelo comercial SPICE tiene limite de 600 MHz; no usarlo a 1090 MHz sin caracterizacion"
+C1 C3;2;33.56 fF;50 fF;KYOCERA AVX;04021JR05ZBSTR;0402;10 fF;https://www.digikey.com/en/products/detail/kyocera-avx/04021JR05ZBSTR/5764927;AVX_Accu-P.pdf;Capacitor de pelicula delgada
+L2;1;41.95 pH;100 pH;Murata;LQP03TG0N1B02D;0201;100 pH;https://www.digikey.com/en/products/detail/murata-electronics/LQP03TG0N1B02D/5026482;Murata_LQP03TG.pdf;"DCR maxima 0.07 ohm; SRF minima 20 GHz"
+C2;1;508.25 pF;510 pF;KEMET;C0402C511J5GACTU;0402;5%;https://www.digikey.com/en/products/detail/kemet/C0402C511J5GACTU/3736954;KEMET_C0G_SMD.pdf;"C0G 50V; modelo nominal sin ESL/ESR"

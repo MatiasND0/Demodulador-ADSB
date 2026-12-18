@@ -1,0 +1,7 @@
+﻿Refs,Quantity,Value,MPN,Tolerance,Catalog
+L1 L2 L3,3,3.3nH,0603DC-3N3XGRW,2%,https://www.digikey.com/en/products/detail/coilcraft/0603DC-3N3XGRW/12714719
+Cin Cout,2,0.47pF,GJM1555C1HR47WB01D,0.05pF,https://www.digikey.com/en/products/detail/murata-electronics/GJM1555C1HR47WB01D/17846068
+C12 C23,2,0.05pF,04021JR05ZBSTR,0.01pF,https://www.digikey.com/en/products/detail/kyocera-avx/04021JR05ZBSTR/5764927
+C1 C2 C3,3,5.6pF,GJM1555C1H5R6BB01D,0.1pF,https://www.digikey.com/en/products/detail/murata-electronics/GJM1555C1H5R6BB01D/2593043
+Ct1 Ct3,2,0.27pF,GJM1555C1HR27WB01D,0.05pF,https://www.digikey.com/en/products/detail/murata-electronics/GJM1555C1HR27WB01D/17859263
+Ct2,1,0.7pF,GJM1555C1HR70BB01D,0.1pF,https://www.digikey.com/en/products/detail/murata-electronics/GJM1555C1HR70BB01D/2593259

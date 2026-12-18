@@ -6,7 +6,7 @@ La demostración dura unos cinco minutos. Las figuras permiten seguirla sin inst
 
 [Bitácora de decisiones y ensayos](BITACORA_TC4_ADSB.md) · [Cálculo del filtro](03_filtro_rf/Butterworth_1090.pdf) · [Plan de verificación del proyecto](../informe-latex/sections/12-simulacion-verificacion.tex)
 
-**Alcance actual.** Simulink llega hasta la RF con ruido. En LTspice se ensayan por separado el filtro y el detector. Python permite repetir la detección con distintos ruidos. Las capturas de entrada y salida corresponden a ensayos independientes.
+**Alcance actual (18/12).** Simulink genera RF ideal y con ruido, exportada como PWL. LTspice ya reproduce la RF y el filtro durante 120 µs; el detector I/Q sigue siendo independiente. Python permite repetir la detección. Ver [bibliografía](../bibliografia/README.md) y [bitácora](BITACORA_TC4_ADSB.md). Los objetivos del filtro son provisionales ante la nueva matriz.
 
 ## 1. Trama y PPM
 
@@ -26,6 +26,15 @@ La PPM enciende y apaga la senoide de 1090 MHz. El ruido se suma también durant
 
 ![Señales del modelo de radiofrecuencia](02_portadora_awgn/ADSB_RF.png)
 
+### Exportacion de RF hacia LTspice (variante local)
+
+1. Abrir [ADSB_RF_AWGN_PWL.slx](02_portadora_awgn/ADSB_RF_AWGN_PWL.slx), variante del modelo original.
+2. Ajustar **SNR dB** y ejecutar **Run**. Al terminar, el bloque de exportacion y el callback guardan `04_detector/generados/rf_recibida.mat` y `04_detector/generados/rf_recibida.pwl`.
+3. En LTspice, elegir una fuente PWL desde archivo y seleccionar `rf_recibida.pwl`. El archivo contiene exactamente dos columnas (tiempo [s], tension [V]), sin encabezado, sin decimacion.
+4. Mantener las terminaciones de 50 ohm del circuito de filtro y usar un analisis transitorio. La amplitud de Simulink esta normalizada y la SNR configurada es previa al filtro, no la SNR del detector. El circuito AC y la trama fija del detector permanecen intactos.
+
+Prueba local de Simulink: 960000 muestras a 8 GHz, intervalo de 125 ps, desde 0 hasta 119.999875 us. La exportación y el ensayo RF transitorio completo en LTspice fueron verificados. Las salidas grandes están excluidas de Git. Para RF ideal, exportar el nodo antes de AWGN a rf_ideal_recibida.mat y ejecutar exportar_pwl("rf_ideal_recibida.mat","rf_ideal_recibida.pwl") desde 04_detector/generados; el conversor no sobrescribe un PWL existente.
+
 ## 3. Filtro RF
 
 Abrir [Filtro_RF.asc](03_filtro_rf/Filtro_RF.asc) y ejecutar el barrido de 1020 a 1140 MHz. Mostrar la magnitud de V(out) en dB. Con fuente AC de 2 V y puertos de 50 Ω, su valor numérico representa S₂₁. Primero verificar los interferentes y después ampliar la banda útil.
@@ -39,7 +48,22 @@ Abrir [Filtro_RF.asc](03_filtro_rf/Filtro_RF.asc) y ejecutar el barrido de 1020 
 
 ![Barrido de LTspice y detalle de los bordes](03_filtro_rf/Respuesta_RF.png)
 
-Los 10 MHz son la separación entre bordes a 1 dB. A media potencia el ancho es 12,53 MHz. El circuito ideal cumple la máscara. Para evaluar el SAW hace falta su respuesta real.
+Los 10 MHz son la separación entre bordes a 1 dB. A media potencia el ancho es 12,53 MHz. El circuito ideal cumple la máscara provisional utilizada en su síntesis, no necesariamente la nueva matriz. Para evaluar el SAW hace falta su respuesta real.
+
+### Ensayo transitorio con la trama de Simulink
+
+1. Ejecutar [ADSB_RF_AWGN_PWL.slx](02_portadora_awgn/ADSB_RF_AWGN_PWL.slx) para generar el PWL.
+2. Abrir y ejecutar [Filtro_RF_Transitorio.asc](03_filtro_rf/Filtro_RF_Transitorio.asc) en LTspice. El esquema tiene tres fuentes seleccionables: AC, RF ideal y RF con ruido. Al momento de revisar, V_AC está conectada: para el transitorio, desconectarla, conectar solo la fuente PWL deseada, comentar .ac y activar .tran. Nunca conectar dos fuentes en paralelo. Para el barrido original, abrir [Filtro_RF.asc](03_filtro_rf/Filtro_RF.asc). La [netlist equivalente](03_filtro_rf/Butterworth_1090_PWL.cir) sirve para correr sin interfaz grafica.
+3. En el archivo RAW, graficar V(in) y V(out); ampliar los primeros 8 us para ver el preambulo. V(gen) es la tension de la fuente antes de sus 50 ohm. La simulacion cubre 120 us, con paso maximo de 125 ps.
+
+Este ensayo usa el LC ideal y termina antes del detector: no sustituir Trama_9dB.inc, que contiene senales I/Q. Las dos mediciones RMS sirven para comparar ventanas de un pulso y una pausa, no para certificar SNR ni sensibilidad. [Formato PWL de Analog Devices](https://www.analog.com/en/resources/technical-articles/ltspice-piecewise-linear-functions-for-voltage-current-sources.html).
+
+### Realización discreta y selección tecnológica (18/12)
+- [Butterworth directo](03_filtro_rf/Filtro%20RF%20transitorio%20real/Butterworth%20directo/README.md): muestra por qué el reemplazo uno a uno falla; la simulación extrapolada de la bobina no es válida en 1090 MHz.
+- [Hong–Lancaster afinado](03_filtro_rf/Filtro%20RF%20transitorio%20real/Hong%20Lancaster%20afinado/README.md): principal candidato LC para el informe, S21=−13,40 dB (BW 12,64 MHz); transitorio completo con pulso 28,06 mV RMS. Archivo AC, sin pérdidas, modelo fabricante y transitorio; BOM incluido.
+- [LC CS/DC iniciales](03_filtro_rf/Filtro%20RF%20transitorio%20real/README.md): antecedentes experimentales, no repetir en defensa salvo comparación. Las simulaciones de convergencia respaldan la precisión temporal. No se borraron.
+- [Bibliografía SAW](../bibliografia/README.md): siguiente etapa electromecánica y síntesis acústica. TFS1090F aún requiere modelo S2P o VNA.
+- Ignorar salidas .raw, .net, .log, .db, autosaves y MAT/PWL; conservar los esquemas, scripts y datos de entrada no regenerables, BOM y tablas de resultados.
 
 ## 4. Detector
 

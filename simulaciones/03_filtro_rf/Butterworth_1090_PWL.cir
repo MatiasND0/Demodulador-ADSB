@@ -1,0 +1,18 @@
+* TC IV - Butterworth 1090 MHz: transitorio con RF de Simulink
+* Generar rf_recibida.pwl con ADSB_RF_AWGN_PWL.slx antes de correr.
+* V(gen) es la fuente Thevenin; V(in) es la entrada fisica con Rg=50 ohm.
+Vg gen 0 PWL FILE="../04_detector/generados/rf_recibida.pwl"
+Rg gen in 50
+L1 in a 635.31032755223n Rser=0
+C1 a mid 33.55911432851f
+L2 mid 0 41.94889291063p Rser=0
+C2 mid 0 508.24826204178p
+L3 mid b 635.31032755223n Rser=0
+C3 b out 33.55911432851f
+RL out 0 50
+.options plotwinsize=0 numdgt=15
+.save V(gen) V(in) V(out)
+.tran 0 120u 0 125p
+.meas TRAN OutPrimerPulso_RMS RMS V(out) FROM=0.15u TO=0.45u
+.meas TRAN OutEntrePulsos_RMS RMS V(out) FROM=2u TO=3u
+.end

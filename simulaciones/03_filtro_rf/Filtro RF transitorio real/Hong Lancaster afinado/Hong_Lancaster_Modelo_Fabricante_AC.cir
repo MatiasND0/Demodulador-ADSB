@@ -1,0 +1,28 @@
+* 0603DC-3N3 model, frequency-dependent RVAR frozen at 1090MHz (narrow band)
+Vg gen 0 AC 2
+Rg gen in 50
+Cin in r1 .47p
+C12 r1 r2 .05p
+C23 r2 r3 .05p
+Cout r3 out .47p
+C1 r1 0 5.87p
+C2 r2 0 6.3p
+C3 r3 0 5.87p
+X1 r1 0 coil
+X2 r2 0 coil
+X3 r3 0 coil
+RL out 0 50
+.subckt coil a b
+R2 a n .032
+Rvar n m 0.1726692242410326
+L1 m b 3.3n
+R1 n c 15
+Cpar c b .074p
+.ends coil
+.ac lin 12001 1020Meg 1140Meg
+.save V(gen) V(in) V(out)
+.meas AC S21_1090 FIND mag(V(out)) AT=1090Meg
+.meas AC S21_peak MAX mag(V(out))
+.meas AC S21_1085 FIND mag(V(out)) AT=1085Meg
+.meas AC S21_1095 FIND mag(V(out)) AT=1095Meg
+.end

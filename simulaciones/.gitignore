@@ -16,3 +16,13 @@ __pycache__/
 *.synctex.gz
 *.fls
 *.fdb_latexmk
+# Datos regenerables de Simulink a LTspice
+04_detector/generados/*
+!04_detector/generados/exportar_pwl.m
+
+# Autosaves de Simulink
+*.slx.autosave
+
+# PDF canonico en bibliografia/datasheets; copias antiguas solo locales
+03_filtro_rf/Filtro RF transitorio real/datasheets/*.pdf
+03_filtro_rf/Filtro RF transitorio real/Butterworth directo/datasheets/*.pdf

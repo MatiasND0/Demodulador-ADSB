@@ -1,10 +1,10 @@
 # TC4 · Bitácora de diseño del receptor ADS-B
 
-**17 de diciembre de 2026 · Ingeniería Electrónica · UNLaM**
+**17–18 de diciembre de 2026 · Ingeniería Electrónica · UNLaM**
 
 [Guía de la demostración](README.md)
 
-**Punto de partida para retomar el trabajo.** Abrir [ADSB_RF_AWGN.slx](02_portadora_awgn/ADSB_RF_AWGN.slx). Ya genera la trama, modula la portadora y suma ruido. El próximo paso es conectar el Butterworth y medir la SNR en su salida. La red LC ya se verificó por separado en LTspice.
+**Estado actualizado al 18/12.** Simulink → PWL → LTspice RF comprobado (120 µs). Butterworth ideal y variantes discretas separadas. Hong–Lancaster afinado reduce pérdida central de 24,29 a 13,40 dB; sigue fuera de objetivo. Leer [guía](README.md), [bibliografía](../bibliografia/README.md) y secciones 8–12 de esta bitácora. Falta cerrar requisitos, integrar detector y caracterizar SAW.
 
 ## 1. Objetivo y método
 
@@ -95,19 +95,59 @@ La trama de LTspice empieza a los 4 µs y la de Simulink a los 0 µs. También u
 
 ## 6. Archivos y referencias
 
-- [Informe autónomo en PDF](03_filtro_rf/Butterworth_1090.pdf) · [Fuente LaTeX](03_filtro_rf/Butterworth_1090.tex). Compilado y revisado, 11 páginas. El informe general del proyecto se editó en `../informe-latex/sections/06-diseno-cadena-rf.tex`. La compilación del documento general quedó pendiente por Biber/MiKTeX.
+- [Informe autónomo en PDF](03_filtro_rf/Butterworth_1090.pdf) · [Fuente LaTeX](03_filtro_rf/Butterworth_1090.tex). Compilado y revisado, 11 páginas. El informe general del proyecto se editó en `../informe-latex/sections/08-diseno-cadena-rf.tex`. La compilación del documento general quedó pendiente por Biber/MiKTeX.
 - [Esquema LC](03_filtro_rf/Filtro_RF.asc) · [Netlist LC](03_filtro_rf/Butterworth_1090.cir) · [Registro del barrido](README.md#3-filtro-rf).
 - [Detector gráfico](04_detector/Detector_9dB.asc) · [Fuentes PWL](04_detector/Trama_9dB.inc) · [Ensayo autónomo](04_detector/Ensayo_9dB.cir). Mantener el .inc junto al .asc.
 - [Monte Carlo](05_monte_carlo/validar_9dB.py) · [Script MATLAB](04_detector/graficar_ADSB.m) · [Gráficos MATLAB](04_detector/Entrada_MATLAB.png). El script lee la trama fija del .inc.
-- [GeoGebra, preámbulo](extras/geogebra/Preambulo_9dB.ggb) · [GeoGebra, trama](extras/geogebra/Trama_ADSB_9dB.ggb). Se verificó el formato de los archivos. Su apertura en GeoGebra quedó pendiente.
+- Los diagramas GeoGebra anteriores ya no están en la copia local; se preservó esa decisión. No son necesarios para el ensayo RF.
 - [Programa de TC4](https://ingenieria.unlam.edu.ar/descargas/601_3715TeoriaCircuitosIV.pdf) · [UIT-R M.2413-0, tablas 1 y A3-1 y apartado A6-3.1](https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-M.2413-2017-PDF-E.pdf) · [Trama de ejemplo](https://mode-s.org/1090mhz/content/ads-b/3-airborne-position.html).
 - [ADSBee 1090U rev. D](https://github.com/PantsForBirds/adsbee/blob/main/kicad/adsbee_1090u/010250002-D-adsbee_1090u-schematic.pdf) · [TFS1090F](https://ww1.microchip.com/downloads/aemdocuments/documents/RFSP/ProductDocuments/DataSheets/TFS1090F.pdf) · [BLB01](https://documents.berex.com/BLB01-V6.6.pdf) · [AD8313](https://www.analog.com/media/en/technical-documentation/data-sheets/AD8313.pdf).
 
 ## 7. Pendientes en orden
 
-- [ ] Incorporar el Butterworth a Simulink y contrastar sus bordes, rechazo y ancho equivalente con LTspice.
+- [x] Integrar Simulink → PWL → LTspice RF (transitorio de 120 µs verificado).
+- [ ] Integrar el equivalente Butterworth en Simulink; comparar bordes, rechazo y ENBW contra LTspice.
 - [ ] Calibrar la SNR de salida con la referencia de potencia de pulso y el ruido filtrado.
 - [ ] Agregar detector, RC, comparador y recuperación PPM por mayoría. Verificar adquisición del preámbulo.
 - [ ] Barrer la SNR con semillas independientes y registrar BER, tramas correctas y falsas alarmas.
 - [ ] Verificar los SAW con parámetros S o VNA, bloqueo de los amplificadores y respuesta a pulsos.
 - [ ] Integrar los resultados en el informe general y contrastarlos con el receptor físico.
+
+
+## 8. Revisión del 18/12: nueva matriz de requisitos
+
+Main en commit 5e4d554, reorganización de Matías; pull --ff-only del 18/12: actualizado, sin conflictos. El desarrollo del 17/12 es **provisional**, no certifica la matriz nueva. Capítulo 5 usa ENBW de 5 y 6 MHz; para −102,70 dBm, 290 K, margen NF+SNR mínima 4,31 y 3,52 dB respectivamente, y ~0,12 dB si se usa ENBW ideal de 13,117 MHz. Separar ancho nominal, −1 dB, −3 dB, ENBW y PB1/PB2. Resultados a −92 dBm y 9 dB con sincronismo conocido no prueban sensibilidad. Cerrar máscara especialmente en 1085/1095 MHz, que coinciden con los bordes de 1 dB; no se puede exigir fuerte rechazo allí sin redefinir criterio. Cerrar bloqueo, interferencia y tiempos.
+Butterworth se eligió por banda suave sin ondulación, no por ser universalmente óptimo. Bessel prioriza retardo de grupo y Chebyshev selectividad. Retardo constante no deforma pulso; variación sí. Los 19,1 ns de variación del ideal no certifican requisito temporal.
+
+## 9. Simulink → PWL → LTspice
+
+Se conservó original y se creó ADSB_RF_AWGN_PWL.slx: tras sumar AWGN exporta rf_recibida.mat/PWL, 960.000 muestras a 8 GHz, 125 ps, 0–119,999875 µs. Alan exportó antes del AWGN rf_ideal_recibida.mat, variable tiempo/tensión, y se convirtió con generados/exportar_pwl.m a PWL ideal. Script versionable, datos regenerables ignorados. La exportación ideal aún no está automatizada.
+Se crearon Butterworth_1090_PWL.cir y Filtro_RF_Transitorio.asc; original Filtro_RF.asc intacto. El gráfico editado por Alan tiene tres fuentes seleccionables: AC, RF ideal y ruidosa; conectar solo una y habilitar análisis correspondiente. Hoy AC conectada y .tran comentado. Transitorios completos 120 µs verificados con ideal: primera ventana (0,15–0,45 µs) ~58,76 mV RMS sin ruido y ~58,78 mV con ruido en el ensayo previo. No son medidas de sensibilidad/SNR.
+Detector I/Q independiente usa Trama_9dB.inc; no sustituir por RF PWL. Falta integración adecuada, unificar tiempo, mensaje y ruido, sincronización y BER.
+
+## 10. Realización discreta
+
+**10.1 Topología directa.** Seis elementos: ideal L1/L3=635,310 nH, C1/C3=33,559 fF, L2=41,949 pH, C2=508,248 pF. Valores comerciales 620 nH, 50 fF, 100 pH y 510 pF desplazan resonancias aisladas a ~904 y ~705 MHz. Las ramas serie no se anulan y la paralela no es abierta a 1090 MHz. Nominal sin pérdidas S21=−91,07 dB. 1008CS-621: SRF mínima 375 MHz y modelo válido hasta 600 MHz. Resultado extrapolado con parásitos −107,97 dB solo ilustrativo, **no predicción validada**. Ver Butterworth directo.
+**10.2 Resonadores acoplados.** Hong–Lancaster, tres resonadores, FBW=12,53/1090≈0,01149, g1=g3=1, g2=2; Qe≈87, k12=k23≈0,00813. Capacitores externos ajustan Q externo, los intermedios k. Ejemplos de 1,6 nH: CS (L efectiva 1,665 nH y Q≈52,3) −24,29 dB; DC preliminar −25,13 dB. Antecedentes, no diseño final.
+**10.3 Afinado.** Coilcraft 0603DC-3N3XGRW, 3,3 nH, Q típico 94@900 MHz y 125@1,7 GHz, SRF típica 9,3 GHz. Modelo R2=0,032 Ω, R1=15 Ω, Cpar=0,074 pF, RVAR=k√f. Congelando RVAR en 1090 MHz Z=0,210707+j22,862423 Ω, Leff=3,338227 nH, Q≈108,5. Cin/Cout=0,47 pF, C12/C23=0,05 pF, C1/C3=5,6+0,27 pF, C2=5,6+0,7 pF. Sin ESR/ESL de C/PCB, tolerancias críticas; no validado físicamente.
+
+| Variante | S21 central | BW −3 dB relativo | Pulso RMS RF ideal |
+|---|---:|---:|---:|
+| Butterworth ideal | ~0 dB | 12,526 MHz | 58,76 mV |
+| Directo catálogo nominal | −91,07 dB | fuera de objetivo | no usar como prueba de sensibilidad |
+| CS preliminar | −24,29 dB | ~18,1 MHz | 10,89 mV |
+| Hong afinado local | −13,40 dB | 12,64 MHz | 28,06 mV |
+| Hong modelo fabricante local | −13,46 dB | 12,50 MHz | solo AC |
+| Hong mismos nominales sin Rser | −0,41 dB | ver RAW | solo AC |
+| TFS1090F ficha (no medido) | −1,8 dB típico | PB1 10 MHz, PB2 14 MHz; NO BW relativo | pendiente |
+
+Mejora ~10,89 dB. Barrido analítico ABCD de Q (mismos C/L, no piezas medidas): Q=108,5/150/200/300/500/800 → S21=−13,40/−10,12/−7,83/−5,43/−3,45/−2,31 dB. Aproximación de bajas pérdidas IL≈4,343Σg/(FBW·Qu), Qu≈504 para 3 dB; no extrapolar a gran pérdida. C/PCB reducen Q real. No demuestra que LC en general sea imposible: **esta realización compacta de banda estrecha no satisface pérdida requerida**. [Variante afinada](03_filtro_rf/Filtro%20RF%20transitorio%20real/Hong%20Lancaster%20afinado/README.md).
+
+## 11. Paso físico al SAW
+
+No transformar LC a SAW componente por componente. Derivar leyes piezoeléctricas T=cᴱS−eᵀE, D=eS+εˢE, ecuación de movimiento y electrostática. IDT transforma energía eléctrica↔acústica. Şişman (2024), pp. 59–69, §1.1 Mason, §1.2 BVD, §1.3 respuesta impulsional. BVD de un resonador no es el filtro comercial completo. Tesis Giménez Bonastre 2016 aportada por Alan: §2.1 BVD y ladder, §2.4 Q/acoplamiento, cap. 4 síntesis pasabanda. PDF renombrado en bibliografía SAW con White/Voltmer y Li et al.
+Comparar LC/SAW/BAW/cerámico/cavidad por pérdidas, masa, volumen, ancho, adaptación, selectividad y retardo. Ejemplo cerámico Anatech [AM1090B1477](https://anatechelectronics.com/media/pdf/AM1090B1477.pdf), 1085–1095 MHz, pérdida máxima 6 dB, 40,64×20,32×10,16 mm. TFS1090F PB1 ±5 MHz, pérdida típica 1,8 dB, máx 3 dB; variación máx 1,2 dB, PB2 ±7 MHz pérdida máx 3,5 dB. No confundir atenuación absoluta y relativa. Falta modelo S2P o VNA de filtro completo; no inventar estructura interna.
+
+## 12. Estado y secuencia para el informe
+
+PPM → RF+AWGN → Butterworth de referencia → sustitución directa nominal → resonadores acoplados afinados → justificación electromecánica SAW → detector I/Q y Monte Carlo. Primeros DC/CS y convergencias son antecedentes documentados, no entradas principales. RAW/PWL/MAT, autosaves y PDF duplicados quedan ignorados. Hojas de datos canónicas en bibliografia/datasheets. No se hizo commit/push. Integración de capítulos 5, 8, 9 y 12 pendiente. Queda validar máscara/ENBW/S21/S11/retardo, temporización, interferencia, BER y falsas alarmas con hardware.

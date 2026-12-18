@@ -1,0 +1,10 @@
+﻿Refs;Cantidad;Valor;Fabricante;MPN;Encapsulado;Tolerancia;Enlace;PDF en datasheets;Notas
+L1 L2 L3;3;1.6 nH nominal;Coilcraft;0603CS-1N6XJRW;0603;5%;https://www.digikey.com/en/products/detail/coilcraft/0603CS-1N6XJRW/21381547;Coilcraft_0603CS.pdf;"DigiKey Marketplace listado; modelo local L=1.665nH, Q~52.3"
+C1 C2 C3;3;12 pF;Murata;GJM1555C1H120FB01D;0402;1%;https://www.digikey.com/en/products/detail/murata-electronics/GJM1555C1H120FB01D/2592850;GJM1555C1H120FB01.pdf;C0G, 50 V
+Cin Cout;2;0.7 pF;Murata;GJM1555C1HR70BB01D;0402;0.1 pF;https://www.digikey.com/en/products/detail/murata-electronics/GJM1555C1HR70BB01D/2593259;GJM1555C1HR70BB01.pdf;C0G 50 V
+C12 C23 Ct1 Ct3;4;0.1 pF;Murata;GJM1555C1HR10BB01J;0402;0.1 pF;https://www.digikey.com/en/products/detail/murata-electronics/GJM1555C1HR10BB01J/2593238;GJM1555C1HR10BB01.pdf;"C0G 50 V; tolerancia igual al nominal"
+Ct2;1;0.5 pF;Murata;GJM1555C1HR50BB01D;0402;0.1 pF;https://www.digikey.com/en/products/detail/murata-electronics/GJM1555C1HR50BB01D/2593250;GJM1555C1HR50BB01.pdf;C0G 50 V
+Rg RL;2;50 ohm;-;-;-;-;-;-;Puertos de referencia, no componentes del filtro
+L1 L2 L3 (ejemplo DC);3;1.6 nH;Coilcraft;0603DC-1N6XJRW;0603;5%;https://www.coilcraft.com/en-us/products/rf/ceramic-core-chip-inductors/0603-%281608%29/0603dc/0603dc-1n6/;Coilcraft_0603DC.pdf;"Alternativa estudiada, stock especifico DigiKey no verificado; Q~50, Cpar 0.072pF"
+C2 (ejemplo DC);1;13 pF;Murata;GJM1555C1H130GB01D;0402;2%;https://www.digikey.com/en/products/detail/murata-electronics/GJM1555C1H130GB01D/2592854;GJM1555C1H130GB01.pdf;C0G 50 V, variante DC
+Ct1 Ct3 (ejemplo DC);2;0.5 pF;Murata;GJM1555C1HR50BB01D;0402;0.1 pF;https://www.digikey.com/en/products/detail/murata-electronics/GJM1555C1HR50BB01D/2593250;GJM1555C1HR50BB01.pdf;En variante DC se usan dos trims 0.5pF y ninguno en centro
