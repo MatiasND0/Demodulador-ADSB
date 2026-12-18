@@ -1,0 +1,22 @@
+* TC IV - Butterworth pasabanda ideal de 1090 MHz, puertos de 50 ohm
+* AC 2 V hace que V(out) coincida numericamente con S21
+Vg gen 0 AC 2
+Rg gen in 50
+L1 in a 635.31032755223n Rser=0
+C1 a mid 33.55911432851f
+L2 mid 0 41.94889291063p Rser=0
+C2 mid 0 508.24826204178p
+L3 mid b 635.31032755223n Rser=0
+C3 b out 33.55911432851f
+RL out 0 50
+.options plotwinsize=0 numdgt=15
+.ac lin 120001 1020Meg 1140Meg
+.meas AC S21_1030 FIND V(out) AT=1030Meg
+.meas AC S21_1065 FIND V(out) AT=1065Meg
+.meas AC S21_1085 FIND V(out) AT=1085Meg
+.meas AC S21_1090 FIND V(out) AT=1090Meg
+.meas AC S21_1095 FIND V(out) AT=1095Meg
+.meas AC S21_1115 FIND V(out) AT=1115Meg
+.meas AC fc_inf WHEN mag(V(out))=0.70710678118655 RISE=1
+.meas AC fc_sup WHEN mag(V(out))=0.70710678118655 FALL=1
+.end

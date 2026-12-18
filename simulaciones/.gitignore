@@ -1,0 +1,18 @@
+# Simulink, MATLAB y Python
+slprj/
+*.slxc
+*.asv
+__pycache__/
+# LTspice
+*.raw
+*.net
+*.log
+*.db
+*.op
+# LaTeX
+*.aux
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
