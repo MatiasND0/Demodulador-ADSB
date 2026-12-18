@@ -153,3 +153,10 @@ Comparar LC/SAW/BAW/cerámico/cavidad por pérdidas, masa, volumen, ancho, adapt
 ## 12. Estado y secuencia para el informe
 
 PPM → RF+AWGN → Butterworth de referencia → sustitución directa nominal → resonadores acoplados afinados → justificación electromecánica SAW → detector I/Q y Monte Carlo. Primeros DC/CS y convergencias son antecedentes documentados, no entradas principales. RAW/PWL/MAT, autosaves y PDF duplicados quedan ignorados. Hojas de datos canónicas en bibliografia/datasheets. No se hizo commit/push. Integración de capítulos 5, 8, 9 y 12 pendiente. Queda validar máscara/ENBW/S21/S11/retardo, temporización, interferencia, BER y falsas alarmas con hardware.
+
+
+### 18/12/2026 - Modelo equivalente BVD en escalera
+
+Se incorporan dos ensayos de tres y cinco resonadores basados en el modelo equivalente de Gimenez Bonastre (2016), cap. 2. Hipotesis comunes: C0 = 2 pF, Q = 1000, fs/fp = 1090/1095 MHz (serie), 1085/1090 MHz (derivacion), puertos de 50 ohm. Se calculan las matrices ABCD y se contrastan contra LTspice 26.0.1: 70 001 puntos, discrepancia maxima de S21 inferior a 0.000001 dB. Los valores de perdida a 1090 MHz son 1.630 y 2.597 dB; anchos a -3 dB relativos al pico 5.729 y 5.216 MHz; rechazos absolutos a 1030 MHz 8.588 y 16.730 dB. El rechazo aun es insuficiente frente a la mascara provisional. No es un modelo identificado del TFS1090F ni una sintesis Chebyshev generalizada. El ensayo manual ampliado queda separado sin validar, por etiquetas out repetidas. Ver [modelo BVD](03_filtro_rf/Filtro%20SAW%20BVD/README.md).
+
+Se incorpora asimismo el informe autonomo de sintesis y seleccion del filtro RF de 1090 MHz, en LaTeX y PDF, con las figuras monocromas empleadas. No reemplaza el informe principal.

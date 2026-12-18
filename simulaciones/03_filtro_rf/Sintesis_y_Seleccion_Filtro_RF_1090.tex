@@ -1,0 +1,623 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,tabularx,graphicx,caption}
+\usepackage{xcolor,tikz,pgfplots}
+\usepackage[american]{circuitikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Síntesis y selección del filtro RF del receptor ADS-B de 1090 MHz},pdfauthor={Teoría de Circuitos IV, UNLaM}}
+\pgfplotsset{compat=1.18}
+\setlength{\parindent}{0pt}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\pagestyle{plain}
+\emergencystretch=1.5em
+\definecolor{fog}{gray}{.94}
+\definecolor{sea}{gray}{.07}
+\definecolor{warm}{gray}{.36}
+\definecolor{ink}{gray}{0}
+\definecolor{rulegray}{gray}{.82}
+\definecolor{muted}{gray}{.3}
+\newcommand{\thd}[1]{\textbf{#1}}
+\newcommand{\MHz}{\,\mathrm{MHz}}
+\newcommand{\db}{\,\mathrm{dB}}
+\newcommand{\dbm}{\,\mathrm{dBm}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\wz}{\omega_0}
+\newcommand{\Bh}{B_{\mathrm{m}}}
+\pgfplotsset{rf/.style={width=\linewidth,height=6.4cm,axis lines=left,axis line style={black},grid=major,grid style={rulegray,thin},tick label style={font=\small},label style={font=\small},scaled ticks=false,xticklabel style={/pgf/number format/1000 sep={}},tick align=outside,clip=true}}
+\addto\captionsspanish{\renewcommand{\bibname}{Referencias}\renewcommand{\tablename}{Tabla}}
+\begin{document}
+\setcounter{chapter}{7}
+\chapter{Diseño de la cadena RF}
+\setcounter{section}{1}
+\section{Filtrado RF}
+La cadena de recepción debe preservar los pulsos de 1090 MHz y limitar la respuesta a interferentes. Se estudia una máscara candidata de 10 MHz a 1 dB y se contrasta con la banda nominal preliminar de 6 MHz. El dimensionamiento ideal no constituye cumplimiento del requisito de sensibilidad. Se comparan realizaciones discretas y acústicas bajo condiciones de referencia explícitas.
+
+\subsubsection*{Máscara adoptada como hipótesis de síntesis}
+Se toma como referencia el máximo de transmisión. Una caída de 1 dB significa que la potencia transmitida es el $79{,}43\,\text{\%}$ de ese máximo. Fuera de la banda se establecen cotas mínimas de atenuación.
+\begin{center}
+\captionof{table}{Máscara de atenuación y respuesta ideal de la red.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+\thd{Frecuencia} & \thd{Atenuación requerida} & \thd{Resultado ideal}\\
+\midrule
+1085 a 1095 MHz & hasta 1 dB & 1 dB en ambos bordes\\
+1030 MHz & al menos 43 dB & 59,63 dB\\
+1065 MHz & al menos 32 dB & 36,36 dB\\
+1115 MHz & al menos 32 dB & 35,79 dB\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[rf,width=.99\linewidth,xmin=1020,xmax=1140,ymin=-70,ymax=4,xtick={1030,1050,1065,1090,1115,1130},ytick={-60,-50,-40,-30,-20,-10,0},xlabel={Frecuencia (MHz)},ylabel={Transmisión (dB)}]
+\fill[fog] (axis cs:1085,-70) rectangle (axis cs:1095,4);
+\addplot[sea,very thick,domain=1020:1140,samples=301] {-10*ln(1+(((x-1085)*(x+1085)-10850)/(12.52576388*x))^6)/ln(10)};
+\addplot[only marks,mark=triangle*,mark size=3pt,warm] coordinates {(1030,-43) (1065,-32) (1115,-32)};
+\addplot[only marks,mark=*,mark size=1.8pt,ink] coordinates {(1085,-1) (1095,-1)};
+\node[font=\small,text=warm,anchor=south west] at (axis cs:1031,-43){$-43$ dB};
+\node[font=\small,text=warm,anchor=south east] at (axis cs:1065,-31){$-32$ dB};
+\node[font=\small,text=warm,anchor=south west] at (axis cs:1114,-31){$-32$ dB};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Los triángulos marcan los límites de rechazo. La zona sombreada indica el paso. La transmisión es $20\log_{10}|S_{21}|$.}\end{center}
+\par \textbf{Resultado.} Un prototipo de orden 3 genera un pasabanda de orden 6. El circuito tiene dos resonadores en serie y uno en paralelo a masa. El apartado~\ref{des:7} reúne el esquema y los valores.
+
+\subsection{Determinación de la banda de paso}\label{des:1}
+La portadora de ADS-B está en 1090 MHz. Al encenderla y apagarla durante intervalos breves aparecen componentes espectrales a ambos lados. El filtro debe transmitir una parte suficiente de esas componentes para que el detector conserve la forma temporal de los pulsos.
+
+\subsubsection*{Espectro de un pulso de 500 ns}
+Se modela la envolvente de un pulso aislado con amplitud $a$ y duración $T=0{,}5\,\mu\mathrm{s}$. Para un desvío de frecuencia $\nu$ respecto de la portadora, su transformada de Fourier es
+\begin{equation}
+X(\nu)=a\int_0^T e^{-j2\pi\nu t}\,dt
+=aT\,e^{-j\pi\nu T}\sinc(\nu T),\qquad
+\sinc(x)=\frac{\sin(\pi x)}{\pi x}.
+\end{equation}
+El primer cero aparece cuando $|\nu|T=1$, es decir, a $2\MHz$ de la portadora. Una ventana de 4 MHz abarca el lóbulo central de un pulso centrado. Los lóbulos laterales contienen energía adicional.
+
+\subsubsection*{Energía capturada y tolerancia de frecuencia}
+La UIT indica una estabilidad de transmisor de $\pm1\MHz$ \cite{src1}. Para una velocidad radial acotada por $7{,}7\,\mathrm{km/s}$, el Doppler estimado es $f_c v_r/c\lesssim28\,\mathrm{kHz}$. Se redondea a 30 kHz y se suma en el mismo sentido. Así se ensaya $|\delta|\le1{,}03\MHz$.
+
+Por Parseval, la energía es proporcional a la integral de $|X|^2$. Para una ventana rectangular ideal de ancho total $B$ centrada en 1090 MHz, el cambio $x=T(\nu-\delta)$ da la fracción
+\begin{equation}
+\eta(B,\delta)=
+\frac{\displaystyle\int_{-B/2}^{B/2}|X(\nu-\delta)|^2\,d\nu}
+{\displaystyle\int_{-\infty}^{\infty}|X(\nu)|^2\,d\nu}
+=\int_{T(-B/2-\delta)}^{T(B/2-\delta)}\sinc^2(x)\,dx.
+\end{equation}
+\begin{center}
+\captionof{table}{Fracción de energía de un pulso de 500 ns en ventanas rectangulares.}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrr@{}}
+\toprule
+\thd{Ancho total} & \thd{Portadora centrada} & \thd{Desvío de 1,03 MHz}\\
+\midrule
+6 MHz & 93,11~\% & 92,64~\%\\
+8 MHz & 94,99~\% & 94,47~\%\\
+\textbf{10 MHz} & \textbf{95,92~\%} & \textbf{95,82~\%}\\
+12 MHz & 96,64~\% & 96,49~\%\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Por ejemplo, para 10 MHz y el desvío positivo, los límites de la integral son $-3{,}015$ y $1{,}985$. La integración numérica da $0{,}95817$. El barrido del desvío en pasos de 1 kHz da el mínimo en el extremo del intervalo para esta ventana.
+\par \textbf{Decisión de diseño.} Se pide conservar al menos el 95~\% en la ventana ideal. Entre las opciones de la tabla, 10 MHz es la menor que cumple. Pasar a 12 MHz aporta 0,67 puntos porcentuales y aumenta el ruido blanco en $10\log_{10}(12/10)=0{,}79\db$.
+
+Los bordes elegidos son $f_1=1090-5=1085\MHz$ y $f_2=1090+5=1095\MHz$. El apartado~\ref{des:9} evalúa la magnitud y el retardo de la red sintetizada.
+
+\subsection{Presupuesto de atenuación}\label{des:2}
+\subsubsection*{Margen en banda}
+El caso nominal del proyecto supone una señal de $-92\dbm$ en antena. Se obtiene con 57 dBm de transmisión, 0 dBi en la antena transmisora, 4,62 dBi en recepción, 147,5 dB de espacio libre a 520 km y 6 dB de pérdidas adicionales. La suma da $-91{,}88\dbm$.
+
+Para presupuestar la cadena se toman tres BLB01 de $18{,}3\db$ y figura de ruido $0{,}55\db$, intercalados con dos filtros de pérdida típica $1{,}8\db$ \cite{tfs,src5}. La ganancia nominal es $3(18{,}3)-2(1{,}8)=51{,}3\db$. Con $g=10^{1{,}83}$, $F=10^{0{,}055}$ y $\ell=10^{0{,}18}$, la fórmula de Friis da
+\begin{equation}
+F_T=F+\frac{\ell-1}{g}+\frac{(F-1)\ell}{g}
++\frac{(\ell-1)\ell}{g^2}+\frac{(F-1)\ell^2}{g^2}
+=1{,}146,\qquad NF_T=0{,}59\db.
+\end{equation}
+A 290 K, tomando inicialmente $B_N=10^7\,\mathrm{Hz}$, el ruido referido a la antena es $N=-174+10\log_{10}(10^7)+0{,}59=-103{,}41\dbm$. Quedan unos $11{,}4\db$ de relación señal a ruido. Como hipótesis de trabajo se reservan 9 dB para detección, 1 dB para el aumento del piso por interferencia y 0,2 dB de margen.
+
+El recorte de la ventana cuesta $-10\log_{10}(0{,}95817)=0{,}186\db$. Si la caída relativa máxima es $A_p$, la fracción transmitida es al menos $\eta\,10^{-A_p/10}$. El presupuesto aproximado permite
+\begin{equation}
+A_p\le 11{,}4-9-1-0{,}2-0{,}186=1{,}014\db
+\quad\Longrightarrow\quad \boxed{A_p=1\db}.
+\end{equation}
+La validez del objetivo de 9 dB depende del detector y de la tasa de tramas válidas. El apartado~\ref{des:9} revisa el cálculo con el ancho de ruido del Butterworth.
+
+\subsubsection*{Interferencia tolerable}
+Para limitar a 1 dB el incremento de potencia de ruido más interferencia, en unidades lineales se exige $10\log_{10}(1+I/N)\le1$. Luego $I/N\le0{,}258925$. La potencia residual admisible, referida a la antena, resulta
+\begin{equation}
+I_{\max}=-103{,}41+10\log_{10}(0{,}258925)=-109{,}28\dbm.
+\end{equation}
+Con la ganancia en banda supuesta, esto equivale a $-57{,}98\dbm$ en el AD8313. Para un bloqueador individual de nivel $P_I$ se requiere una discriminación $R\ge P_I-I_{\max}$ en dB.
+\par \textbf{Dos usos de 1 dB.} La caída en banda limita la variación de la respuesta útil. El incremento admisible del piso fija la potencia residual de interferencia. Cada criterio responde a una decisión de diseño diferente.
+
+\subsection{Rechazo y normalización de frecuencia}\label{des:3}
+\subsubsection*{Tres puntos de ensayo}
+Se evalúa una fuente terrestre a 530 km con ganancia receptora supuesta de 4,62 dBi en las tres frecuencias. La potencia isotrópica radiada equivalente (PIRE) se toma en dirección al satélite. El ensayo usa espacio libre y omite pérdidas adicionales, con $f$ en MHz y $d$ en km.
+\begin{equation}
+L_{\mathrm{fs}}=32{,}44+20\log_{10}f+20\log_{10}d,\qquad
+P_I=\mathrm{PIRE}+4{,}62-L_{\mathrm{fs}}.
+\end{equation}
+Para el radar secundario (SSR) de 1030 MHz se adoptan 66 dBm de salida \cite{src2} y 10 dBi de ganancia ilustrativa en esa dirección. Para los dos puntos a $\pm25\MHz$ se ensaya un perfil TACAN con 75 dBm de PIRE de referencia y una reducción angular de 10 dB \cite[tabla A3-1]{src1}. El perfil DME de 67 dBm con la misma reducción exigiría 8 dB menos.
+
+\begin{center}
+\captionof{table}{Rechazo calculado para los escenarios de interferencia considerados.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+\thd{$f$ (MHz)}&\thd{PIRE (dBm)}&\thd{$L_{\rm fs}$ (dB)}&\thd{$P_I$ (dBm)}&\thd{$R$ mínimo (dB)}\\
+\midrule
+1030 & 76 & 147,18 & $-66{,}56$ & 42,72\\
+1065 & 65 & 147,47 & $-77{,}85$ & 31,43\\
+1115 & 65 & 147,87 & $-78{,}25$ & 31,03\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Se adoptan \textbf{43 dB en 1030 MHz y 32 dB en ambos puntos próximos}. La máscara representa la selectividad conjunta del receptor ante estos escenarios. Cada dB que aumente el bloqueador exige un dB más de discriminación. Si aparecen varios a la vez, se suman sus potencias residuales en escala lineal.
+
+\subsubsection*{Transformación de las frecuencias de rechazo}
+El prototipo pasabajos representa cada frecuencia de RF mediante su distancia normalizada al centro. Se busca que ambos bordes den el mismo valor unitario. Para eso se eligen
+\begin{equation}
+B_p=f_2-f_1=10\MHz,\quad f_0=\sqrt{f_1 f_2}=1089{,}988532\MHz,\quad
+\Omega(f)=\left|\frac{f^2-f_0^2}{B_p f}\right|.
+\end{equation}
+En el borde inferior $f_1^2-f_0^2=f_1(f_1-f_2)=-f_1 B_p$. En el superior queda $+f_2 B_p$. Así, $\Omega(f_1)=\Omega(f_2)=1$ y $\Omega(f_0)=0$. La media geométrica desplaza el centro apenas 11,47 kHz respecto de 1090 MHz.
+\begin{equation}
+\Omega(1115)=\frac{1115^2-1085\cdot1095}{10\cdot1115}=4{,}94619.
+\end{equation}
+\par El eje normalizado mide distancias sin unidades. En él, los tres puntos de rechazo quedan en $12{,}34709$, $5{,}05634$ y $4{,}94619$. El lado superior resulta algo más exigente por el factor $f$ del denominador.
+
+\subsection{Orden del prototipo Butterworth}\label{des:4}
+Se elige Butterworth por su magnitud plana cerca del centro y su atenuación monótona hacia ambos extremos \cite{src3}. Estas propiedades permiten comprobar toda la banda de paso evaluando los dos bordes. El costo de esa elección se mide con el orden necesario para alcanzar los rechazos.
+
+\subsubsection*{Atenuación en los bordes}
+Se adopta la forma de potencia de Butterworth (Winder \cite{winder}, pp.~54--56; TC4 \cite{tc4}, pp.~8--10). La expresión para el orden se obtiene despejando la desigualdad de la máscara, con frecuencias normalizadas según Winder, cap.~6, p.~174.
+La potencia normalizada del prototipo de orden $n$ y su atenuación positiva son
+\begin{equation}
+|H|^2=\frac{1}{1+\varepsilon^2\Omega^{2n}},\qquad
+A(\Omega)=-10\log_{10}|H|^2=10\log_{10}(1+\varepsilon^2\Omega^{2n}).
+\end{equation}
+Cuando $\Omega=1$, el factor $\Omega^{2n}$ vale uno para cualquier $n$. Se aprovecha toda la caída permitida para lograr la mayor selectividad con ese orden.
+\begin{equation}
+1=10\log_{10}(1+\varepsilon^2)
+\quad\Longrightarrow\quad
+\varepsilon^2=10^{1/10}-1=0{,}25892541.
+\end{equation}
+
+\subsubsection*{Determinación del orden}
+Para cada frecuencia de rechazo se pide $A(\Omega_s)\ge A_s$. Al eliminar primero el logaritmo y luego tomar logaritmos de ambos lados se obtiene
+\begin{align*}
+1+\varepsilon^2\Omega_s^{2n}&\ge 10^{A_s/10},\\
+\Omega_s^{2n}&\ge \frac{10^{A_s/10}-1}{\varepsilon^2},\\
+n&\ge \frac{\log_{10}[(10^{A_s/10}-1)/\varepsilon^2]}{2\log_{10}\Omega_s}.
+\end{align*}
+Se conserva el sentido de la desigualdad porque $\Omega_s>1$. En el punto de 1115 MHz, por ejemplo,
+\begin{equation}
+n\ge\frac{\log_{10}[(10^{3{,}2}-1)/0{,}25892541]}
+{2\log_{10}(4{,}94619)}=2{,}7270.
+\end{equation}
+\begin{center}
+\captionof{table}{Cota del orden del prototipo en las frecuencias de rechazo.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+\thd{$f$ (MHz)}&\thd{$\Omega_s$}&\thd{$A_s$ (dB)}&\thd{Cota para $n$}&\thd{$A$ si $n=2$}\\
+\midrule
+1030 & 12,34709 & 43 & 2,2384 & 37,80 dB\\
+1065 & 5,05634 & 32 & 2,6899 & 22,31 dB\\
+1115 & 4,94619 & 32 & 2,7270 & 21,93 dB\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\par \textbf{Se toma la cota mayor y se redondea hacia arriba.} El prototipo de segundo orden falla en los tres puntos. El primer entero que satisface simultáneamente las tres desigualdades es $\boxed{n=3}$.
+
+El orden obtenido corresponde al prototipo pasabajos. En el apartado siguiente cada polo generará dos polos al efectuar la transformación pasabanda.
+
+\subsection{Función de transferencia pasabanda}\label{des:5}
+\subsubsection*{Polos del prototipo pasabajos}
+Para usar el prototipo con corte a media potencia se define $p=ju$, donde $u=1$ corresponde a $|H|^2=1/2$. Con orden 3 se desea $|H(ju)|^2=1/(1+u^6)$. Si $H(p)=1/D(p)$ tiene coeficientes reales, se cumple $D(ju)D(-ju)=1+u^6$. Como $j^6=-1$, se factoriza
+\begin{equation}
+D(p)D(-p)=1-p^6,\qquad p_k=e^{jk\pi/3},\quad k=0,\ldots,5.
+\end{equation}
+Se asignan a $D(p)$ las tres raíces del semiplano izquierdo para que los modos libres decaigan. Son $-1$ y $-1/2\pm j\sqrt{3}/2$. El par complejo forma el factor $p^2+p+1$. La ganancia unitaria en el origen da
+\begin{equation}
+\boxed{H_{\mathrm{LP}}(p)=\frac{1}{(p+1)(p^2+p+1)}
+=\frac{1}{p^3+2p^2+2p+1}}.
+\end{equation}
+\subsubsection*{Del ancho a 1 dB al ancho de media potencia}
+Al comparar $1+u^6$ con $1+\varepsilon^2\Omega^6$ se deduce $|u|=(\varepsilon^2)^{1/6}\Omega$. Para que el borde de paso quede en 1 dB se ensancha la escala del prototipo. El ancho entre los cruces de $-3{,}0103\db$ resulta
+\begin{equation}
+\Bh=\frac{B_p}{(\varepsilon^2)^{1/6}}
+=\frac{10}{(0{,}25892541)^{1/6}}\MHz
+=\boxed{12{,}525764\MHz}.
+\end{equation}
+Con las frecuencias en Hz se obtiene $\wz=2\pi f_0=6{,}84859993\cdot10^9\,\mathrm{rad/s}$ y $\beta=2\pi\Bh=7{,}87016956\cdot10^7\,\mathrm{rad/s}$.
+
+\subsubsection*{Transformación del prototipo}
+La sustitución $p=(s^2+\wz^2)/(\beta s)$ da, para $s=j2\pi f$, el valor $p=j(f^2-f_0^2)/(\Bh f)$. Así, en $f_0$ resulta $p=0$. Llamando $X=s^2+\wz^2$ e $Y=\beta s$, se reemplaza $p=X/Y$ y se multiplica por $Y^3$ arriba y abajo.
+\begin{equation}
+\boxed{H_{\mathrm{BP}}(s)=\frac{Y^3}{X^3+2X^2Y+2XY^2+Y^3}}
+\qquad
+\begin{aligned}
+X&=s^2+\wz^2,\\
+Y&=\beta s.
+\end{aligned}
+\end{equation}
+Para evaluar la expresión directamente se usan $X=s^2+(6{,}84859993\cdot10^9)^2$ e $Y=7{,}87016956\cdot10^7 s$, con $s$ en $\mathrm{s}^{-1}$. El término $X^3$ contiene $s^6$. Cada polo $p_k$ del prototipo origina las dos raíces de $s^2-\beta p_k s+\wz^2=0$. El numerador aporta tres ceros en el origen y la diferencia de grados da tres ceros en infinito.
+\par \textbf{Comprobación inmediata.} En $s=j\wz$ se anula $X$ y queda $H=Y^3/Y^3=1$. En continua y a frecuencias muy altas la transmisión tiende a cero.
+
+\subsection{Síntesis del prototipo pasabajos}\label{des:6}
+La transferencia ya está definida. Para averiguar qué componentes la producen, primero se resuelve un circuito normalizado con fuente y carga de $1\,\Omega$. Se elige una escalera simétrica en T, con dos bobinas iguales de valor normalizado $a$ y un capacitor central de valor $b$ \cite{src3}.
+\begin{center}
+\begin{circuitikz}[american,thick]
+\draw (0,0) to[sV,l=$V_g$] (0,2.15)
+to[R,l=$1\,\Omega$] (2.5,2.15)
+to[L,l=$a$] (5.25,2.15) to[L,l=$a$] (8,2.15) -- (9.4,2.15)
+to[R,l=$1\,\Omega$] (9.4,0) -- (0,0);
+\draw (5.25,2.15) to[C,l=$b$,*-*] (5.25,0) node[ground]{};
+\draw (2.5,2.15) node[circ]{} node[below=3pt]{$V_1$};
+\draw (9.4,2.15) node[circ]{} node[above]{$V_L$};
+\end{circuitikz}
+\captionof{figure}{La incógnita $a$ fija la impedancia serie $z=ap$. La incógnita $b$ fija la admitancia en derivación $y=bp$. Los coeficientes se calculan por comparación.}\end{center}
+
+\subsubsection*{Matriz de transmisión de la escalera}
+Se usa la corriente de salida hacia la carga. Una impedancia serie suma $zI$ a la tensión. Una admitancia en paralelo suma $yV$ a la corriente. Al conectar las tres ramas en cascada se obtiene
+\begin{equation}
+\begin{bmatrix}A&B\\ C&D\end{bmatrix}
+=\begin{bmatrix}1&z\\0&1\end{bmatrix}
+\begin{bmatrix}1&0\\y&1\end{bmatrix}
+\begin{bmatrix}1&z\\0&1\end{bmatrix}
+=\begin{bmatrix}1+zy&2z+z^2y\\y&1+zy\end{bmatrix}.
+\end{equation}
+Para dos terminaciones iguales $R_0$, la corriente en la carga es $V_L/R_0$. Como $V_g=V_1+R_0 I_1$, la transmisión referida a la conexión directa resulta
+\begin{equation}
+S_{21}=\frac{2V_L}{V_g}=\frac{2}{A+B/R_0+CR_0+D}.
+\end{equation}
+El factor 2 compensa el divisor resistivo que ya existe al conectar directamente el generador con la carga. En el prototipo $R_0=1$ y, tras reemplazar $z$ e $y$,
+\begin{equation}
+S_{21}(p)=\frac{1}{1+(a+b/2)p+abp^2+(a^2 b/2)p^3}.
+\end{equation}
+\subsubsection*{Identificación de coeficientes}
+Se compara el denominador con $1+2p+2p^2+p^3$. Las ecuaciones son
+\begin{equation}
+a+b/2=2,\qquad ab=2,\qquad a^2b/2=1.
+\end{equation}
+Dividir la tercera por la segunda da $a/2=1/2$, por lo que $a=1$. Luego $b=2/a=2$. La primera ecuación lo confirma.
+\par \textbf{Prototipo obtenido.} Las tres ramas tienen coeficientes $g_1=1$, $g_2=2$, $g_3=1$. Se dedujeron de la transferencia con ambas resistencias conectadas.
+
+\subsection{Dimensionamiento de los elementos reactivos}\label{des:7}
+Se recuperan los $50\,\Omega$ de cada puerto multiplicando las impedancias normalizadas por $R_0=50\,\Omega$ y dividiendo las admitancias por $R_0$. La misma sustitución de frecuencia del apartado~\ref{des:5} convierte cada rama en un resonador.
+
+\subsubsection*{Ramas resonantes serie}
+Se emplean la transformación de frecuencia y el escalado de impedancias de Winder \cite{winder}, cap.~6, pp.~174 y 177--179; la asignación $g_1,g_2,g_3$ coincide con la tabla de p.~58. A continuación se identifican los coeficientes de $s$ y $1/s$ de cada rama, sin redondearlos antes de la simulación.
+Para $k=1,3$, la impedancia normalizada $g_kp$ se convierte en
+\begin{equation}
+Z_k=R_0g_k\frac{s^2+\wz^2}{\beta s}
+=s\frac{R_0g_k}{\beta}+\frac{R_0g_k\wz^2}{\beta s}
+=sL_k+\frac{1}{sC_k}.
+\end{equation}
+\begin{equation}
+L_k=\frac{R_0g_k}{\beta}=\frac{50}{7{,}87017\cdot10^7}\,\mathrm H
+=635{,}310\,\mathrm{nH},\qquad
+C_k=\frac{1}{\wz^2L_k}=33{,}559\,\mathrm{fF}.
+\end{equation}
+
+\subsubsection*{Rama resonante en derivación}
+Para $g_2=2$ se trabaja con la admitancia, porque las corrientes se suman.
+\begin{equation}
+Y_2=\frac{g_2}{R_0}\frac{s^2+\wz^2}{\beta s}
+=s\frac{g_2}{R_0\beta}+\frac{g_2\wz^2}{R_0\beta s}
+=sC_2+\frac{1}{sL_2}.
+\end{equation}
+\begin{equation}
+C_2=\frac{g_2}{R_0\beta}=508{,}248\,\mathrm{pF},\qquad
+L_2=\frac{1}{\wz^2C_2}=41{,}949\,\mathrm{pH}.
+\end{equation}
+\subsubsection*{Esquema final con fuente y carga}
+\begin{center}
+\begin{circuitikz}[american,thick]
+\draw (0,0) to[sV,l_=$V_g$] (0,2.7) to[R,l=$R_g$] (2.2,2.7)
+to[L,l=$L_1$] (4.3,2.7) to[C,l=$C_1$] (6,2.7)
+-- (7.8,2.7) to[L,l=$L_3$] (9.9,2.7) to[C,l=$C_3$] (11.7,2.7)
+-- (12.65,2.7) to[R,l=$R_L$] (12.65,0) -- (0,0);
+\draw (6,2.7) to[L,l_=$L_2$,*-*] (6,0);
+\draw (7.8,2.7) to[C,l=$C_2$,*-*] (7.8,0);
+\draw (6.9,0) node[ground]{};
+\draw (2.2,2.7) node[circ]{} node[below=3pt,font=\small\ttfamily]{in}
+(6.9,2.7) node[above=5pt,font=\small\ttfamily]{mid}
+(12.65,2.7) node[circ]{} node[above=4pt,font=\small\ttfamily]{out};
+\draw (1.1,2.7) node[below=9pt,font=\small]{$50\,\Omega$};
+\draw (12.65,1.35) node[left=10pt,font=\small]{$50\,\Omega$};
+\end{circuitikz}
+\captionof{figure}{Los elementos $L_2$ y $C_2$ comparten los dos nodos. Los pares $L_1,C_1$ y $L_3,C_3$ conducen la corriente entre los puertos. El análisis corresponde a dos puertos terminados en su impedancia de referencia.}\end{center}
+\begin{center}
+\captionof{table}{Inductancias y capacitancias obtenidas por transformación del prototipo.}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+\thd{Rama} & \thd{Inductancia} & \thd{Capacitancia}\\
+\midrule
+Entrada y salida, serie & $L_1=L_3=635{,}310\,\mathrm{nH}$ & $C_1=C_3=0{,}033559\,\mathrm{pF}$\\
+Central, paralelo & $L_2=0{,}041949\,\mathrm{nH}$ & $C_2=508{,}248\,\mathrm{pF}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\par \textbf{Cómo funciona en el centro.} Como $L_kC_k=1/\wz^2$, las impedancias de los pares serie se anulan y la admitancia central vale cero. Quedan $R_g$ y $R_L$ en serie. Por eso $V_L=V_g/2$ y $S_{21}=1$.
+
+\subsection{Respuesta de la red de referencia}\label{des:8}
+Se simuló la red de la figura 3 con LTspice 26.0.1 en análisis de pequeña señal. Se fijó $V_g=2\,\mathrm V$ en alterna y $R_g=R_L=50\,\Omega$. Así, el valor numérico de $V(\texttt{out})$ en voltios coincide con $S_{21}$. La traza \texttt{dB(V(out))} muestra transmisión y su opuesto da la atenuación de la tabla.
+
+\subsubsection*{Comparación en los puntos de la máscara}
+\begin{center}
+\captionof{table}{Contraste entre la síntesis ideal y el análisis AC del circuito.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+\thd{Frecuencia} &\thd{Cálculo (dB)} &\thd{LTspice (dB)} &\thd{Margen (dB)}\\
+\midrule
+1030 MHz & 59,626 & 59,626 & 16,626\\
+1065 MHz & 36,363 & 36,363 & 4,363\\
+1085 MHz & 1,000 & 1,000 & 0,000\\
+1090 MHz & 0,000 & 0,000 & 1,000\\
+1095 MHz & 1,000 & 1,000 & 0,000\\
+1115 MHz & 35,789 & 35,789 & 3,789\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[rf,height=6.7cm,xmin=1081,xmax=1099,ymin=-7,ymax=.5,xtick={1082,1085,1090,1095,1098},ytick={0,-1,-3,-5,-7},xlabel={Frecuencia (MHz)},ylabel={Transmisión (dB)}]
+\fill[fog] (axis cs:1085,-1) rectangle (axis cs:1095,0);
+\addplot[sea,very thick,domain=1081:1099,samples=181] {-10*ln(1+(((x-1085)*(x+1085)-10850)/(12.52576388*x))^6)/ln(10)};
+\addplot[ink,thick,dashed] coordinates {(1085,-1) (1095,-1)};
+\addplot[warm,thick,dash dot] coordinates {(1083.743643,-3.0103) (1096.269406,-3.0103)};
+\addplot[only marks,mark=*,mark size=2pt,ink] coordinates {(1085,-1) (1095,-1) (1090,0)};
+\addplot[only marks,mark=square*,mark size=2pt,warm] coordinates {(1083.743643,-3.0103) (1096.269406,-3.0103)};
+\node[font=\small,text=ink] at (axis cs:1090,-1.6){10,000 MHz a 1 dB};
+\node[font=\small,text=warm] at (axis cs:1090,-3.7){12,526 MHz a media potencia};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Detalle de la banda de paso. La línea continua corresponde al cálculo. Los puntos corresponden al barrido de frecuencia simulado en LTspice.}\end{center}
+\subsubsection*{Dos anchos sobre la misma curva}
+Los cruces de media potencia cumplen $|f^2-f_0^2|=\Bh f$. Al resolver las dos cuadráticas, las raíces positivas quedan en
+\begin{equation}
+f_{\mp}=\sqrt{f_0^2+(\Bh/2)^2}\mp\Bh/2.
+\end{equation}
+El barrido de 1020 a 1140 MHz, con paso de 1 kHz e interpolación, dio $f_-=1083{,}743643\MHz$ y $f_+=1096{,}269406\MHz$. Su diferencia da $12{,}525764\MHz$ antes de redondear. El menor margen de rechazo aparece en 1115 MHz y los bordes de paso quedan justo en el límite.
+
+\subsection{Ancho equivalente de ruido y distorsión temporal}\label{des:9}
+\subsubsection*{Ruido integrado y forma del pulso}
+Los 10 MHz describen la máscara. El ruido también atraviesa las zonas de transición. Para un filtro con transmisión máxima unitaria, el ancho equivalente de ruido es la integral de la ganancia de potencia. Se define $u=(f-f_0^2/f)/\Bh$ con signo. La raíz positiva es $f(u)=[\Bh u+\sqrt{\Bh^2u^2+4f_0^2}]/2$. Como $f'(u)+f'(-u)=\Bh$, se pueden sumar las mitades de la integral.
+\begin{equation}
+B_N=\int_0^\infty |H(j2\pi f)|^2df
+=\Bh\int_0^\infty\frac{du}{1+u^6}
+=\Bh\,\frac{\pi}{3}=13{,}117\MHz.
+\end{equation}
+La última igualdad usa $\int_0^\infty(1+u^m)^{-1}du=(\pi/m)\csc(\pi/m)$ para $m>1$. El ruido nominal con $NF_T=0{,}59\db$ es ahora $-102{,}23\dbm$. Al sumar el residual admisible de $-109{,}28\dbm$ en escala lineal se obtienen $-101{,}45\dbm$.
+
+Para estimar la energía del pulso después del filtro se pondera cada componente por la ganancia de potencia. Con $f_c=1090\MHz$ y $|\delta|=1{,}03\MHz$, la integración numérica alrededor de la portadora da
+\begin{equation}
+\eta_H=\int_{-\infty}^{\infty}T\sinc^2[T(\nu-\delta)]\,
+ |H_{\rm BP}(j2\pi(f_c+\nu))|^2\,d\nu\simeq0{,}9646.
+\end{equation}
+Esto equivale a 0,16 dB de pérdida de energía. El cálculo indicativo $-92-0{,}16-(-101{,}45)=9{,}29\db$ deja apenas 0,29 dB sobre el objetivo supuesto. La detección depende además del umbral, los flancos y el ruido de la cadena real.
+
+\subsubsection*{Retardo y sensibilidad}
+El retardo de grupo es $\tau_g=-d\arg H/d\omega$. Al derivar la fase de $D(ju)=1-2u^2+j(2u-u^3)$ se obtiene
+\begin{equation}
+\tau_g(f)=\frac{2+u^2+2u^4}{1+u^6}\,
+\frac{1+f_0^2/f^2}{2\pi\Bh}.
+\end{equation}
+En la banda de paso varía aproximadamente de 50,8 a 70,0 ns. Sus 19,1 ns de variación equivalen al 3,8~\% de un pulso de 500 ns. Para cuantificar el error de cruce del umbral hace falta evaluar la señal temporal.
+
+Un resonador tiene $f_r=1/(2\pi\sqrt{LC})$. Su variación relativa en primer orden es $\Delta f_r/f_r\simeq-(\Delta L/L+\Delta C/C)/2$. Un aumento del 1~\% en una sola inductancia desplaza su resonancia unos 5,45 MHz, comparable con la semibanda de paso.
+\par \textbf{Alcance del circuito.} La red ideal cumple la máscara. Sus valores de 33,56 fF y 41,95 pH hacen que los parásitos de montaje sean críticos. La implementación física se debe evaluar con modelos de RF o mediciones de los dos puertos.
+
+\subsection{Contraste con la especificación del SAW}\label{des:10}
+\subsubsection*{Criterios para la implementación en RF}
+El TFS1090F es un filtro de ondas acústicas superficiales. La síntesis anterior establece una referencia eléctrica para comparar su comportamiento. La ficha \cite{tfs} da las siguientes especificaciones para un componente con ambos puertos a $50\,\Omega$.
+\begin{center}
+\captionof{table}{Límites de catálogo del filtro acústico TFS1090F.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+\thd{Parámetro del TFS1090F} & \thd{Límite especificado}\\
+\midrule
+Pérdida de inserción en 1085--1095 MHz & hasta 3,0 dB\\
+Variación dentro de esa banda & hasta 1,2 dB, típica 0,4 dB\\
+Atenuación absoluta en 1030 MHz & al menos 45 dB\\
+Atenuación absoluta en 1065 y 1115 MHz & al menos 30 dB\\
+Variación del retardo de grupo en banda & hasta 25 ns\\
+\bottomrule
+\end{tabular*}
+\end{center}
+En una cascada adaptada, la discriminación relativa de cada filtro se calcula restando la pérdida en el centro a la atenuación absoluta del bloqueador. Con los límites anteriores, dos unidades aportan al menos $2(45-3)=84\db$ a 1030 MHz y $2(30-3)=54\db$ en los dos puntos próximos, bajo la hipótesis de adaptación ideal. Hay que sumar la diferencia de ganancia de los amplificadores entre 1090 MHz y cada punto.
+
+La variación acumulada de dos unidades puede alcanzar $2{,}4\db$ según los máximos de ficha. El objetivo de 1 dB requiere medir la cadena. El primer amplificador recibe directamente al bloqueador y su compresión debe ensayarse por separado. La estructura acústica interna queda fuera del modelo LC.
+
+\subsubsection*{Condiciones del modelo de referencia}
+En el modelo ideal se consideran nulas las resistencias serie de las bobinas y se incluyen explícitamente las resistencias de fuente y carga.
+
+\subsection{Vinculación con los requisitos de recepción}
+La selección del cuadripolo se realiza en el plano de referencia de antena $A$, con impedancia de referencia $Z_0=50\,\Omega$. La frecuencia nominal es 1090 MHz; la incertidumbre total de portadora considerada es $\pm1,03$ MHz. La tolerancia de la portadora no es el ancho de banda del filtro. Para una duración nominal del pulso de $0,5\,\mu$s, los primeros ceros de la envolvente espectral rectangular se encuentran a $\pm2$ MHz. Al incluir el desplazamiento de portadora se obtiene una extensión total de $2(2+1,03)=6,06$ MHz. Para el pulso mínimo el intervalo asciende a 6,50 MHz. De allí surge la banda nominal preliminar de 6 MHz (REQ-RF-02), sin fijar un nivel de atenuación en los bordes. No equivale a una especificación de media potencia. El criterio alternativo de energía integrada conduce a la máscara de 10 MHz a 1 dB desarrollada anteriormente. No se trata de dos especificaciones obligatorias equivalentes.
+
+\begin{table}[ht]\centering\small
+\caption{Magnitudes que delimitan la decisión de diseño.}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}\toprule Magnitud & Valor & Alcance\\\midrule
+Banda nominal RF & 6 MHz & Referencia preliminar de preservación temporal.\\
+Banda a 1 dB & 10 MHz & Hipótesis del cuadripolo ideal, 1085--1095 MHz.\\
+Banda a media potencia & 12,526 MHz & Separación de los cruces relativos del Butterworth.\\
+Ancho de ruido, $B_n$ & 13,117 MHz & Integral del modelo ideal, no del hardware completo.\\
+$B_n$ de presupuesto & 5 / 6 MHz & Dos escenarios de presupuesto; deben declararse explícitamente.\\
+PB1 / PB2 & 10 / 14 MHz & Ventanas de pérdida absoluta garantizada del TFS1090F.\\\bottomrule
+\end{tabularx}\end{table}
+Para $P_{\rm sens}=-102,70$ dBm y $T_0=290$ K, la ecuación de sensibilidad equivale a
+\begin{equation}
+ NF+\mathrm{SNR}_{\min}\le P_{\rm sens}-[-174+10\log_{10}(B_n/\mathrm{Hz})].
+\end{equation}
+Para 5; 6 y 13,117 MHz se obtienen, respectivamente, 4,31; 3,52 y 0,12 dB. El valor de 9 dB para detección por mayoría deriva de una simulación con sincronismo conocido y señal nominal próxima a $-92$ dBm; no valida la sensibilidad exigida. Incluso si $NF=0,59$ dB, con 13,117 MHz el margen para esa SNR sería negativo. Este contraste sólo es válido para la misma definición de potencia de pulso, ruido y plano de referencia; un eventual procesamiento con ganancia debe justificarse con probabilidades de detección y falsa alarma, no con un cambio de unidades.
+
+Los interferentes DME a 1085 y 1095 MHz se encuentran en los bordes de la máscara tentativa de paso. Un filtro lineal no puede, en un mismo punto, pasar la señal con caída de 1 dB y discriminar por origen dos señales de igual frecuencia. Deben distinguirse la compresión del primer amplificador, el bloqueo, la coexistencia de pulsos y la interferencia fuera de banda. El rechazo calculado a 1030, 1065 y 1115 MHz no resuelve ese ensayo. Para cada interferente se requiere establecer $P_{I,\rm adm}$ y la ganancia previa $G_{\rm previo}$ en su frecuencia; sólo entonces corresponde exigir $A_I\geq P_I+G_{\rm previo}-P_{I,\rm adm}$.
+
+
+\subsection{Realización mediante resonadores acoplados}
+\subsubsection{Correspondencia entre el prototipo y los resonadores}
+El descenso de frecuencia normalizada de Winder conserva el prototipo, pero su realización directa fija valores extremos. Se busca la misma transferencia mediante tres resonadores próximos a $\omega_0$, con un inversor de admitancias entre cada par. Se adopta el formalismo de Hong y Lancaster, cap.~8, pp.~241--242, ecs.~(8.17)--(8.22) \cite{hong}. Para el Butterworth $g_0=g_1=g_3=g_4=1$, $g_2=2$; con $F=B_{3\,{\rm dB}}/f_0=0,01149$ y $\Omega=(\omega/\omega_0-\omega_0/\omega)/F$, se define $p=j\Omega$. Las pérdidas se omiten en esta primera etapa.
+
+La susceptancia paralela $B_i=\omega C_i-1/(\omega L_i)$ tiene pendiente $2C_i$ en la resonancia. El parámetro de pendiente es $b_i=(\omega_0/2)(\mathrm d B_i/\mathrm d\omega)_0=\omega_0 C_i$. Para $L_i C_i=1/\omega_0^2$, se obtiene exactamente $B_i=b_i F\Omega$. Normalizando las admitancias con $F b_i$ (y los términos mutuos con $F\sqrt{b_i b_j}$), se obtiene la matriz tridiagonal del prototipo con extremos cargados:
+\begin{equation}
+Y'=\begin{pmatrix}p+1&-j/\sqrt2&0\\-j/\sqrt2&p&-j/\sqrt2\\0&-j/\sqrt2&p+1\end{pmatrix},
+\quad \det Y'=(p+1)(p^2+p+1).
+\end{equation}
+Los elementos mutuos son $m_{ij}=1/\sqrt{g_i g_j}$ entre vecinos; en ausencia de acoplamiento directo $m_{13}=0$. Los términos terminales son $1/q_{e1}=1/(g_0g_1)$ y $1/q_{e3}=1/(g_3g_4)$. La transmisión entre cargas normalizadas es proporcional al cofactor $(-j/\sqrt2)^2=-1/2$: con el factor 2 de los puertos, el numerador tiene módulo unitario. Salvo una fase constante, se recupera $H(p)=1/(p^3+2p^2+2p+1)$. Con $p=j\Omega$ se reproduce $|H|^2=1/(1+\Omega^6)$; la forma no se supone a partir del número de tanques.
+\begin{align}
+Q_{e1}&=g_0 g_1/F=87,0, & Q_{e3}&=g_3g_4/F=87,0,\\
+ k_{12}=k_{23}&=F/\sqrt{g_1g_2}=0,00813, &
+ J_{ij}&=k_{ij}\sqrt{b_i b_j}.
+\end{align}
+$J$ se mide en siemens; $k$ y $m=k/F$ son adimensionales. $Q_e$ describe la extracción de energía por \emph{un puerto}; $Q_u$ describe la disipación interna. Ninguno se obtiene simplemente dividiendo $f_0$ por el ancho del filtro de tres resonadores.
+
+\subsubsection{Acoplamiento capacitivo y compensación de sintonía}
+Un condensador $C_k$ entre nodos agrega $j\omega C_k$ a ambas diagonales y $-j\omega C_k$ a los términos mutuos. Para tanques iguales de capacitancia propia $C$, la excitación par no carga el enlace. En el modo impar la diferencia de tensión es doble:
+\begin{equation}
+ f_e=(2\pi\sqrt{LC})^{-1},\quad f_o=(2\pi\sqrt{L(C+2C_k)})^{-1},\quad
+ |k|=\frac{f_e^2-f_o^2}{f_e^2+f_o^2}=\frac{C_k}{C+C_k}.
+\end{equation}
+De aquí $C_k=C|k|/(1-|k|)\simeq C|k|$; la aproximación requiere banda estrecha y acoplamiento débil. En el circuito de tres tanques se aproxima $|J|\simeq\omega_0 C_k$ y se descuenta el aporte diagonal de los enlaces. Esta separación modal corresponde a Hong y Lancaster \cite{hong}, cap.~8, p.~258, ec.~(8.72), para resonadores sintonizados a la misma frecuencia sin acoplar. Los subíndices $e,o$ designan aquí excitación par e impar, no condiciones de pared eléctrica o magnética. Los modos pueden determinarse por simulación electromagnética o por medición del par débilmente excitado.
+
+Un puerto de resistencia $R_0$ conectado al tanque mediante $C_e$ aporta
+\begin{equation}
+ Y_e=(R_0-jX_e)^{-1}=\frac{R_0+jX_e}{R_0^2+X_e^2},
+ \qquad X_e=(\omega_0 C_e)^{-1},\quad Q_e=b/G_e .
+\end{equation}
+Imponiendo $G_e=b/Q_e$, resulta $X_e=\sqrt{R_0 Q_e/b-R_0^2}$. Para $X_e\gg R_0$, $C_e\simeq\sqrt{C/(\omega_0 R_0 Q_e)}$. Como $B_e$ es positivo, el capacitor propio del extremo debe disminuir: $C_{\rm ext,tanque}\simeq C-C_k-B_e/\omega_0$; en el centro, $C_{\rm int,tanque}\simeq C-2C_k$. Para un resonador de entrada aislado con un único puerto y pérdidas internas despreciables, $Q_e=\omega_0/\Delta\omega_{\pm90^\circ}=\omega_0\tau_{S_{11}}(\omega_0)/4$; $\Delta\omega$ es la separación entre ambos puntos de fase relativos a la fase central. Véase Hong y Lancaster, cap.~8, pp.~259--261, ecs.~(8.73)--(8.79), en especial (8.77) y (8.79). No corresponde aplicar estas fórmulas sin corrección al filtro completo disipativo. Las expresiones inicializan el ajuste; las pendientes, el acoplamiento dispersivo y los parásitos del PCB modifican la solución final.
+
+\subsubsection{Aplicación numérica y factor de calidad}
+Se adopta la 0603DC-3N3 \cite{coil} como ejemplo de mayor $Q$ que la variante 0603CS, no como resonador ideal. El modelo de fabricante evaluado en 1090 MHz da $Z=0,2107+j22,8624\,\Omega$, $L_{\rm ef}=3,3382$ nH y $Q=\Im Z/\Re Z=108,5$. Con $C=1/(\omega_0^2 L_{\rm ef})=6,39$ pF se obtiene $b=43,74$ mS, $|J|=0,356$ mS, $C_k\simeq0,052$ pF, $G_e=0,503$ mS y $C_e\simeq0,47$ pF (solución exacta). El ajuste inicial compensado da alrededor de 5,88 pF en los extremos y 6,28 pF en el centro; con valores de catálogo se simularon 5,87 y 6,30 pF, $C_e=0,47$ pF y $C_k=0,05$ pF. La tolerancia de $\pm0,01$ pF del enlace representa el 20\%; $L\pm2\%$ por sí sola desplaza la sintonía cerca de $\mp1\%$ ($\sim11$ MHz). El modelo local congela $R_{\rm var}=5,23\,10^{-6}\sqrt{f}$ en 1,09 GHz; la coincidencia de dos modelos locales no verifica el componente montado.
+
+
+\subsection{Comparación de realizaciones de 50 $\Omega$}
+\begin{table}[ht]\centering\small\caption{Transmisión simulada en dB absolutos. Los guiones indican valores no utilizados.}
+\begin{tabularx}{\linewidth}{@{}Xrrrl@{}}\toprule Red & 1085 MHz & 1090 MHz & 1095 MHz & $B_{3\rm dB,rel}$\\\midrule
+Escalera directa ideal & $-1,00$ & $0,00$ & $-1,00$ & 12,53 MHz\\
+Directa redondeada, sin pérdidas & -- & $-91,07$ & -- & --\\
+Directa con parásitos estimados & -- & $-107,97$ & -- & --\\
+Tanques 0603DC iniciales & $-26,73$ & $-25,13$ & $-25,66$ & --\\
+Tanques 0603CS & $-25,74$ & $-24,29$ & $-24,65$ & $\sim18,1$ MHz$^*$\\
+Tanques afinados, $Q=108,5$ & $-15,14$ & $-13,40$ & $-15,37$ & 12,64 MHz\\
+Modelo fabricante local & $-15,23$ & $-13,46$ & $-15,47$ & 12,50 MHz\\
+Afinado, sin resistencia serie & $-0,41$ & $-0,41$ & $-2,43$ & --\\\bottomrule
+\end{tabularx}\par\footnotesize $^*$Cálculo mediante red de cuadripolos. Los demás anchos tabulados corresponden a simulación AC; no son datos de banco.\end{table}
+El redondeo de 635,31 nH a 620 nH y de 33,56 a 50 fF desplaza la resonancia serie a 903,94 MHz. La rama en derivación, con 100 pH y 510 pF, resuena a 704,75 MHz. La bobina comercial de 620 nH tiene frecuencia de autorresonancia mínima de 375 MHz; el límite del modelo publicado es 600 MHz. El valor $-107,97$ dB a 1090 MHz es una extrapolación ilustrativa, no una predicción de fabricante. La sustitución directa no conserva el prototipo.
+
+En la variante afinada $S_{11}(1090)=-17,72$ dB y el modelo de fabricante arroja $-17,68$ dB. Una entrada bien adaptada no garantiza que la potencia llegue a la salida: parte se disipa. En el transitorio sin ruido, para igual excitación y ventana de 0,15 a 0,45 $\mu$s, el primer pulso entrega 10,89 mV eficaces con la CS y 28,06 mV con la afinada. No constituyen mediciones de sensibilidad ni una prueba de la duración del pulso.
+
+\subsubsection{Sensibilidad a las pérdidas de los resonadores}
+En banda estrecha y para pérdidas pequeñas, la primera perturbación de pérdida de inserción en el centro satisface
+\begin{equation}
+ IL_0\simeq\frac{4,343}{F}\sum_{i=1}^{3}\frac{g_i}{Q_{u,i}}.
+\end{equation}
+Para este prototipo con pérdidas uniformes puede comprobarse el coeficiente sin ajustar el barrido: la expansión de $H(p)$ en cero es $1-2p+O(p^2)$ y $\mathrm d\Omega/\mathrm d\omega|_0=2/(\omega_0 F)$; por tanto $\tau_g=4/(\omega_0 F)$. En el límite débilmente disipativo, la potencia decae aproximadamente como $\exp(-\omega_0 \tau_g/Q_u)$, que conduce a $IL_0\approx(10/\ln 10)\,4/(F Q_u)$. Para $Q_u$ uniforme y $\sum g_i=4$, $IL_0\simeq1512/Q_u$ dB. Un límite orientativo de 3 dB conduce a $Q_u\simeq504$; 3 dB no es una perturbación despreciable. El resultado sirve para dimensionar, no para certificar. Se contrastó con la cascada ABCD de elementos serie ($[1,Z;0,1]$) y paralelo ($[1,0;Y,1]$), incorporando la resistencia de cada bobina y usando $S_{21}=2/(A+B/Z_0+C Z_0+D)$. Al variar sólo el $Q$ y conservar los valores nominales se obtiene la figura~\ref{fig:barrq}.
+\begin{figure}[ht]\centering\begin{tikzpicture}
+\begin{axis}[rf,width=.88\linewidth,height=5.3cm,xlabel={$Q$ de la bobina (adimensional)},ylabel={Pérdida a 1090 MHz (dB)},xmin=80,xmax=825,ymin=0,ymax=16,legend style={draw=none,font=\small},legend pos=north east]
+\addplot+[only marks,mark=*,thick,color=sea] coordinates {(108.5,13.404)(150,10.122)(200,7.829)(300,5.429)(500,3.446)(800,2.313)};\addlegendentry{Red ABCD}
+\addplot[domain=105:800,samples=90,dashed,color=warm]{1512/x};\addlegendentry{Primera aproximación}
+\end{axis}\end{tikzpicture}\caption{Barrido calculado, sin datos de hardware.}\label{fig:barrq}\end{figure}
+En los seis puntos de $Q=108,5$, 150, 200, 300, 500 y 800, el ancho relativo fue 12,60; 11,93; 11,65; 11,58; 11,70 y 11,80 MHz. Como ejemplo de alto $Q$, a $Q=800$ la red simulada da 2,31 dB y no los 1,89 dB de la aproximación; a $Q=500$ todavía arroja 3,45 dB. El $Q$ de bobina de catálogo no incluye pérdidas dieléctricas, de los capacitores, conexiones ni disposición física.
+
+
+\subsection{Tecnología de realización y restricciones de integración}
+\subsubsection{Fundamento electromecánico}
+Un filtro SAW transforma señal eléctrica en onda acústica superficial mediante electrodos interdigitales sobre un sustrato piezoeléctrico. La frecuencia de sincronismo depende del período espacial y de la velocidad acústica ($f\simeq v_s/\lambda_s$); la definición geométrica del período debe corresponder al patrón concreto de electrodos. El transductor receptor realiza la conversión inversa. Resonadores, reflectores, pesos de electrodos y acoplamientos determinan magnitud y fase \cite{hash}. En BAW predomina una onda de volumen; para el fundamental de espesor, $f\simeq v/(2t)$. Ambos mecanismos permiten dimensiones menores que un resonador electromagnético de igual frecuencia, pero no son intercambiables por nombre comercial.
+
+Un equivalente Butterworth--Van Dyke describe \emph{un resonador} con una rama motional $R_m,L_m,C_m$ en paralelo con $C_0$; cerca de su modo principal, $f_s=(2\pi\sqrt{L_m C_m})^{-1}$ y, sin pérdidas, $f_p\simeq f_s\sqrt{1+C_m/C_0}$. Las pérdidas y modos parásitos limitan la extrapolación. Para describir un dispositivo completo de dos puertos se requieren la topología y los parámetros de los transductores/acoplamientos, o la matriz $S(f)$ medida; un único BVD no identifica el TFS1090F \cite{sisman,gimenez}. Los modelos de ondas acopladas y de transductores permiten una descripción física si se conocen sustrato y geometría \cite{hash}.
+
+\subsubsection{Comparación de componentes y alternativas}
+\begin{table}[ht]\centering\small\caption{Datos publicados y límites de comparabilidad. IL indica pérdida absoluta; típ. no equivale a máximo garantizado.}
+\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule Referencia & Banda / pérdida & Integración y decisión\\\midrule
+TFS1090F \cite{tfs} & PB1 1085--1095: 1,8 dB típ., 3 dB máx.; variación máx. 1,2 dB. PB2 $\pm7$ MHz: 3,5 dB máx. & $3\times3\times1,2$ mm. Candidato compacto; dos unidades podrían acumular 2,4 dB de variación aun con adaptación ideal. Precio: solicitar cotización.\\
+AM1090B1477 \cite{anatech} & 1085--1095 MHz; IL $<6$ dB; retorno $>14$ dB. Rechazo $>55$ dB a 1065 y $>48$ dB a 1113 MHz. & Cerámico SMT $40,64\times20,32\times10,16$ mm; 1113 no es 1115 MHz. Cotización necesaria.\\
+CDR9003 \cite{rfmi} & 1090 MHz, 10 MHz de banda; IL y retardo no confirmados. & Cerámico $11,4\times7,11\times4,25$ mm. Solicitar respuesta compleja, límites y precio.\\
+KFF6106B \cite{cts} & 1087--1093 MHz; IL 0,7 dB típ., máx. 1,0 dB a $25^\circ$C, 1,2 dB entre $-40$ y $85^\circ$C. & Cerámico, masa típica 20,1 g. Alternativa estrecha bajo un requisito de 6 MHz, no sustitución garantizada para 10 MHz.\\
+CBP12-1090BE+ \cite{mini} & 1087--1093 MHz; no cubre por especificación toda PB1. & Precio de lista consultado: USD 148,98 (1--9), sin envío ni tributos. No constituye costo puesto en Argentina.\\\bottomrule
+\end{tabularx}\end{table}
+La atenuación absoluta y la relativa al máximo se deben evaluar en la misma convención. Por ejemplo, una atenuación absoluta garantizada de 30 dB combinada con IL en banda de hasta 3 dB asegura conservadoramente 27 dB relativos, no 30. El ancho a media potencia de una pieza no se deduce de PB1 o PB2.
+
+\subsubsection{Escala geométrica y factor de calidad en estructuras distribuidas}
+En una stripline TEM homogénea, $\lambda_g=c/(f_0\sqrt{\varepsilon_r})$. Para $\varepsilon_r=4$ se obtienen 137,5 mm, es decir, unos 34,4 mm para un cuarto de onda y 68,8 mm para media onda antes de correcciones. Tres resonadores requieren área, separaciones e interfaces; plegarlos cambia acoplamientos y modos espurios. No debe confundirse $\varepsilon_r=4$, aquí ilustrativo, con la permitividad de diseño 3,66 de RO4350B. Su $\tan\delta=0,0037$ publicado a 10 GHz \cite{rogers} sugeriría $Q_d\sim270$ para campo en dieléctrico homogéneo. Sustituido en la estimación perturbativa da unos 5,6 dB: sólo un indicador de escala, no una predicción a 1,09 GHz. Conductor, rugosidad, vías y radiación añaden pérdidas; se requiere simulación EM y comprobación del laminado real.
+\begin{table}[ht]\small\centering\caption{Comparación de arquitecturas; características no garantizadas a nivel de dispositivo.}
+\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule Tecnología & Posible ventaja & Costo técnico / dato faltante\\\midrule
+LC SMD & Ajuste de acoplamiento y bajo volumen. & $Q$ finito y tolerancia de 0,05 pF; la opción afinada no alcanza 3 dB.\\
+Cerámico & Mayor $Q$ potencial; existen piezas a 1090 MHz. & Volumen, masa y banda dependientes del modelo.\\
+Stripline & Integración en PCB y geometría reproducible. & Área, pérdidas, conectores y ajustes EM; no hay prototipo caracterizado.\\
+Cavidad / dieléctrico & Alto $Q$ y baja IL, con blindaje. & Masa y mecanizado; proyectos ESA PETIT y OMINIFIT demostraron tecnología, no un componente sustituto de 1090 MHz \cite{esa}.\\
+SAW / BAW & Integración compacta y selectividad acústica. & Frecuencia, retardo y temperatura específicos. BAW sin pieza verificada para esta máscara: alternativa de estudio.\\\bottomrule
+\end{tabularx}\end{table}
+El TFS1090F documenta ensayos de choque de 500 $g$ durante 1 ms, vibración de 10 Hz a 2 kHz (0,35 mm o 5 $g$) y 100 ciclos de $-55$ a $125^\circ$C \cite{tfs}. Son ensayos de componente, no un rango de operación continuo ni una calificación espacial. Para integración deben verificarse vacío, materiales y desgasificación, radiación, cargas mecánicas del conjunto y variación térmica de $S_{21}$; no se asigna un estado de vuelo por analogía con los proyectos ESA.
+
+
+\subsection{Pérdida, ruido y ubicación en la cadena de recepción}
+Se distingue pérdida de inserción $IL=-20\log_{10}|S_{21}|$ de figura de ruido. Para un atenuador pasivo adaptado con pérdida lineal $L$ a temperatura física $T$, una entrada a $T_0$ produce $kB_n[T_0/L+T(1-1/L)]$ en la salida. Al dividir por el ruido de la fuente transferido a la salida se obtiene
+\begin{equation}
+ F_{\rm at}=1+(L-1)T/T_0,\qquad T=T_0\Longrightarrow NF_{\rm at}=IL .
+\end{equation}
+Para dos etapas, el ruido añadido por la segunda se refiere a la entrada dividiendo por la ganancia disponible de la primera. La normalización por $kT_0B_n$ conduce a $F_{12}=F_1+(F_2-1)/G_1$ (Friis \cite{friis}); a continuación se emplean ganancias y factores en escala lineal. Con $G_a=10^{18,3/10}=67,61$, $F_a=10^{0,55/10}=1,135$ y $L=10^{1,8/10}=1,514$ a 290 K:
+\begin{align}
+ F_{\rm SAW,LNA}&=L+(F_a-1)L=L F_a,&NF&=2,35\ \mathrm{dB},\\
+ F_{\rm LNA,SAW}&=F_a+(L-1)/G_a,&NF&\simeq0,58\ \mathrm{dB}.
+\end{align}
+Se han comparado solamente dos bloques. La cadena ilustrativa de tres amplificadores y dos filtros da 0,59 dB nominales; cable, desadaptación, temperatura y figura real de los amplificadores modifican el valor. Situar el primer filtro detrás del LNA reduce su efecto sobre $NF$, pero deja al primer LNA expuesto a interferentes; un filtro posterior no puede deshacer compresión o intermodulación ya producidas.
+
+La antena patch cumple una función distinta: polarización, ganancia realizada, diagrama y adaptación de un puerto frente a una onda incidente. Si $S_{11}=-10$ dB en la antena, $|\Gamma|^2=0,1$, lo que corresponde a 90\,\% de potencia aceptada de una onda guiada incidente en ese puerto, no a 90\,\% de eficiencia radiada ni a 10 dB de rechazo fuera de banda. Su respuesta de recepción depende también de ángulo y polarización; un mínimo de $S_{11}$ no sustituye al $S_{21}$ del filtro ni asegura una máscara de bloqueo.
+
+\subsection{Criterio de selección y verificación}
+La preferencia provisional por el SAW TFS1090F responde al tamaño, la ventana PB1 y la pérdida documentada, no a una equivalencia de polos ni a una calificación espacial. Si el criterio final favorece 6 MHz, debe reabrirse la comparación con el cerámico de menor pérdida y verificarse la distorsión en el extremo de portadora; si prima la baja pérdida a 10 MHz, ni el LC discreto ensayado ni la cota publicada del AM1090B1477 demuestran por sí solos ese objetivo.
+\begin{table}[ht]\small\centering\caption{Matriz de cierre propuesta. Ningún ensayo de banco se declara realizado.}
+\begin{tabularx}{\linewidth}{@{}l X X@{}}\toprule Variable & Método y plano & Criterio o decisión pendiente\\\midrule
+Máscara, $S_{11}$, $S_{21}$ & VNA de dos puertos calibrado en planos del dispositivo; documentar fixture, desconexión y temperatura. & IL absoluta, variación relativa, bordes y rechazo a todas las frecuencias de interés.\\
+$B_n$ y fase & Integrar $|S_{21}|^2$ normalizado sobre banda suficiente; desenvolver fase y calcular $-\mathrm d\phi/\mathrm d\omega$. & Distinguir filtro individual, cascada y banda efectiva de decisión.\\
+Pulsos y detección & Excitar entradas desplazadas hasta $\pm1,03$ MHz con ruido calibrado; medir la salida digital y fijar regla de decisión. & Errores de ancho y temporales de $\pm50$ ns; tasa de tramas correctas y falsas alarmas en cada potencia.\\
+Bloqueo y linealidad & Escenarios DME, TACAN, 1030 MHz y coexistencia con el transmisor de 915 MHz. & Determinar pérdida de detección y compresión por etapa; no exigir rechazo dentro de banda sin criterio de sistema.\\
+Selección física & Parámetros S, muestras de lote, tolerancias y ensayo térmico de placa armada. & Masa, presupuesto, disponibilidad, aptitud ambiental y repetibilidad.\\\bottomrule
+\end{tabularx}\end{table}
+
+
+\subsection{Evidencia de simulación y reproducibilidad}
+\noindent El generador PPM utiliza intervalos de 500 ns; la modulación RF de la trama y el ruido se representan separadamente. El nivel de SNR calculado antes de filtrar en una simulación RF muestreada a 8 GHz no coincide con la SNR posfiltro usada para la decisión en banda base compleja. Para ruido blanco, el cociente de bandas $4\,\mathrm{GHz}/13,117\,\mathrm{MHz}$ equivale a 24,84 dB; el valor efectivo requiere medir señal y ruido por separado, referidos a la misma potencia de pulso. Una trama PWL real sin ruido no es una corrida I/Q con AWGN ni una estimación de falsas alarmas.
+\begin{figure}[ht]\centering
+\includegraphics[width=.84\linewidth,height=45mm,keepaspectratio]{Trama_PPM_TC4_BN.png}
+\caption{Trama PPM simulada en Simulink. Las transiciones corresponden a la señal lógica de banda base.}\end{figure}
+\begin{figure}[ht]\centering
+\includegraphics[width=.94\linewidth,height=49mm,keepaspectratio]{ADSB_bloques_TC4_BN.png}
+\caption{Modelo Simulink del generador, la modulación y el ruido. No representa la cadena física completa.}\end{figure}
+\begin{figure}[ht]\centering
+\includegraphics[width=.85\linewidth,height=43mm,keepaspectratio]{ADSB_RF_TC4_BN.png}
+\caption{Salida RF simulada del modelo de portadora y ruido, anterior al filtro.}\end{figure}
+
+\IfFileExists{Comparacion_AC_1090_TC4_BN.png}{\begin{figure}[ht]\centering\includegraphics[width=.96\linewidth,height=90mm,keepaspectratio]{Comparacion_AC_1090_TC4_BN.png}\caption{Comparación de respuestas de transmisión calculadas. Se utilizaron los resultados RAW AC de los circuitos directos, CS, afinado, sin pérdidas y modelo del fabricante. Se representa $20\log_{10}|2V_{\rm out}/V_{\rm gen}|$; el detalle de banda no renormaliza las curvas.}\end{figure}}{}
+\IfFileExists{Transitorio_RF_1090_TC4_BN.png}{\begin{figure}[ht]\centering\includegraphics[width=.96\linewidth,height=90mm,keepaspectratio]{Transitorio_RF_1090_TC4_BN.png}\caption{Salidas de cuatro realizaciones bajo excitación RF PWL sin ruido, primeros 2 $\mu$s. Se representa el valor eficaz de $V_{\rm out}$ por intervalos de 10 ns, integrado sobre el muestreo adaptativo del simulador; no es la onda portadora instantánea ni una medición de sensibilidad.}\end{figure}}{}
+\subsubsection*{Condiciones de reproducción}
+Las trazas transitorias provienen de \nolinkurl{Butterworth_1090_PWL.raw}, \nolinkurl{Butterworth_Directo_Real_Transitorio.raw}, \nolinkurl{Filtro_RF_Transitorio_Real_DigiKey.raw} y \nolinkurl{Hong_Lancaster_Afinado_Transitorio.raw}.
+En el análisis AC se imponen tensión de fuente de 2 V y puertos de 50 $\Omega$; entonces $S_{21}=V_{\rm out}$ y $S_{11}=V_{\rm in}-1$ numéricamente para fasores expresados en voltios. Las fuentes de los resultados son los circuitos \nolinkurl{Butterworth_1090.cir}, \nolinkurl{Butterworth_Directo_Nominal_AC.asc}, \nolinkurl{Butterworth_Directo_Real_AC.asc}, \nolinkurl{Filtro_RF_Real_DigiKey_AC.asc}, \nolinkurl{Hong_Lancaster_Afinado_AC.asc}, \nolinkurl{Hong_Lancaster_Modelo_Fabricante_AC.cir} y \nolinkurl{Hong_Lancaster_Afinado_Transitorio.asc}. Para la figura del barrido de calidad se utilizaron los puntos de \nolinkurl{Barrido_Q_analitico.csv}. Se preserva la distinción entre cálculo de circuito, simulación RF, especificación garantizada y medición.
+
+
+\begingroup\small\begin{thebibliography}{99}
+\bibitem{src1} UIT-R, \href{https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-M.2413-2017-PDF-E.pdf}{\textit{Informe M.2413-0, Reception of ADS-B via satellite}}, 2017. Tabla 1, figura 1 y tabla A3-1. Espectro de emisión, estabilidad y perfiles DME/TACAN.
+\bibitem{src2} ETSI, \href{https://www.etsi.org/deliver/etsi_en/303300_303399/30336301/01.01.01_60/en_30336301v010101p.pdf}{\textit{EN 303 363-1 V1.1.1}}, 2022, p. 8. Potencia del interrogador SSR.
+\bibitem{src3} M. Steer, \textit{Microwave and RF Design IV: Modules}, 3.ª ed., NC State University, cap. 2. \href{https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_IV:_Modules_(Steer)/02:_Filters/2.07:_Butterworth_and_Chebyshev_Filters}{Prototipos de Butterworth, §2.7} y \href{https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_IV:_Modules_(Steer)/02:_Filters/2.09:_Filter_Transformations}{transformaciones de frecuencia, §2.9}.
+\bibitem{src5} BeRex, \href{https://documents.berex.com/BLB01-V6.6.pdf}{\textit{BLB01 High Linearity LNA}}, rev. 6.6, pp. 5 y 10--13. Datos típicos a 3 V. Los valores de antena, margen y geometría son supuestos del proyecto.
+\bibitem{winder} S. Winder. \textit{Analog and Digital Filter Design}, 2.ª ed., Newnes, 2002. Pp. 54--58: magnitud, elementos pasivos y tabla de Butterworth; cap. 6, pp. 173--180: transformación LP/BP y escalado, en particular pp. 174 y 177--179.
+\bibitem{tc4} M. Díaz, A. Blanco, A. D'elia y E. Castro. \textit{Teoría moderna de filtros}, UNLaM, segundo cuatrimestre, 2024. Pp. 4--10 y 22: especificaciones, función de aproximación y pasabanda.
+\bibitem{hong} J.-S. Hong y M. J. Lancaster, \textit{Microstrip Filters for RF/Microwave Applications}, Wiley, 2001. \href{https://doi.org/10.1002/0471221619.ch8}{Cap.~8, Coupled Resonator Circuits}, pp. 235--272. Admitancia y normalización capacitiva: pp.~241--242, ecs.~(8.17)--(8.22); extracción de acoplamiento y calidad externa: §§8.3--8.4. La especialización de orden tres, las inversiones algebraicas y la compensación de capacidades se desarrollan en el texto.
+\bibitem{hash} K. Hashimoto, \textit{Surface Acoustic Wave Devices in Telecommunications: Modelling and Simulation}, Springer, 2000. \href{https://doi.org/10.1007/978-3-662-04223-6}{Caps. 1, 3, 5 y 7}, respectivamente pp. 1--23, 47--85, 123--161 y 191--235.
+\bibitem{sisman} A. \c{S}i\c{s}man. \href{https://doi.org/10.7240/jeps.1304351}{A Complete LTspice Simulation Model for SAW Devices}, IJAEPS 36(1), 2024, pp. 59--69; §§1.1--1.3, transductores, circuito equivalente y respuesta impulsional.
+\bibitem{gimenez} A. R. Giménez Bonastre. \textit{RF Filters and Multiplexers Based on Acoustic Wave Technologies with Ladder-Type and Cross-Coupled Topologies: Designing Under a Systematic Strategy}, tesis doctoral, UAB, 2016, resumen p. v.
+\bibitem{friis} H. T. Friis. \href{https://doi.org/10.1109/JRPROC.1944.232049}{Noise Figures of Radio Receivers}, Proc. IRE 32(7), 1944, pp. 419--422.
+\bibitem{coil} Coilcraft, \href{https://www.coilcraft.com/en-us/products/rf/ceramic-core-chip-inductors/0603-(1608)/0603dc/0603dc-3n3/}{0603DC-3N3}, tabla de parámetros y modelo SPICE de la familia 0603DC.
+\bibitem{tfs} Microchip, \href{https://ww1.microchip.com/downloads/aemdocuments/documents/RFSP/ProductDocuments/DataSheets/TFS1090F.pdf}{TFS1090F, Filter Specification}; pp. 1--3, características, contorno y ensayos ambientales.
+\bibitem{anatech} Anatech Electronics, \href{https://anatechelectronics.com/media/pdf/AM1090B1477.pdf}{AM1090B1477}, especificación eléctrica y dibujo mecánico.
+\bibitem{rfmi} RFMi, \href{https://akoustis.com/ceramic-filters/}{Ceramic Filters}, fila CDR9003.
+\bibitem{cts} CTS, \href{https://www.ctscorp.com/Files/DataSheets/Passives/RF-Filters/Band-Pass-Filters/Band-Pass-Filters-KFF6106B-Datasheet.pdf}{KFF6106B}, p. 1.
+\bibitem{mini} Mini-Circuits, \href{https://www.minicircuits.com/WebStore/dashboard.html?model=CBP12-1090BE\%2B}{CBP12-1090BE+}, tabla de precios y ficha del modelo.
+\bibitem{rogers} Rogers Corp., \href{https://www.rogerscorp.com/advanced-electronics-solutions/ro4000-series-laminates/ro4350b-laminates}{RO4350B}, tabla de propiedades.
+\bibitem{esa} Agencia Espacial Europea, fichas de los proyectos \href{https://resilience.esa.int/archives/projects/ominifit}{OMINIFIT} y \href{https://resilience.esa.int/archives/projects/petit-compact-high-performance-filters-space-application-based-dielectric-resonator}{PETIT}, resonadores dieléctricos para filtros compactos.
+\end{thebibliography}\endgroup
+\end{document}
