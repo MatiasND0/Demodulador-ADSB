@@ -1,28 +1,30 @@
 \babel@toc {spanish}{}\relax 
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {2.1}{\ignorespaces Ubicación funcional del demodulador ADS--B dentro de la arquitectura general de la misión.}}{11}{figure.caption.4}%
-\contentsline {figure}{\numberline {2.2}{\ignorespaces Representación funcional del demodulador como caja negra.}}{12}{figure.caption.6}%
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Ubicación funcional del demodulador ADS--B dentro de la arquitectura general de la misión.}}{12}{figure.caption.4}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Representación funcional del demodulador como caja negra.}}{13}{figure.caption.6}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Representación de los estados lógicos mediante modulación PPM.}}{15}{figure.caption.8}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces Representación de una secuencia de bits mediante modulación PPM y su correspondiente señal de radiofrecuencia. La frecuencia de la portadora se representa de manera ilustrativa.}}{16}{figure.caption.9}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces Estructura general de una transmisión ADS--B 1090ES. Representación no proporcional.}}{16}{figure.caption.10}%
-\contentsline {figure}{\numberline {3.4}{\ignorespaces Distribución temporal de los pulsos del preámbulo y comienzo del bloque de datos.}}{17}{figure.caption.12}%
-\contentsline {figure}{\numberline {3.5}{\ignorespaces Parámetros temporales de un pulso real. Representación esquemática sin escala.}}{18}{figure.caption.14}%
-\contentsline {figure}{\numberline {3.6}{\ignorespaces Distribución temporal de los pulsos para las cuatro combinaciones posibles de dos bits consecutivos.}}{19}{figure.caption.16}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Representación de los estados lógicos mediante modulación PPM.}}{16}{figure.caption.8}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Representación de una secuencia de bits mediante modulación PPM y su correspondiente señal de radiofrecuencia. La frecuencia de la portadora se representa de manera ilustrativa.}}{17}{figure.caption.9}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Estructura general de una transmisión ADS--B 1090ES. Representación no proporcional.}}{17}{figure.caption.10}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Distribución temporal de los pulsos del preámbulo y comienzo del bloque de datos.}}{18}{figure.caption.12}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Parámetros temporales de un pulso real. Representación esquemática sin escala.}}{19}{figure.caption.14}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Distribución temporal de los pulsos para las cuatro combinaciones posibles de dos bits consecutivos.}}{20}{figure.caption.16}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Geometría del enlace entre la aeronave y el satélite. Representación esquemática sin escala.}}{22}{figure.caption.18}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Pérdida de propagación en espacio libre en función de la distancia del enlace.}}{26}{figure.caption.23}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces Representación aproximada de la atenuación específica por gases atmosféricos en función de la frecuencia, basada en el comportamiento descrito por la recomendación ITU-R P.676.}}{26}{figure.caption.24}%
-\contentsline {figure}{\numberline {4.4}{\ignorespaces Comparación de las pérdidas por desacoplamiento entre polarizaciones lineales y entre polarizaciones lineal y circular ideales. La pérdida lineal--lineal tiende a infinito para polarizaciones ortogonales y se limita gráficamente a \SI {30}{\dB }.}}{28}{figure.caption.25}%
-\contentsline {figure}{\numberline {4.5}{\ignorespaces Plano de referencia utilizado para determinar la potencia disponible en recepción.}}{28}{figure.caption.26}%
-\contentsline {figure}{\numberline {4.6}{\ignorespaces Potencia pico recibida en función de la distancia de propagación para diferentes potencias de transmisión, considerando ganancias de antena de \SI {0}{\dBi } y una pérdida de polarización de \SI {3}{\dB }.}}{30}{figure.caption.29}%
-\contentsline {figure}{\numberline {4.7}{\ignorespaces Ubicación espectral y niveles de potencia recibida de referencia de las principales fuentes de interferencia. Las líneas verticales representan las frecuencias centrales y los niveles de potencia estimados, no la distribución espectral de potencia de cada señal.}}{32}{figure.caption.31}%
-\contentsline {figure}{\numberline {4.8}{\ignorespaces Superposición temporal de dos transmisiones recibidas. Se representan esquemáticamente las envolventes individuales, sin escala temporal.}}{32}{figure.caption.32}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Geometría del enlace entre la aeronave y el satélite. Representación esquemática sin escala.}}{23}{figure.caption.18}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Pérdida de propagación en espacio libre en función de la distancia del enlace.}}{27}{figure.caption.23}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Representación aproximada de la atenuación específica por gases atmosféricos en función de la frecuencia, basada en el comportamiento descrito por la recomendación ITU-R P.676.}}{27}{figure.caption.24}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Comparación de las pérdidas por desacoplamiento entre polarizaciones lineales y entre polarizaciones lineal y circular ideales. La pérdida lineal--lineal tiende a infinito para polarizaciones ortogonales y se limita gráficamente a \SI {30}{\dB }.}}{29}{figure.caption.25}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Plano de referencia utilizado para determinar la potencia disponible en recepción.}}{29}{figure.caption.26}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Potencia pico recibida en función de la distancia de propagación para diferentes potencias de transmisión, considerando ganancias de antena de \SI {0}{\dBi } y una pérdida de polarización de \SI {3}{\dB }.}}{31}{figure.caption.29}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Ubicación espectral y niveles de potencia recibida de referencia de las principales fuentes de interferencia. Las líneas verticales representan las frecuencias centrales y los niveles de potencia estimados, no la distribución espectral de potencia de cada señal.}}{33}{figure.caption.31}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Superposición temporal de dos transmisiones recibidas. Se representan esquemáticamente las envolventes individuales, sin escala temporal.}}{33}{figure.caption.32}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Comparación entre el ancho de banda de referencia de \SI {4.66}{\mega \hertz } y el intervalo comprendido entre los primeros nulos espectrales extremos de un pulso rectangular ideal de \SI {500}{\nano \second }.}}{40}{figure.caption.44}%
-\contentsline {figure}{\numberline {5.2}{\ignorespaces Relación señal a ruido ideal en función del ancho de banda equivalente de ruido, considerando una temperatura de referencia de \SI {290}{\kelvin }.}}{43}{figure.caption.50}%
-\contentsline {figure}{\numberline {5.3}{\ignorespaces Diferencia de potencia entre las señales interferentes y la señal ADS--B nominal.}}{45}{figure.caption.55}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Comparación entre el ancho de banda de referencia de \SI {4.66}{\mega \hertz } y el intervalo comprendido entre los primeros nulos espectrales extremos de un pulso rectangular ideal de \SI {500}{\nano \second }.}}{44}{figure.caption.47}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Relación señal a ruido ideal en función del ancho de banda equivalente de ruido, considerando una temperatura de referencia de \SI {290}{\kelvin }.}}{46}{figure.caption.53}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Diferencia de potencia entre las señales interferentes y la señal ADS--B nominal.}}{49}{figure.caption.58}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Distorsión de la duración de un pulso introducida por el demodulador. Se ha compensado el retardo común de la cadena de recepción.}}{51}{figure.caption.70}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Comparación entre un retardo de propagación constante y las variaciones temporales de los flancos recuperados.}}{52}{figure.caption.72}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }

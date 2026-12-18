@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.12.2)  17 DEC 2026 21:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.12.2)  17 DEC 2026 23:48
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1479,17 +1479,19 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
 
 
-[4] (./main.lof)
+[4] (./main.lof
+
+[5
+
+])
 \tf@lof=\write7
 \openout7 = `main.lof'.
 
 
 
-[5
-
-] (./main.lot
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 2
-7.
+[6] (./main.lot
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 3
+0.
  (/usr/share/texmf/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ))
@@ -1499,19 +1501,19 @@ File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 
 (./sections/01-introduccion.tex
 
-[6
+[7
 
 {/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}]
 \bbl@ensure@spanish {Cap\'\i tulo} 1.
 
 
-[7
+[8
 
 ]) (./sections/02-descripcion-general-sistema.tex
 
-[8]
-
 [9]
+
+[10]
 \bbl@ensure@spanish {Cap\'\i tulo} 2.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10> on input line 152.
@@ -1521,36 +1523,36 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5> on input line 152.
 
 
-[10
+[11
 
 ]
 
-[11]
+[12]
 Underfull \hbox (badness 10000) in paragraph at lines 305--307
 []|\T1/lmr/m/n/10 (+20) Niveles lógi-cos, tem-po-rización e
  []
 
 
 
-[12]) (./sections/03-fundamentos-adsb.tex
+[13]) (./sections/03-fundamentos-adsb.tex
 
-[13]
+[14]
 \bbl@ensure@spanish {Cap\'\i tulo} 3.
 
 
-[14
+[15
 
 {/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/
 dvips/lm/lm-rm.enc}]
 
-[15{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/e
+[16{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/e
 nc/dvips/lm/lm-mathex.enc}]
-
-[16]
 
 [17]
 
 [18]
+
+[19]
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 7
 69.
  (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
@@ -1562,30 +1564,28 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             See the microtype manual for details.
 
 
-[19]) (./sections/04-condiciones-operacion.tex
+[20]) (./sections/04-condiciones-operacion.tex
 
-[20]
+[21]
 \bbl@ensure@spanish {Cap\'\i tulo} 4.
 
 
-[21
+[22
 
 ]
-
-[22]
 
 [23]
 
 [24]
 
 [25]
+
+[26]
 Package pgfplots info on input line 637: Using 'lua backend=false' for axis: xm
 ode=log unsupported (yet).
 Package pgfplots info on input line 637: Using 'lua backend=false' for axis: ym
 ode=log unsupported (yet).
 
-
-[26]
 
 [27]
 
@@ -1601,127 +1601,143 @@ ode=log unsupported (yet).
 
 [33]
 
-[34]) (./sections/05-especificaciones-requisitos.tex
+[34]
 
 [35]
 
 [36]
-\bbl@ensure@spanish {Cap\'\i tulo} 5.
 
-
-[37
-
-]
-
-LaTeX Warning: Citation 'icao_annex10_vol4' on page 38 undefined on input line 
-170.
-
-
+[37]) (./sections/05-especificaciones-requisitos.tex
 
 [38]
 
 [39]
+\bbl@ensure@spanish {Cap\'\i tulo} 5.
 
-[40]
+
+[40
+
+]
 
 [41]
 
 [42]
 
 [43]
-Package pgfplots info on input line 1039: Using 'lua backend=false' for axis: x
+
+[44]
+
+[45]
+
+[46]
+
+[47]
+Package pgfplots info on input line 1105: Using 'lua backend=false' for axis: x
  coord trafo unsupported.
 
-Overfull \hbox (3.62567pt too wide) in paragraph at lines 1056--1057
+Overfull \hbox (3.62567pt too wide) in paragraph at lines 1122--1123
  [][] 
  []
 
 
 
-[44]
+[48]
 
-[45]) (./sections/06-arquitectura-demodulador.tex
+[49]
 
-[46]
+[50]
+
+[51]
+
+[52]
+
+[53]
+
+[54]
+Underfull \hbox (badness 10000) in paragraph at lines 2155--2155
+[]|\T1/lmr/m/n/10.95 (+20) Temperatura de su-per-
+ []
+
+
+Underfull \hbox (badness 4819) in paragraph at lines 2163--2163
+[]|\T1/lmr/m/n/10.95 (+20) Vida op-era-cional y ra-
+ []
+
+
+
+[55] [56]) (./sections/06-arquitectura-demodulador.tex
+
+[57]
 \bbl@ensure@spanish {Cap\'\i tulo} 6.
 ) (./sections/07-diseno-antena.tex
 
-[47
+[58
 
 ]
 \bbl@ensure@spanish {Cap\'\i tulo} 7.
 ) (./sections/08-diseno-cadena-rf.tex
 
-[48
+[59
 
 ]
 \bbl@ensure@spanish {Cap\'\i tulo} 8.
 ) (./sections/09-deteccion-acondicionamiento.tex
 
-[49
+[60
 
 ]
 \bbl@ensure@spanish {Cap\'\i tulo} 9.
 ) (./sections/10-interfaz-digital.tex
 
-[50
+[61
 
 ]
 \bbl@ensure@spanish {Cap\'\i tulo} 10.
 ) (./sections/11-implementacion.tex
 
-[51
+[62
 
 ]
 \bbl@ensure@spanish {Cap\'\i tulo} 11.
 ) (./sections/12-simulacion-verificacion.tex
 
-[52
+[63
 
 ]
 \bbl@ensure@spanish {Cap\'\i tulo} 12.
 ) (./sections/13-conclusiones.tex
 
-[53
+[64
 
 ]
 \bbl@ensure@spanish {Cap\'\i tulo} 13.
 )
 
-[54
+[65
 
 ]
 
-[55
+[66
 
 ] (./main.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: FF518F1F84DC30CBE73E3E9E91CD8ACB;22038.
-
-Package biblatex Warning: Please (re)run Biber on the file:
-(biblatex)                main
-(biblatex)                and rerun LaTeX afterwards.
-
+(rerunfilecheck)             Checksum: FC9FDE8F060A8A0067476F8E560FBE00;23246.
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 52310 strings out of 475178
- 1190994 string characters out of 5766539
- 2100479 words of memory out of 5000000
- 73988 multiletter control sequences out of 15000+600000
- 648581 words of font info for 203 fonts, out of 8000000 for 9000
+ 52482 strings out of 475178
+ 1194177 string characters out of 5766539
+ 2104073 words of memory out of 5000000
+ 74048 multiletter control sequences out of 15000+600000
+ 649911 words of font info for 217 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 89i,19n,90p,1197b,2828s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 89i,19n,91p,1197b,2807s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/ty
 pe1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></u
 sr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/p
@@ -1735,10 +1751,10 @@ hare/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/publi
 c/lm/lmsy6.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy7.pfb></usr/share/te
 xmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmt
 t10.pfb>
-Output written on main.pdf (57 pages, 525596 bytes).
+Output written on main.pdf (68 pages, 570846 bytes).
 PDF statistics:
- 1285 PDF objects out of 1440 (max. 8388607)
- 1173 compressed objects within 12 object streams
- 345 named destinations out of 1000 (max. 500000)
- 56701 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 1480 PDF objects out of 1728 (max. 8388607)
+ 1355 compressed objects within 14 object streams
+ 429 named destinations out of 1000 (max. 500000)
+ 56741 words of extra memory for PDF output out of 61914 (max. 10000000)
 

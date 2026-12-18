@@ -2378,9 +2378,13 @@
     <bcf:citekey order="2" intorder="1">beam_payload</bcf:citekey>
     <bcf:citekey order="3" intorder="1">itu_p525_5</bcf:citekey>
     <bcf:citekey order="4" intorder="1">itu_m2413_0</bcf:citekey>
-    <bcf:citekey order="5" intorder="1">itu_m2413_0</bcf:citekey>
-    <bcf:citekey order="6" intorder="1">icao_annex10_vol4</bcf:citekey>
+    <bcf:citekey order="5" intorder="1">icao_nat_asr_2024</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">nats_airspace</bcf:citekey>
+    <bcf:citekey order="6" intorder="2">nats_nr28</bcf:citekey>
     <bcf:citekey order="7" intorder="1">itu_m2413_0</bcf:citekey>
+    <bcf:citekey order="8" intorder="1">itu_m2413_0</bcf:citekey>
+    <bcf:citekey order="9" intorder="1">icao_annex10_vol4</bcf:citekey>
+    <bcf:citekey order="10" intorder="1">itu_m2413_0</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="none">

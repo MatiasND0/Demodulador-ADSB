@@ -104,6 +104,95 @@
       \verb https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-M.2413-2017-PDF-E.pdf
       \endverb
     \endentry
+    \entry{icao_nat_asr_2024}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=a65e1805611d67a7aa59578c593ca553}{%
+           family={{International Civil Aviation Organization}},
+           familyi={I\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {ICAO}%
+      }
+      \strng{namehash}{a65e1805611d67a7aa59578c593ca553}
+      \strng{fullhash}{a65e1805611d67a7aa59578c593ca553}
+      \strng{fullhashraw}{a65e1805611d67a7aa59578c593ca553}
+      \strng{bibnamehash}{a65e1805611d67a7aa59578c593ca553}
+      \strng{authorbibnamehash}{a65e1805611d67a7aa59578c593ca553}
+      \strng{authornamehash}{a65e1805611d67a7aa59578c593ca553}
+      \strng{authorfullhash}{a65e1805611d67a7aa59578c593ca553}
+      \strng{authorfullhashraw}{a65e1805611d67a7aa59578c593ca553}
+      \field{extraname}{1}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{North Atlantic Annual Safety Report}
+      \field{year}{2024}
+      \verb{urlraw}
+      \verb https://www.icao.int/sites/default/files/EURNAT/Documents/EUR%20and%20Nat%20Docs/NAT%20Documents/NAT%20Safety%20Reports/NAT-ASR-2024.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.icao.int/sites/default/files/EURNAT/Documents/EUR%20and%20Nat%20Docs/NAT%20Documents/NAT%20Safety%20Reports/NAT-ASR-2024.pdf
+      \endverb
+    \endentry
+    \entry{nats_airspace}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=3356ef0c89aae3d7d4b87dd47b1a743e}{%
+           family={{NATS}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{3356ef0c89aae3d7d4b87dd47b1a743e}
+      \strng{fullhash}{3356ef0c89aae3d7d4b87dd47b1a743e}
+      \strng{fullhashraw}{3356ef0c89aae3d7d4b87dd47b1a743e}
+      \strng{bibnamehash}{3356ef0c89aae3d7d4b87dd47b1a743e}
+      \strng{authorbibnamehash}{3356ef0c89aae3d7d4b87dd47b1a743e}
+      \strng{authornamehash}{3356ef0c89aae3d7d4b87dd47b1a743e}
+      \strng{authorfullhash}{3356ef0c89aae3d7d4b87dd47b1a743e}
+      \strng{authorfullhashraw}{3356ef0c89aae3d7d4b87dd47b1a743e}
+      \field{extraname}{1}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Company -- UK and Oceanic Airspace}
+      \verb{urlraw}
+      \verb https://www.nats.aero/about-us/company/
+      \endverb
+      \verb{url}
+      \verb https://www.nats.aero/about-us/company/
+      \endverb
+    \endentry
+    \entry{nats_nr28}{report}{}{}
+      \name{author}{1}{}{%
+        {{hash=3356ef0c89aae3d7d4b87dd47b1a743e}{%
+           family={{NATS}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {NATS}%
+      }
+      \strng{namehash}{3356ef0c89aae3d7d4b87dd47b1a743e}
+      \strng{fullhash}{3356ef0c89aae3d7d4b87dd47b1a743e}
+      \strng{fullhashraw}{3356ef0c89aae3d7d4b87dd47b1a743e}
+      \strng{bibnamehash}{3356ef0c89aae3d7d4b87dd47b1a743e}
+      \strng{authorbibnamehash}{3356ef0c89aae3d7d4b87dd47b1a743e}
+      \strng{authornamehash}{3356ef0c89aae3d7d4b87dd47b1a743e}
+      \strng{authorfullhash}{3356ef0c89aae3d7d4b87dd47b1a743e}
+      \strng{authorfullhashraw}{3356ef0c89aae3d7d4b87dd47b1a743e}
+      \field{extraname}{2}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{NR28 Business Plan}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://www.nats.aero/wp-content/uploads/2026/11/1.-NATS-NR28-Business-Plan.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.nats.aero/wp-content/uploads/2026/11/1.-NATS-NR28-Business-Plan.pdf
+      \endverb
+    \endentry
     \entry{icao_annex10_vol4}{manual}{}{}
       \name{author}{1}{}{%
         {{hash=a65e1805611d67a7aa59578c593ca553}{%
@@ -121,8 +210,9 @@
       \strng{authornamehash}{a65e1805611d67a7aa59578c593ca553}
       \strng{authorfullhash}{a65e1805611d67a7aa59578c593ca553}
       \strng{authorfullhashraw}{a65e1805611d67a7aa59578c593ca553}
-      \field{sortinit}{6}
-      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{extraname}{2}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{edition}{5}

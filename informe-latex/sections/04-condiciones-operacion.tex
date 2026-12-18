@@ -1730,6 +1730,229 @@ señales simultáneas deberá considerarse durante su
 dimensionamiento y caracterización.
 
 
+\subsection{Estimación de la concentración de aeronaves}
+\label{subsec:estimacion-concentracion-aeronaves}
+
+Como escenario de referencia se considera el
+Atlántico Norte, uno de los principales corredores
+de tráfico aéreo oceánico.
+
+Durante 2024 se registraron aproximadamente
+\num{2251273} horas de vuelo en dicha región,
+con un máximo semanal de \num{14471} vuelos
+\cite{icao_nat_asr_2024}.
+
+Por otra parte, la región oceánica de Shanwick
+comprende una superficie aproximada de
+\SI{1.81e6}{\square\kilo\metre}, con niveles
+máximos de tráfico cercanos a 2000 vuelos diarios
+\cite{nats_airspace,nats_nr28}.
+
+A partir del flujo diario de aeronaves y adoptando
+un tiempo medio de permanencia de tres horas
+dentro de la región, la cantidad media de
+aeronaves simultáneas durante un día de máxima
+demanda puede estimarse como:
+
+\begin{equation}
+	N_{a,\mathrm{medio}}
+	=
+	\frac{2000\cdot3}{24}
+	=
+	250.
+\end{equation}
+
+Para contemplar la concentración temporal del
+tráfico, se adopta un factor de concentración
+de dos, resultando un escenario de referencia de:
+
+\begin{equation}
+	N_{a,\mathrm{ref}}=500.
+\end{equation}
+
+La densidad superficial estimada resulta:
+
+\begin{equation}
+	\rho_a
+	=
+	\frac{500}{1.81\cdot10^6}
+	=
+	\SI{2.76e-4}{\per\square\kilo\metre}.
+\end{equation}
+
+Este valor equivale aproximadamente a 276 aeronaves
+por cada millón de kilómetros cuadrados.
+
+La estimación supone una distribución uniforme del
+tráfico y constituye un escenario de dimensionamiento,
+no una medición directa de la concentración máxima
+sobre los corredores aéreos.
+
+
+\subsection{Cálculo de la huella terrestre}
+\label{subsec:calculo-huella-terrestre}
+
+Para una huella circular de radio superficial $r_h$,
+su área sobre una Tierra esférica resulta:
+
+\begin{equation}
+	A_h=
+	2\pi R_E^2
+	\left(
+	1-\cos\frac{r_h}{R_E}
+	\right).
+\end{equation}
+
+La cantidad de aeronaves comprendidas dentro de
+dicha superficie puede estimarse mediante:
+
+\begin{equation}
+	N_a=\rho_a A_h.
+\end{equation}
+
+Por otra parte, la distancia oblicua correspondiente
+al límite de la huella resulta:
+
+\begin{equation}
+	d=
+	\sqrt{
+		(R_E+h)^2+R_E^2
+		-2R_E(R_E+h)\cos\frac{r_h}{R_E}
+	}.
+\end{equation}
+
+Considerando la altitud orbital de
+\SI{530}{\kilo\metre}, se evalúan diferentes
+radios de cobertura en la
+Tabla~\ref{tab:escenarios-huella}.
+
+\begin{table}[htbp]
+	\centering
+	\small
+	\caption{Comparación de escenarios de cobertura
+		para la densidad de tráfico adoptada.}
+	\label{tab:escenarios-huella}
+	
+	\begin{tabular}{rrrrr}
+		\toprule
+		
+		Radio &
+		Superficie &
+		Aeronaves &
+		Colisión &
+		Distancia \\
+		
+		(km) &
+		($10^6$ km$^2$) &
+		estimadas &
+		(\%) &
+		oblicua (km) \\
+		
+		\midrule
+		
+		250  & 0.196 & 55  & 7.7  & 590  \\
+		500  & 0.785 & 217 & 27.5 & 743  \\
+		750  & 1.765 & 488 & 51.5 & 943  \\
+		1000 & 3.135 & 866 & 72.4 & 1167 \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+El incremento de la superficie observada produce
+un aumento tanto de la cantidad de aeronaves
+recibidas como de las pérdidas de propagación
+en los extremos de la huella.
+
+Para evaluar esta última condición, se calcula
+la pérdida adicional de espacio libre respecto
+del caso de recepción a nadir:
+
+\begin{equation}
+	\Delta L_\mathrm{FS}
+	=
+	20\log_{10}
+	\left(
+	\frac{d}{h}
+	\right).
+\end{equation}
+
+\begin{table}[htbp]
+	\centering
+	\caption{Incremento de las pérdidas de propagación
+		en función del radio de cobertura.}
+	\label{tab:perdidas-huella}
+	
+	\begin{tabular}{rrr}
+		\toprule
+		
+		Radio (km) &
+		Distancia oblicua (km) &
+		$\Delta L_\mathrm{FS}$ (dB) \\
+		
+		\midrule
+		
+		250  & 590  & 0.94 \\
+		500  & 743  & 2.93 \\
+		750  & 943  & 5.01 \\
+		1000 & 1167 & 6.86 \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Para una huella de \SI{500}{\kilo\metre} de radio,
+la pérdida adicional respecto de nadir resulta
+de aproximadamente \SI{3}{\dB}, mientras que
+la probabilidad de colisión estimada permanece
+por debajo del $30\,\%$ en el escenario de
+tráfico oceánico considerado.
+
+En consecuencia, se adopta como objetivo preliminar
+de cobertura:
+
+\begin{equation}
+	\boxed{
+		r_h=\SI{500}{\kilo\metre}
+	}
+\end{equation}
+
+Lo cual representa:
+
+\begin{align}
+	D_h &= \SI{1000}{\kilo\metre},\\
+	A_h &\approx \SI{785000}{\square\kilo\metre}.
+\end{align}
+
+El ángulo de observación correspondiente al límite
+de la huella, medido desde nadir, resulta:
+
+\begin{equation}
+	\alpha=
+	\arctan
+	\left(
+	\frac{R_E\sin\psi}
+	{R_E+h-R_E\cos\psi}
+	\right),
+\end{equation}
+
+obteniéndose:
+
+\begin{equation}
+	\boxed{\alpha\approx\SI{42.3}{\degree}}
+\end{equation}
+
+La antena deberá proporcionar una cobertura angular
+útil comprendida entre aproximadamente
+$\pm\SI{42.3}{\degree}$ respecto de nadir.
+
+Para conservar un margen de enlace de \SI{3}{\dB}
+en el límite de la huella, la ganancia de recepción
+en dicha dirección deberá compensar la pérdida
+adicional de propagación, resultando una ganancia
+objetivo de aproximadamente \SI{3}{\dBi},
+bajo las restantes hipótesis del presupuesto de enlace.
+
 \section{Entorno ambiental}
 \label{sec:entorno-ambiental}
 

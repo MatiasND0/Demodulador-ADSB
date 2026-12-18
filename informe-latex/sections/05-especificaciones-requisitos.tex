@@ -88,6 +88,72 @@ dispositivo de procesamiento digital, conforme a los
 límites e interfaces del sistema definidos en la
 Sección~\ref{sec:limites-interfaces}.
 
+\section{Determinación de la cobertura}
+\label{sec:determinacion-cobertura}
+
+\subsection{Capacidad del canal ADS--B}
+\label{subsec:capacidad-canal-adsb}
+
+Debido al carácter no sincronizado de las transmisiones
+ADS--B, la probabilidad de superposición de mensajes
+aumenta con la cantidad de aeronaves presentes en
+la región de cobertura.
+
+Los estudios de recepción satelital consideran un
+modelo de llegadas de Poisson, mediante el cual
+la probabilidad de colisión entre mensajes ADS--B
+puede expresarse como \cite{itu_m2413_0}:
+
+\begin{equation}
+	P_\mathrm{col}
+	=
+	1-e^{-2(N_a-1)R_mT_m},
+\end{equation}
+
+donde $N_a$ representa la cantidad de aeronaves,
+$R_m$ la tasa de transmisión, considerada de
+\num{6.2} mensajes por segundo por aeronave, y $T_m$
+la duración del mensaje, correspondiente a
+\SI{120}{\micro\second}.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Probabilidad estimada de colisión en
+		función de la cantidad de aeronaves.}
+	\label{tab:probabilidad-colision}
+	
+	\begin{tabular}{rrr}
+		\toprule
+		
+		Aeronaves &
+		Colisión (\%) &
+		Sin colisión (\%) \\
+		
+		\midrule
+		
+		50   & 7.0  & 93.0 \\
+		100  & 13.7 & 86.3 \\
+		200  & 25.6 & 74.4 \\
+		300  & 35.9 & 64.1 \\
+		500  & 52.4 & 47.6 \\
+		900  & 73.8 & 26.2 \\
+		1000 & 77.4 & 22.6 \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Considerando el carácter repetitivo de las
+transmisiones ADS--B, la pérdida de un mensaje
+individual no implica necesariamente la pérdida
+de información de una aeronave durante todo
+el período de observación.
+
+Por este motivo, se prioriza maximizar la cobertura
+sobre regiones oceánicas, admitiendo una mayor
+proporción de mensajes perdidos sobre regiones
+terrestres con elevada concentración de tráfico.
+
 \section{Requerimientos radioeléctricos}
 \label{sec:requerimientos-radioelectricos}
 
@@ -1105,22 +1171,996 @@ El rechazo definitivo y su distribución entre las
 distintas etapas serán determinados durante el diseño
 de la arquitectura y de la cadena de radiofrecuencia.
 
+\subsection{Características de la antena receptora}
+\label{subsec:req-antena-receptora}
+
+A partir del análisis de polarización desarrollado en la
+Sección~\ref{subsec:ganancia-polarizacion} y del cálculo
+de cobertura realizado en la
+Sección~\ref{sec:determinacion-cobertura}, se establecen
+las características radioeléctricas que deberá satisfacer
+la antena receptora.
+
+\paragraph{REQ-RF-09. Polarización.}
+La antena receptora deberá presentar polarización circular,
+con el propósito de reducir la dependencia del nivel de
+potencia recibido respecto de la orientación de la
+polarización lineal de las señales incidentes.
+
+\paragraph{REQ-RF-10. Relación axial.}
+La relación axial de la antena deberá ser igual o inferior
+a \SI{3}{\dB} dentro de la región de cobertura prevista,
+como criterio de calidad de la polarización circular.
+
+\paragraph{REQ-RF-11. Patrón de radiación.}
+La dirección principal de radiación de la antena deberá
+orientarse nominalmente hacia nadir, permitiendo la
+recepción de las transmisiones provenientes de las
+aeronaves situadas en la región observada.
+
+\paragraph{REQ-RF-12. Impedancia de referencia.}
+Las interfaces de radiofrecuencia entre la antena
+y la cadena de recepción deberán adoptar una
+impedancia nominal de \SI{50}{\ohm}.
+
+\paragraph{REQ-RF-13. Adaptación de impedancias.}
+La antena deberá presentar un coeficiente de reflexión
+$S_{11}$ igual o inferior a \SI{-10}{\dB} dentro
+del intervalo comprendido entre \SI{1087}{\mega\hertz}
+y \SI{1093}{\mega\hertz}.
+
+\paragraph{REQ-RF-14. Cobertura terrestre.}
+El sistema deberá proporcionar una cobertura de al
+menos \SI{500}{\kilo\metre} de radio sobre la
+superficie terrestre para la altitud orbital de
+\SI{530}{\kilo\metre}.
+
+\paragraph{REQ-RF-15. Cobertura angular.}
+El patrón de radiación de la antena deberá proporcionar
+una cobertura útil de al menos
+$\pm\SI{42.3}{\degree}$ respecto de nadir.
+
+\paragraph{REQ-RF-16. Ganancia de recepción.}
+La antena deberá presentar una ganancia realizada
+objetivo de al menos \SI{3}{\dBi} dentro de la región
+de cobertura especificada, considerando una pérdida
+ideal por desacoplamiento de polarización de
+\SI{3}{\dB}.
+
+El cumplimiento del margen de enlace deberá verificarse
+considerando conjuntamente la ganancia realizada y las
+características de polarización de la antena.
+
+\paragraph{REQ-RF-17. Capacidad de recepción.}
+El sistema deberá contemplar un escenario de referencia
+de 220 aeronaves simultáneamente presentes dentro de
+la región de cobertura, correspondiente a la estimación
+de tráfico oceánico establecida en la
+Sección~\ref{subsec:calculo-huella-terrestre}.
+
 \section{Requerimientos temporales}
+\label{sec:requerimientos-temporales}
+
+La información transmitida mediante ADS--B se encuentra
+codificada en la posición temporal de los pulsos que
+conforman cada mensaje. Por este motivo, la cadena de
+recepción deberá preservar sus características temporales
+durante las etapas de acondicionamiento, detección y
+conversión digital.
+
+A partir de los parámetros establecidos en la
+Sección~\ref{sec:caracteristicas-temporales}, se determina
+la distorsión admisible introducida por el demodulador
+y la resolución temporal necesaria para el procesamiento
+digital posterior.
+
 
 \subsection{Duración y distorsión de pulsos}
+\label{subsec:req-distorsion-pulsos}
 
-\subsection{Resolución temporal}
+La duración nominal de los pulsos ADS--B es de
+\SI{500}{\nano\second}, con una tolerancia de transmisión
+de $\pm\SI{50}{\nano\second}$.
+
+Las características de la cadena de recepción pueden
+introducir modificaciones adicionales en la duración
+de los pulsos recuperados, produciendo su ensanchamiento
+o acortamiento.
+
+La distorsión temporal introducida por el demodulador
+se define como:
+
+\begin{equation}
+	\Delta T_p
+	=
+	T_{p,\mathrm{out}}-T_{p,\mathrm{in}},
+	\label{eq:distorsion-temporal-pulso}
+\end{equation}
+
+donde $T_{p,\mathrm{in}}$ representa la duración del
+pulso recibido y $T_{p,\mathrm{out}}$ la duración
+del correspondiente pulso digital.
+
+\begin{figure}[htbp]
+	\centering
+	
+	\begin{tikzpicture}[
+		x=0.013cm,
+		y=0.9cm,
+		>=latex
+		]
+		
+		% Pulso recibido
+		\node[left,font=\small] at (0,3.5)
+		{Entrada};
+		
+		\draw[thick,blue!70!black]
+		(-100,3) -- (0,3)
+		-- (0,4) -- (500,4)
+		-- (500,3) -- (750,3);
+		
+		% Duración del pulso recibido
+		\draw[<->]
+		(0,4.25) -- (500,4.25)
+		node[midway,above,font=\small]
+		{$T_{p,\mathrm{in}}$};
+		
+		% Pulso ensanchado
+		\node[left,font=\small] at (0,1.8)
+		{Salida};
+		
+		\draw[thick,orange!80!black]
+		(-100,1.3) -- (0,1.3)
+		-- (0,2.3) -- (550,2.3)
+		-- (550,1.3) -- (750,1.3);
+		
+		% Duración del pulso recuperado
+		\draw[<->]
+		(0,1.05) -- (550,1.05)
+		node[midway,below,font=\small]
+		{$T_{p,\mathrm{out}}$};
+		
+		% Región de distorsión
+		\fill[orange!20]
+		(500,1.3) rectangle (550,2.3);
+		
+		\draw[dashed,gray]
+		(500,4.1) -- (500,0.4);
+		
+		\draw[dashed,gray]
+		(550,2.4) -- (550,0.4);
+		
+		\draw[<->]
+		(500,0.55) -- (550,0.55);
+		
+		\node[right,font=\small]
+		at (570,0.55) {$\Delta T_p$};
+		
+		% Eje temporal
+		\draw[->]
+		(-100,0) -- (780,0)
+		node[right] {$t$};
+		
+	\end{tikzpicture}
+	
+	\caption{Distorsión de la duración de un pulso
+		introducida por el demodulador. Se ha compensado
+		el retardo común de la cadena de recepción.}
+	\label{fig:distorsion-temporal-pulso}
+	
+\end{figure}
+
+Como criterio de diseño se adopta una distorsión máxima
+equivalente al $10\,\%$ de la duración nominal del pulso:
+
+\begin{equation}
+	|\Delta T_{p,\mathrm{max}}|
+	=
+	0.1\,T_p.
+\end{equation}
+
+Por lo tanto:
+
+\begin{equation}
+	\boxed{
+		|\Delta T_{p,\mathrm{max}}|
+		=
+		\SI{50}{\nano\second}
+	}
+	\label{eq:distorsion-maxima-pulso}
+\end{equation}
+
+Considerando tanto la tolerancia del transmisor como
+la distorsión adicional introducida por el demodulador,
+se obtiene un intervalo de duración de los pulsos
+digitales individuales comprendido entre:
+
+\begin{equation}
+	\boxed{
+		\SI{400}{\nano\second}
+		\leq T_{p,\mathrm{out}}
+		\leq \SI{600}{\nano\second}
+	}
+\end{equation}
+
+Asimismo, deberán preservarse los intervalos continuos
+de presencia o ausencia de portadora que se producen
+por la concatenación de bits, conforme a lo establecido
+en la Sección~\ref{subsec:continuidad-pulsos}.
+
+\paragraph{REQ-TMP-01. Distorsión de pulsos.}
+El demodulador deberá limitar la modificación de la
+duración de los pulsos individuales a
+$\pm\SI{50}{\nano\second}$ respecto de su duración
+en recepción, preservando además los intervalos
+continuos de actividad y ausencia de portadora.
+
 
 \subsection{Retardo de propagación y jitter}
+\label{subsec:req-retardo-jitter}
+
+Las etapas de amplificación, filtrado, detección y
+acondicionamiento introducen retardos entre la señal
+recibida y la correspondiente salida digital.
+
+Un retardo constante desplaza temporalmente el mensaje
+completo sin modificar la posición relativa de los
+pulsos que lo conforman. Sin embargo, las variaciones
+del retardo entre diferentes pulsos o flancos pueden
+alterar la información codificada mediante PPM.
+
+El retardo correspondiente a una transición se define
+como:
+
+\begin{equation}
+	t_{d,i}
+	=
+	t_{i,\mathrm{out}}-t_{i,\mathrm{in}},
+\end{equation}
+
+donde $t_{i,\mathrm{in}}$ y $t_{i,\mathrm{out}}$
+representan los instantes correspondientes a una misma
+transición en la entrada y en la salida del demodulador.
+
+Considerando un retardo común de referencia $t_{d,0}$,
+el error temporal residual resulta:
+
+\begin{equation}
+	\varepsilon_{t,i}
+	=
+	t_{d,i}-t_{d,0}.
+	\label{eq:error-temporal-residual}
+\end{equation}
+
+Este error comprende tanto las variaciones determinísticas
+del retardo, asociadas a la amplitud y forma de los
+pulsos, como las variaciones aleatorias de los instantes
+de transición, denominadas \emph{jitter}.
+
+\begin{figure}[htbp]
+	\centering
+	
+	\begin{tikzpicture}[
+		x=0.012cm,
+		y=0.9cm,
+		>=latex
+		]
+		
+		% Señal de entrada
+		\node[left,font=\small] at (0,4.5)
+		{Entrada};
+		
+		\draw[thick,blue!70!black]
+		(-100,4) -- (0,4)
+		-- (0,5) -- (500,5)
+		-- (500,4) -- (850,4);
+		
+		% Salida con retardo constante
+		\node[left,align=right,font=\small]
+		at (0,2.9)
+		{Retardo\\constante};
+		
+		\draw[thick,green!50!black]
+		(-100,2.4) -- (200,2.4)
+		-- (200,3.4) -- (700,3.4)
+		-- (700,2.4) -- (850,2.4);
+		
+		% Salida con retardo variable
+		\node[left,align=right,font=\small]
+		at (0,1.3)
+		{Retardo\\variable};
+		
+		\fill[orange!15]
+		(150,0.8) rectangle (250,1.8);
+		
+		\fill[orange!15]
+		(650,0.8) rectangle (750,1.8);
+		
+		\draw[thick,orange!80!black]
+		(-100,0.8) -- (250,0.8)
+		-- (250,1.8) -- (675,1.8)
+		-- (675,0.8) -- (850,0.8);
+		
+		% Referencias temporales
+		\draw[dashed,gray]
+		(0,5.1) -- (0,2);
+		
+		\draw[dashed,gray]
+		(200,4) -- (200,0.5);
+		
+		\draw[dashed,gray]
+		(700,3.5) -- (700,0.5);
+		
+		% Retardo nominal
+		\draw[<->]
+		(0,3.7) -- (200,3.7)
+		node[midway,above,font=\small]
+		{$t_{d,0}$};
+		
+		% Error residual
+		\draw[<->]
+		(200,0.4) -- (250,0.4);
+		
+		\node[right,font=\small]
+		at (270,0.4) {$\varepsilon_t$};
+		
+		% Eje temporal
+		\draw[->]
+		(-100,0) -- (900,0)
+		node[right] {$t$};
+		
+	\end{tikzpicture}
+	
+	\caption{Comparación entre un retardo de propagación
+		constante y las variaciones temporales de los
+		flancos recuperados.}
+	\label{fig:retardo-jitter}
+	
+\end{figure}
+
+Para limitar las modificaciones de la posición relativa
+de los pulsos, se adopta un error temporal residual
+máximo de diseño de:
+
+\begin{equation}
+	\boxed{
+		|\varepsilon_{t,\mathrm{max}}|
+		=
+		\SI{50}{\nano\second}
+	}
+	\label{eq:error-temporal-maximo}
+\end{equation}
+
+El retardo absoluto de la cadena no constituye un
+parámetro crítico para la recuperación de los mensajes,
+siempre que resulte suficientemente uniforme durante
+la transmisión.
+
+\paragraph{REQ-TMP-02. Retardo y estabilidad temporal.}
+Las variaciones del retardo de propagación y el jitter
+introducidos por el demodulador deberán limitarse
+conjuntamente a un error temporal residual de
+$\pm\SI{50}{\nano\second}$ respecto del retardo
+común de referencia, en las condiciones de recepción
+especificadas.
+
+
+\subsection{Resolución temporal}
+\label{subsec:req-resolucion-temporal}
+
+La recuperación de los bits transmitidos mediante
+PPM requiere discriminar la presencia de pulsos
+en intervalos temporales de \SI{500}{\nano\second},
+correspondientes a cada mitad del período de bit.
+
+Si bien el procesamiento de los mensajes queda fuera
+del alcance del presente desarrollo, resulta necesario
+establecer una resolución temporal de referencia para
+la selección del dispositivo digital posterior.
+
+Adoptando un mínimo de diez intervalos de muestreo
+por cada mitad del período de bit:
+
+\begin{equation}
+	T_s
+	=
+	\frac{T_p}{10}
+	=
+	\frac{500}{10}
+	=
+	\SI{50}{\nano\second}.
+\end{equation}
+
+La frecuencia de muestreo correspondiente resulta:
+
+\begin{equation}
+	f_s=\frac{1}{T_s}.
+\end{equation}
+
+Por lo tanto:
+
+\begin{equation}
+	\boxed{
+		f_s=\SI{20}{\mega\hertz}
+	}
+	\label{eq:req-frecuencia-muestreo}
+\end{equation}
+
+\begin{table}[htbp]
+	\centering
+	\caption{Resolución temporal para diferentes
+		frecuencias de muestreo digital.}
+	\label{tab:resolucion-temporal-digital}
+	
+	\begin{tabular}{rrr}
+		\toprule
+		
+		$f_s$ (MHz) &
+		$T_s$ (ns) &
+		Muestras por \SI{500}{\nano\second} \\
+		
+		\midrule
+		
+		2   & 500 & 1  \\
+		4   & 250 & 2  \\
+		10  & 100 & 5  \\
+		20  & 50  & 10 \\
+		40  & 25  & 20 \\
+		50  & 20  & 25 \\
+		100 & 10  & 50 \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+La resolución establecida podrá implementarse mediante
+muestreo digital periódico, mecanismos de captura
+temporal por hardware o lógica digital programable.
+
+En el caso de un microcontrolador, la frecuencia de
+reloj del procesador no garantiza por sí misma la
+capacidad de adquisición requerida, por lo que deberán
+considerarse sus periféricos y mecanismos de captura
+de señales digitales.
+
+\paragraph{REQ-TMP-03. Resolución temporal.}
+El dispositivo de procesamiento digital deberá ser
+capaz de adquirir la señal de salida del demodulador
+con una resolución temporal de \SI{50}{\nano\second}
+o inferior, equivalente a una frecuencia de muestreo
+periódico de al menos \SI{20}{\mega\hertz}.
 
 \section{Requerimientos de interfaz digital}
+\label{sec:requerimientos-interfaz-digital}
+
+La interfaz digital deberá permitir la transferencia
+de los pulsos recuperados hacia el sistema encargado
+de la interpretación de los mensajes ADS--B.
+
+Considerando la alimentación nominal de
+\SI{3.3}{\volt}, se adoptan niveles de referencia
+compatibles con lógica CMOS, cuyos valores se presentan
+en la Tabla~\ref{tab:caracteristicas-interfaz-digital}.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Características eléctricas y temporales
+		de la interfaz digital.}
+	\label{tab:caracteristicas-interfaz-digital}
+	
+	\begin{tabular}{lc}
+		\toprule
+		
+		Parámetro & Especificación \\
+		
+		\midrule
+		
+		Tensión lógica nominal ($V_\mathrm{DD}$) &
+		\SI{3.3}{\volt} \\
+		
+		Nivel alto de salida ($V_\mathrm{OH,min}$) &
+		$V_\mathrm{DD}-\SI{0.2}{\volt}$ \\
+		
+		Nivel bajo de salida ($V_\mathrm{OL,max}$) &
+		\SI{0.2}{\volt} \\
+		
+		Nivel alto de entrada ($V_\mathrm{IH,min}$) &
+		$0.7\,V_\mathrm{DD}$ \\
+		
+		Nivel bajo de entrada ($V_\mathrm{IL,max}$) &
+		$0.3\,V_\mathrm{DD}$ \\
+				
+		Resolución temporal &
+		$\leq$\SI{50}{\nano\second} \\
+		
+		Frecuencia equivalente de muestreo &
+		$\geq$\SI{20}{\mega\hertz} \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Los niveles lógicos adoptados permiten establecer
+los márgenes de ruido de la interfaz:
+
+\begin{align}
+	NM_H
+	&=V_\mathrm{OH,min}-V_\mathrm{IH,min}\\
+	&=3.1-2.31\\
+	&=\SI{0.79}{\volt},
+\end{align}
+
+\begin{align}
+	NM_L
+	&=V_\mathrm{IL,max}-V_\mathrm{OL,max}\\
+	&=0.99-0.2\\
+	&=\SI{0.79}{\volt}.
+\end{align}
+
+Estos resultados corresponden a la tensión nominal
+de alimentación y deberán verificarse dentro de su
+intervalo de tolerancia.
+
+\paragraph{REQ-DIG-01. Niveles lógicos.}
+La salida digital deberá garantizar una tensión de
+nivel alto no inferior a $V_\mathrm{DD}-\SI{0.2}{\volt}$
+y una tensión de nivel bajo no superior a
+\SI{0.2}{\volt}.
+\paragraph{REQ-DIG-03. Resolución de adquisición.}
+El sistema digital deberá disponer de una resolución
+temporal de \SI{50}{\nano\second} o inferior,
+mediante captura de transiciones o muestreo periódico
+a una frecuencia mínima de \SI{20}{\mega\hertz}.
+
+\paragraph{REQ-DIG-04. Continuidad de adquisición.}
+La interfaz y el sistema digital deberán permitir
+la adquisición continua de la señal durante, al menos,
+los \SI{120}{\micro\second} correspondientes a la
+duración nominal de un mensaje ADS--B, sin pérdida
+de muestras o transiciones debida al mecanismo
+de adquisición.
 
 \section{Requerimientos físicos y eléctricos}
+\label{sec:requerimientos-fisicos-electricos}
+
+La implementación del demodulador deberá satisfacer
+las restricciones de integración, alimentación y
+funcionamiento ambiental de la plataforma satelital,
+establecidas en la Sección~\ref{sec:entorno-ambiental}.
+
+Estas condiciones limitan las alternativas constructivas
+y los componentes electrónicos que podrán utilizarse
+durante el desarrollo del sistema.
+
 
 \subsection{Dimensiones e integración}
+\label{subsec:req-dimensiones-integracion}
+
+La configuración 2U del CubeSat establece restricciones
+sobre las dimensiones de la antena de recepción,
+la placa de circuito impreso y sus elementos de
+interconexión.
+
+De acuerdo con las condiciones establecidas en la
+Sección~\ref{subsec:restricciones-fisicas-electricas},
+la superficie máxima disponible para la implementación
+de la antena resulta:
+
+\begin{equation}
+	\boxed{
+		A_\mathrm{max}
+		=
+		\SI{96}{\milli\metre}
+		\times
+		\SI{96}{\milli\metre}
+	}
+\end{equation}
+
+Esta restricción resulta particularmente relevante
+debido a que las dimensiones de la antena condicionan
+sus características de adaptación, ganancia y patrón
+de radiación.
+
+\paragraph{REQ-MEC-01. Dimensiones de la antena.}
+La antena receptora deberá integrarse dentro de una
+superficie máxima de $96\times96$ mm, compatible
+con la cara asignada de la plataforma satelital.
+
+\paragraph{REQ-MEC-02. Integración mecánica.}
+La implementación del demodulador deberá permitir
+su montaje y fijación dentro del volumen asignado,
+garantizando la continuidad de sus interconexiones
+eléctricas y de radiofrecuencia.
+
 
 \subsection{Alimentación y consumo}
+\label{subsec:req-alimentacion-consumo}
+
+La alimentación del demodulador se realizará a partir
+de la interfaz eléctrica de la plataforma, cuya tensión
+nominal y tolerancia fueron establecidas en la
+Sección~\ref{subsec:restricciones-fisicas-electricas}.
+
+Las condiciones de alimentación adoptadas se resumen
+en la Tabla~\ref{tab:req-alimentacion}.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Requerimientos de alimentación y consumo.}
+	\label{tab:req-alimentacion}
+	
+	\begin{tabular}{lc}
+		\toprule
+		
+		Parámetro & Valor \\
+		
+		\midrule
+		
+		Tensión nominal &
+		\SI{3.3}{\volt} \\
+		
+		Tolerancia de alimentación &
+		$\pm5\,\%$ \\
+		
+		Tensión mínima &
+		\SI{3.135}{\volt} \\
+		
+		Tensión máxima &
+		\SI{3.465}{\volt} \\
+		
+		Potencia máxima asignada &
+		\SI{1}{\watt} \\
+		
+		Corriente máxima a tensión nominal &
+		\SI{303}{\milli\ampere} \\
+		
+		Corriente máxima a tensión mínima &
+		\SI{319}{\milli\ampere} \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+La potencia asignada contempla el consumo conjunto
+de las etapas de radiofrecuencia, detección,
+acondicionamiento y conversión digital, incluyendo
+las pérdidas de los circuitos auxiliares de alimentación.
+
+\paragraph{REQ-ELE-01. Alimentación.}
+El demodulador deberá mantener su funcionamiento
+dentro del intervalo de alimentación comprendido
+entre \SI{3.135}{\volt} y \SI{3.465}{\volt}.
+
+\paragraph{REQ-ELE-02. Consumo.}
+La potencia eléctrica consumida por el demodulador
+no deberá superar \SI{1}{\watt} durante su
+funcionamiento.
+
+\paragraph{REQ-ELE-03. Calidad de alimentación.}
+Los circuitos de alimentación y desacoplamiento
+deberán limitar la influencia del ruido y de las
+perturbaciones eléctricas sobre las etapas de
+radiofrecuencia y detección, evitando comprometer
+los requerimientos de sensibilidad y respuesta
+temporal establecidos.
+
 
 \subsection{Condiciones ambientales}
+\label{subsec:req-condiciones-ambientales}
+
+Los componentes electrónicos, materiales y elementos
+de interconexión deberán seleccionarse considerando
+las condiciones ambientales descritas en la
+Sección~\ref{sec:entorno-ambiental}.
+
+Los principales parámetros ambientales adoptados
+para el desarrollo se resumen en la
+Tabla~\ref{tab:req-condiciones-ambientales}.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Condiciones ambientales de diseño.}
+	\label{tab:req-condiciones-ambientales}
+	
+	\begin{tabular}{lc}
+		\toprule
+		
+		Parámetro & Condición \\
+		
+		\midrule
+		
+		Temperatura de operación &
+		\SIrange{-20}{60}{\celsius} \\
+		
+		Temperatura de supervivencia &
+		\SIrange{-40}{85}{\celsius} \\
+		
+		Entorno de operación &
+		Vacío orbital \\
+		
+		Vida operacional de diseño &
+		12 meses \\
+		
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\paragraph{REQ-AMB-01. Temperatura de operación.}
+El demodulador deberá satisfacer sus requerimientos
+funcionales, radioeléctricos y temporales dentro
+del intervalo de temperaturas comprendido entre
+\SI{-20}{\celsius} y \SI{60}{\celsius}.
+
+\paragraph{REQ-AMB-02. Supervivencia térmica.}
+El sistema deberá conservar su integridad y recuperar
+su funcionamiento luego de haber sido expuesto,
+en estado desenergizado, a temperaturas comprendidas
+entre \SI{-40}{\celsius} y \SI{85}{\celsius}.
+
+\paragraph{REQ-AMB-03. Operación en vacío.}
+Los materiales y componentes utilizados deberán
+ser compatibles con el entorno de vacío orbital,
+considerando mecanismos de disipación térmica que
+no dependan de la transferencia de calor por
+convección.
+
+\paragraph{REQ-AMB-04. Radiación y vida operacional.}
+La selección de componentes deberá considerar los
+efectos de la radiación espacial durante una vida
+operacional de diseño de doce meses, conforme a las
+condiciones descritas en la
+Sección~\ref{subsec:vacio-radiacion}.
+
+La determinación de los niveles específicos de
+calificación frente a radiación, vibraciones y
+choques mecánicos dependerá de las condiciones
+definitivas de integración, lanzamiento y operación
+de la plataforma satelital.
 
 \section{Consolidación de requerimientos}
+\label{sec:consolidacion-requerimientos}
+
+La Tabla~\ref{tab:consolidacion-requerimientos} reúne
+los requerimientos establecidos para el demodulador.
+Estos constituyen las especificaciones de partida para
+la selección de la arquitectura y el dimensionamiento
+de sus etapas.
+
+\begin{longtable}{
+		p{0.18\linewidth}
+		p{0.28\linewidth}
+		p{0.44\linewidth}
+	}
+	
+	\caption{Consolidación de requerimientos del demodulador ADS--B.}
+	\label{tab:consolidacion-requerimientos}\\
+	
+	\toprule
+	\textbf{ID} &
+	\textbf{Parámetro} &
+	\textbf{Especificación} \\
+	\midrule
+	\endfirsthead
+	
+	\toprule
+	\textbf{ID} &
+	\textbf{Parámetro} &
+	\textbf{Especificación} \\
+	\midrule
+	\endhead
+	
+	\bottomrule
+	\endfoot
+	
+	% Requerimientos funcionales
+	
+	\multicolumn{3}{l}{\textbf{Funcionales}} \\
+	\midrule
+	
+	REQ-FUN-01 &
+	Recepción &
+	Captación de señales ADS--B. \\
+	
+	REQ-FUN-02 &
+	Acondicionamiento &
+	Adecuación de la señal para su detección. \\
+	
+	REQ-FUN-03 &
+	Selectividad &
+	Atenuación de emisiones fuera de banda. \\
+	
+	REQ-FUN-04 &
+	Demodulación &
+	Recuperación de la información PPM. \\
+	
+	REQ-FUN-05 &
+	Conversión digital &
+	Preservación de los pulsos recibidos. \\
+	
+	REQ-FUN-06 &
+	Interfaz de salida &
+	Transferencia al sistema digital. \\
+	
+	\midrule
+	
+	% Requerimientos radioeléctricos
+	
+	\multicolumn{3}{l}{\textbf{Radioeléctricos}} \\
+	\midrule
+	
+	REQ-RF-01 &
+	Frecuencia de operación &
+	$\SI{1090}{\mega\hertz}\pm\SI{1.03}{\mega\hertz}$. \\
+	
+	REQ-RF-02 &
+	Ancho de banda nominal &
+	\SI{6}{\mega\hertz} (preliminar). \\
+	
+	REQ-RF-03 &
+	Sensibilidad objetivo &
+	$\leq\SI{-102.70}{\dBm}$. \\
+	
+	REQ-RF-04 &
+	Margen de enlace &
+	$\geq\SI{3}{\dB}$ para el caso principal. \\
+	
+	REQ-RF-05 &
+	Presupuesto de ruido &
+	$NF+\mathrm{SNR}_\mathrm{min}
+	\leq\SI{3.52}{\dB}$,
+	para $B_n=\SI{6}{\mega\hertz}$ y
+	$T=\SI{290}{\kelvin}$. \\
+	
+	REQ-RF-06 &
+	Rango de entrada &
+	$-102.70$ a $-93.68$ dBm. \\
+	
+	REQ-RF-07 &
+	Selectividad RF &
+	Rechazo de interferentes fuera de banda. \\
+	
+	REQ-RF-08 &
+	Tolerancia a interferencias &
+	Recepción sin bloqueo o desensibilización
+	que impidan la detección. \\
+
+	REQ-RF-09 &
+	Polarización &
+	Circular. \\
+
+	REQ-RF-10 &
+	Relación axial &
+	$\leq\SI{3}{\dB}$ dentro de la cobertura. \\
+
+	REQ-RF-11 &
+	Patrón de radiación &
+	Orientado hacia nadir. \\
+
+	REQ-RF-12 &
+	Impedancia de referencia &
+	\SI{50}{\ohm}. \\
+
+	REQ-RF-13 &
+	Adaptación de impedancias &
+	$S_{11}\leq\SI{-10}{\dB}$
+	entre 1087 y 1093 MHz. \\
+
+	REQ-RF-14 &
+	Radio de cobertura &
+	$\geq\SI{500}{\kilo\metre}$. \\
+
+	REQ-RF-15 &
+	Cobertura angular útil &
+	$\pm\SI{42.3}{\degree}$ respecto de nadir. \\
+
+	REQ-RF-16 &
+	Ganancia de recepción &
+	$\geq\SI{3}{\dBi}$ dentro de la cobertura
+	(objetivo preliminar). \\
+
+	REQ-RF-17 &
+	Capacidad de recepción &
+	220 aeronaves simultáneas como escenario de diseño. \\
+	
+	\midrule
+	
+	% Requerimientos temporales
+	
+	\multicolumn{3}{l}{\textbf{Temporales}} \\
+	\midrule
+	
+	REQ-TMP-01 &
+	Distorsión de duración &
+	$\pm\SI{50}{\nano\second}$. \\
+	
+	REQ-TMP-02 &
+	Error temporal residual &
+	$\pm\SI{50}{\nano\second}$. \\
+	
+	REQ-TMP-03 &
+	Resolución temporal &
+	$\leq\SI{50}{\nano\second}$. \\
+	
+	\midrule
+	
+	% Requerimientos de interfaz digital
+	
+	\multicolumn{3}{l}{\textbf{Interfaz digital}} \\
+	\midrule
+	
+	REQ-DIG-01 &
+	Niveles lógicos &
+	CMOS de \SI{3.3}{\volt}.
+	\newline
+	$V_\mathrm{OH}\geq V_\mathrm{DD}-\SI{0.2}{\volt}$.
+	\newline
+	$V_\mathrm{OL}\leq\SI{0.2}{\volt}$. \\
+	
+	REQ-DIG-03 &
+	Adquisición digital &
+	$f_s\geq\SI{20}{\mega\hertz}$ o captura
+	temporal equivalente. \\
+	
+	REQ-DIG-04 &
+	Adquisición continua &
+	$\geq\SI{120}{\micro\second}$
+	sin pérdida de información por adquisición. \\
+	
+	\midrule
+	
+	% Requerimientos mecánicos
+	
+	\multicolumn{3}{l}{\textbf{Mecánicos}} \\
+	\midrule
+	
+	REQ-MEC-01 &
+	Superficie de antena &
+	Máximo $96\times96$ mm. \\
+	
+	REQ-MEC-02 &
+	Integración mecánica &
+	Compatible con CubeSat 2U. \\
+	
+	\midrule
+	
+	% Requerimientos eléctricos
+	
+	\multicolumn{3}{l}{\textbf{Eléctricos}} \\
+	\midrule
+	
+	REQ-ELE-01 &
+	Alimentación &
+	\SI{3.3}{\volt} $\pm5\,\%$. \\
+	
+	REQ-ELE-02 &
+	Consumo máximo &
+	\SI{1}{\watt}, excluyendo el procesamiento digital. \\
+	
+	REQ-ELE-03 &
+	Calidad de alimentación &
+	Sin degradación del desempeño especificado. \\
+	
+	\midrule
+	
+	% Requerimientos ambientales
+	
+	\multicolumn{3}{l}{\textbf{Ambientales}} \\
+	\midrule
+	
+	REQ-AMB-01 &
+	Temperatura de operación &
+	\SIrange{-20}{60}{\celsius}. \\
+	
+	REQ-AMB-02 &
+	Temperatura de supervivencia &
+	\SIrange{-40}{85}{\celsius}. \\
+	
+	REQ-AMB-03 &
+	Entorno de operación &
+	Compatibilidad con vacío orbital. \\
+	
+	REQ-AMB-04 &
+	Vida operacional y radiación &
+	12 meses bajo las condiciones orbitales previstas. \\
+	
+\end{longtable}
