@@ -1,0 +1,76 @@
+{
+  "IL_1090_dB": 1.5565572002078403,
+  "ILmax_PB1_dB": 1.7122369440312197,
+  "ILmax_PB2_dB": 1.9393537461619637,
+  "ripple_PB1_dB": 0.16141658900739708,
+  "RLmin_PB1_dB": 16.793622396228393,
+  "RLmin_PB2_dB": 14.65285057161497,
+  "GD_ripple_PB1_ns": 6.4198193171807105,
+  "rej_1030_dB": 45.97714713607827,
+  "mascara": [
+    {
+      "lo_MHz": 10,
+      "hi_MHz": 1020,
+      "limit_dB": 40,
+      "min_dB": 44.30149741768918,
+      "freq_min_MHz": 977.1,
+      "pass_model": true
+    },
+    {
+      "lo_MHz": 1020,
+      "hi_MHz": 1040,
+      "limit_dB": 45,
+      "min_dB": 45.10556147629897,
+      "freq_min_MHz": 1020.0,
+      "pass_model": true
+    },
+    {
+      "lo_MHz": 1040,
+      "hi_MHz": 1060,
+      "limit_dB": 40,
+      "min_dB": 47.86176560178204,
+      "freq_min_MHz": 1040.0,
+      "pass_model": true
+    },
+    {
+      "lo_MHz": 1060,
+      "hi_MHz": 1065,
+      "limit_dB": 30,
+      "min_dB": 50.2180634102031,
+      "freq_min_MHz": 1065.0,
+      "pass_model": true
+    },
+    {
+      "lo_MHz": 1115,
+      "hi_MHz": 1120,
+      "limit_dB": 30,
+      "min_dB": 60.64583381313636,
+      "freq_min_MHz": 1115.0,
+      "pass_model": true
+    },
+    {
+      "lo_MHz": 1120,
+      "hi_MHz": 1700,
+      "limit_dB": 40,
+      "min_dB": 42.38400055443317,
+      "freq_min_MHz": 1700.0,
+      "pass_model": true
+    },
+    {
+      "lo_MHz": 1700,
+      "hi_MHz": 2000,
+      "limit_dB": 37,
+      "min_dB": 41.730072663811384,
+      "freq_min_MHz": 2000.0,
+      "pass_model": true
+    },
+    {
+      "lo_MHz": 2000,
+      "hi_MHz": 3000,
+      "limit_dB": 32,
+      "min_dB": 41.22857778036607,
+      "freq_min_MHz": 2768.5,
+      "pass_model": true
+    }
+  ]
+}

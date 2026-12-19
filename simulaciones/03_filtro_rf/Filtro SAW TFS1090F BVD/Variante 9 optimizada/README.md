@@ -1,0 +1,3 @@
+# TFS1090F: variante BVD optimizada
+
+Variante independiente de nueve resonadores simetricos, sin inductores externos. Los parametros se obtuvieron mediante optimizacion numerica descrita en ../sintetizar.py; se limita la separacion fs-fp a 30 MHz. Q acustico comun estimado aproximadamente 767, no medido. No es la estructura interna de Microchip. El fabricante especifica PB1 de 10 MHz y PB2 de 14 MHz, no un ancho -3 dB nominal. Ver resultados JSON y graficos. Fuente: Microchip TFS1090F v1.1 pp.1-2, https://ww1.microchip.com/downloads/aemdocuments/documents/RFSP/ProductDocuments/DataSheets/TFS1090F.pdf. En LTspice graficar dB(V(out)) y dB(V(in)-1). El modelo no incluye parasitos ni tolerancias de fabricacion.

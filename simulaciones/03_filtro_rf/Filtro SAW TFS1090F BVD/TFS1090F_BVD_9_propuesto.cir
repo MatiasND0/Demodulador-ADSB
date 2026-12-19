@@ -1,0 +1,45 @@
+* TFS1090F aproximacion BVD: 9 resonadores propuestos; 2 inductores de adaptacion shunt
+Vg gen 0 AC 2
+Rg gen in 50
+Lmatch1 in 0 4e-08 Rser=5.478937587861
+R1 in x1 1.864
+L1 x1 y1 3.5432e-07 Rser=0
+Ca1 y1 n1 6.0363e-14
+C01 in n1 1.1018e-12
+R2 n1 x2 0.16
+L2 x2 y2 3.13e-08 Rser=0
+Ca2 y2 0 7.23503e-13
+C02 n1 0 1.26293e-11
+R3 n1 x3 0.172
+L3 x3 y3 3.307e-08 Rser=0
+Ca3 y3 n3 6.62848e-13
+C03 n1 n3 1.32817e-11
+R4 n3 x4 101.827
+L4 x4 y4 2.02117e-05 Rser=0
+Ca4 y4 0 1.153e-15
+C04 n3 0 1.5e-13
+R5 n3 x5 2.123
+L5 x5 y5 4.0224e-07 Rser=0
+Ca5 y5 n5 5.28e-14
+C05 n3 n5 1.1615e-12
+R6 n5 x6 101.827
+L6 x6 y6 2.02117e-05 Rser=0
+Ca6 y6 0 1.153e-15
+C06 n5 0 1.5e-13
+R7 n5 x7 0.172
+L7 x7 y7 3.307e-08 Rser=0
+Ca7 y7 n7 6.62848e-13
+C07 n5 n7 1.32817e-11
+R8 n7 x8 0.16
+L8 x8 y8 3.13e-08 Rser=0
+Ca8 y8 0 7.23503e-13
+C08 n7 0 1.26293e-11
+R9 n7 x9 1.864
+L9 x9 y9 3.5432e-07 Rser=0
+Ca9 y9 out 6.0363e-14
+C09 n7 out 1.1018e-12
+Lmatch2 out 0 4e-08 Rser=5.478937587861
+RL out 0 50
+.ac lin 16001 1010Meg 1170Meg
+.options plotwinsize=0 numdgt=15
+.end
