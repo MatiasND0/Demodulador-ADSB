@@ -181,3 +181,7 @@ En el segundo ensayo, con integrados, se emplean dos equivalentes BVD de cinco r
 - [Frontend con integrados](04_detector/Frontend%20M1090%20integrados/README.md).
 
 Por solicitud de incluir los archivos completos, se versionan ademas las netlists, registros y senales de ambos frontends y el directorio generados del detector, incluyendo PWL y MAT. Los RAW se retiran por solicitud expresa; las PWL/MAT se versionan directamente en Git. Se trata de una captura de los archivos existentes, no de una nueva validacion del circuito.
+
+### 18/12/2026 - Correccion del amortiguamiento numerico BVD
+
+Se detecta una diferencia entre AC y transitorio del primer filtro de cinco resonadores de la cadena experimental: perdida RMS de 16.85 dB en la PWL, aun con portadora correcta de 1090 MHz. Ensayos aislados demuestran que el amortiguamiento automatico de LTspice en inductores sin Rpar modifica la respuesta transitoria. Se explicita Rpar=1T en los 10 inductores dibujados y los 9 del bloque SAW_BVD del frontend analogico, manteniendo Ra y Rser=0. Verificacion de la cadena en 0.35-0.46 us: -4.394 dB a 10 ps, -3.695 dB a 1 ps, frente a -3.604 dB en AC entre los mismos nodos (S21 adaptado -2.597 dB). No es validacion de sensibilidad; corresponde a la eliminacion de perdidas numericas adicionales. Los otros esquemas no fueron modificados.

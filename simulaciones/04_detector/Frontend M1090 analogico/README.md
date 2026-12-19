@@ -32,3 +32,7 @@ Abrir Abrir_LTspice.cmd en esta carpeta para iniciar el esquema con directorio d
 ## Archivos completos de ensayo
 
 El snapshot incluye PWL, netlists y registros locales. Los RAW se eliminaron por ser resultados regenerables. Las senales PWL y MAT se versionan directamente en Git. Los registros pertenecen a ensayos en diferentes estados y no acreditan cumplimiento de requisitos.
+
+## Correccion de amortiguamiento numerico (18/12/2026)
+
+Los diez inductores del ASC y los nueve de SAW_BVD en frontend_m1090.lib especifican Rser=0 Rpar=1T para evitar la resistencia de amortiguamiento automatica de LTspice; la resistencia acustica Ra del equivalente BVD ya representa las perdidas. Para el primer SAW, a 1090 MHz S21 es -2.597 dB con puertos de 50 ohm, mientras que la relacion de tension entre sus nodos de entrada y salida en AC es -3.604 dB. Antes de corregir, la PWL ideal a 1090 MHz daba -16.85 dB RMS entre esos nodos. En copia de la cadena corregida, ventana 0.35-0.46 us de la primera trama, se obtiene -4.394 dB a paso maximo 10 ps y -3.695 dB a 1 ps. Se recomienda usar paso fino al validar amplitudes; no constituyen mediciones fisicas ni validacion de sensibilidad. Fuente del ajuste: https://wiki.analog.com/_media/disablefetchtracking/ltspice_examples.pdf#page=72 . Los resultados historicos anteriores a esta correccion no son comparables directamente.
