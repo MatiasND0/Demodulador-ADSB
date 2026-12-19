@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.12.2)  17 DEC 2026 23:48
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.12.2)  19 DEC 2026 10:05
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1576,185 +1576,16 @@ Package microtype Info: Loading generic protrusion settings for font family
 
 [23]
 
+LaTeX Warning: Citation 'beam_payload' on page 24 undefined on input line 247.
+
+
+
 [24]
+
+LaTeX Warning: Citation 'beam_payload' on page 25 undefined on input line 351.
+
+
 
 [25]
 
-[26]
-Package pgfplots info on input line 637: Using 'lua backend=false' for axis: xm
-ode=log unsupported (yet).
-Package pgfplots info on input line 637: Using 'lua backend=false' for axis: ym
-ode=log unsupported (yet).
-
-
-[27]
-
-[28]
-
-[29]
-
-[30]
-
-[31]
-
-[32]
-
-[33]
-
-[34]
-
-[35]
-
-[36]
-
-[37]) (./sections/05-especificaciones-requisitos.tex
-
-[38]
-
-[39]
-\bbl@ensure@spanish {Cap\'\i tulo} 5.
-
-
-[40
-
-]
-
-[41]
-
-[42]
-
-[43]
-
-[44]
-
-[45]
-
-[46]
-
-[47]
-Package pgfplots info on input line 1105: Using 'lua backend=false' for axis: x
- coord trafo unsupported.
-
-Overfull \hbox (3.62567pt too wide) in paragraph at lines 1122--1123
- [][] 
- []
-
-
-
-[48]
-
-[49]
-
-[50]
-
-[51]
-
-[52]
-
-[53]
-
-[54]
-Underfull \hbox (badness 10000) in paragraph at lines 2155--2155
-[]|\T1/lmr/m/n/10.95 (+20) Temperatura de su-per-
- []
-
-
-Underfull \hbox (badness 4819) in paragraph at lines 2163--2163
-[]|\T1/lmr/m/n/10.95 (+20) Vida op-era-cional y ra-
- []
-
-
-
-[55] [56]) (./sections/06-arquitectura-demodulador.tex
-
-[57]
-\bbl@ensure@spanish {Cap\'\i tulo} 6.
-) (./sections/07-diseno-antena.tex
-
-[58
-
-]
-\bbl@ensure@spanish {Cap\'\i tulo} 7.
-) (./sections/08-diseno-cadena-rf.tex
-
-[59
-
-]
-\bbl@ensure@spanish {Cap\'\i tulo} 8.
-) (./sections/09-deteccion-acondicionamiento.tex
-
-[60
-
-]
-\bbl@ensure@spanish {Cap\'\i tulo} 9.
-) (./sections/10-interfaz-digital.tex
-
-[61
-
-]
-\bbl@ensure@spanish {Cap\'\i tulo} 10.
-) (./sections/11-implementacion.tex
-
-[62
-
-]
-\bbl@ensure@spanish {Cap\'\i tulo} 11.
-) (./sections/12-simulacion-verificacion.tex
-
-[63
-
-]
-\bbl@ensure@spanish {Cap\'\i tulo} 12.
-) (./sections/13-conclusiones.tex
-
-[64
-
-]
-\bbl@ensure@spanish {Cap\'\i tulo} 13.
-)
-
-[65
-
-]
-
-[66
-
-] (./main.aux)
- ***********
-LaTeX2e <2024-11-01> patch level 2
-L3 programming layer <2025-01-18>
- ***********
-Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: FC9FDE8F060A8A0067476F8E560FBE00;23246.
-Package logreq Info: Writing requests to 'main.run.xml'.
-\openout1 = `main.run.xml'.
-
- ) 
-Here is how much of TeX's memory you used:
- 52482 strings out of 475178
- 1194177 string characters out of 5766539
- 2104073 words of memory out of 5000000
- 74048 multiletter control sequences out of 15000+600000
- 649911 words of font info for 217 fonts, out of 8000000 for 9000
- 14 hyphenation exceptions out of 8191
- 89i,19n,91p,1197b,2807s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/ty
-pe1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></u
-sr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/p
-ublic/lm/lmmi6.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi7.pfb></usr/shar
-e/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm
-/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/
-fonts/type1/public/lm/lmr17.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6.pf
-b></usr/share/texmf/fonts/type1/public/lm/lmr7.pfb></usr/share/texmf/fonts/type
-1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/s
-hare/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/publi
-c/lm/lmsy6.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy7.pfb></usr/share/te
-xmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmt
-t10.pfb>
-Output written on main.pdf (68 pages, 570846 bytes).
-PDF statistics:
- 1480 PDF objects out of 1728 (max. 8388607)
- 1355 compressed objects within 14 object streams
- 429 named destinations out of 1000 (max. 500000)
- 56741 words of extra memory for PDF output out of 61914 (max. 10000000)
-
+LaTeX Warning: Citation
