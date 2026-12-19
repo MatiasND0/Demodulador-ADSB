@@ -1,0 +1,7 @@
+* Functional open-drain MCP6566 approximation, not vendor SPICE.
+* Pin order: 1 OUT, 2 VSS, 3 IN+, 4 IN-, 5 VDD. Nominal delay; no noise or hysteresis.
+.subckt MCP6566_TC OUT VSS PLUS MINUS VDD params: TD=45n VOS=0
+Iq VDD VSS 100u
+Bctl C VSS V=0.5*(1+tanh((VOS-absdelay(V(PLUS,MINUS),TD))/0.00005))
+Bod OUT VSS I=V(OUT,VSS)*(1e-9+0.02*V(C,VSS))
+.ends MCP6566_TC

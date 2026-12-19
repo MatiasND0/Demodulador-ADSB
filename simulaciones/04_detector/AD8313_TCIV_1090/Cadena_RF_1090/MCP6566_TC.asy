@@ -1,0 +1,31 @@
+Version 4
+SymbolType CELL
+LINE Normal -80 -64 -80 64
+LINE Normal -80 -64 80 0
+LINE Normal -80 64 80 0
+TEXT -66 -32 Left 2 +
+TEXT -66 32 Left 2 -
+WINDOW 0 0 -88 Center 2
+WINDOW 3 0 0 Center 2
+SYMATTR Prefix X
+SYMATTR Value MCP6566_TC
+LINE Normal 112 0 80 0
+PIN 112 0 RIGHT 8
+PINATTR PinName 1_OUT
+PINATTR SpiceOrder 1
+LINE Normal 0 96 0 32
+PIN 0 96 BOTTOM 8
+PINATTR PinName 2_VSS
+PINATTR SpiceOrder 2
+LINE Normal -112 -32 -80 -32
+PIN -112 -32 LEFT 8
+PINATTR PinName 3_IN+
+PINATTR SpiceOrder 3
+LINE Normal -112 32 -80 32
+PIN -112 32 LEFT 8
+PINATTR PinName 4_IN-
+PINATTR SpiceOrder 4
+LINE Normal 0 -96 0 -32
+PIN 0 -96 TOP 8
+PINATTR PinName 5_VDD
+PINATTR SpiceOrder 5
