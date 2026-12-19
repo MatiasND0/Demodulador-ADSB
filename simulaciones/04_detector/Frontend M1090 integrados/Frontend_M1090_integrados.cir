@@ -1,0 +1,21 @@
+* Frontend M1090 with IC equivalents
+.include "frontend_integrados.lib"
+.param PIN_DBM=-45 VTH=0.45
+VDD vdd 0 3.3
+VLNA vdd_lna 0 3
+Vref threshold 0 {VTH}
+Xsrc rf_in RF_SOURCE
+X1 rf_in saw1 SAW_BVD5
+Xlna saw1 lna_out vdd_lna vdd_lna 0 BLB01_S2P
+X2 lna_out rf_det SAW_BVD5
+CINHI rf_det inhi 100p
+CINLO 0 inlo 100p
+RTERM inhi inlo 53.6
+Xdet vdd inhi inlo vdd 0 0 envelope envelope AD8313_EQ
+Xcmp pulses 0 envelope threshold vdd MCP6566_EQ
+Rpull vdd pulses 1k
+Cout pulses 0 10p
+.tran 0 12u 0 10p
+.options plotwinsize=0 numdgt=15 trtol=1
+.save V(rf_in) V(saw1) V(lna_out) V(rf_det) V(inhi) V(inlo) V(envelope) V(pulses)
+.end

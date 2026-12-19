@@ -1,0 +1,11 @@
+Version 4
+SymbolType CELL
+RECTANGLE Normal -80 -64 80 64
+WINDOW 0 0 -88 Center 2
+WINDOW 3 0 0 Center 2
+SYMATTR Prefix X
+SYMATTR Value RF_SOURCE
+LINE Normal 112 0 80 0
+PIN 112 0 RIGHT 8
+PINATTR PinName OUT
+PINATTR SpiceOrder 1

@@ -1,0 +1,12 @@
+* verification at 1090 MHz, matched terminations
+.include frontend_integrados.lib
+VDD vdd 0 3
+V1 gen1 0 AC 2
+V2 gen2 0 AC 0
+R1 gen1 in 50
+R2 gen2 out 50
+XU in out vdd vdd 0 BLB01_S2P
+.ac lin 101 1080Meg 1100Meg
+.options plotwinsize=0 numdgt=15
+.save V(in) V(out)
+.end

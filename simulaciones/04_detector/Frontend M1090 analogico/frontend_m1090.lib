@@ -1,0 +1,76 @@
+* Standalone behavioral RF chain for civil ADS-B reception, TC4.
+* SAW proxy: TFS1090F BVD 14 MHz candidate, not the identified internal filter.
+.subckt SAW_BVD in out
+R1 in x1 4.397431417527
+L1 x1 y1 5.363096236284e-07 Rser=0
+Ca1 y1 n1 3.972770398205e-14
+C01 in n1 7.177953820557e-13
+R2 n1 x2 0.5912441252105
+L2 x2 y2 7.382458654415e-08 Rser=0
+Ca2 y2 0 3.025125332266e-13
+C02 n1 0 6.904806104318e-12
+R3 n1 x3 0.5772504540039
+L3 x3 y3 7.10630000253e-08 Rser=0
+Ca3 y3 n3 3.054857788618e-13
+C03 n1 n3 5.424420279968e-12
+R4 n3 x4 1.506640135795
+L4 x4 y4 1.896325316712e-07 Rser=0
+Ca4 y4 0 1.196657326128e-13
+C04 n3 0 2.262101907485e-12
+R5 n3 x5 0.2889084714851
+L5 x5 y5 3.564823031011e-08 Rser=0
+Ca5 y5 n5 6.117774258425e-13
+C05 n3 n5 1.083786275863e-11
+R6 n5 x6 1.506640135795
+L6 x6 y6 1.896325316712e-07 Rser=0
+Ca6 y6 0 1.196657326128e-13
+C06 n5 0 2.262101907485e-12
+R7 n5 x7 0.5772504540039
+L7 x7 y7 7.10630000253e-08 Rser=0
+Ca7 y7 n7 3.054857788618e-13
+C07 n5 n7 5.424420279968e-12
+R8 n7 x8 0.5912441252105
+L8 x8 y8 7.382458654415e-08 Rser=0
+Ca8 y8 0 3.025125332266e-13
+C08 n7 0 6.904806104318e-12
+R9 n7 x9 4.397431417527
+L9 x9 y9 5.363096236284e-07 Rser=0
+Ca9 y9 out 3.972770398205e-14
+C09 n7 out 7.177953820557e-13
+.ends SAW_BVD
+
+* Ideal unilateral 50-ohm gain block. Matched voltage-wave gain 18.4 dB.
+.subckt LNA_EQ in out
+Rin in 0 50
+Eg internal 0 in 0 {2*10**(GAIN_DB/20)}
+Rout internal out 50
+.ends LNA_EQ
+
+* AD8313 equivalent: matched input, square-law envelope, log conversion.
+* 900 MHz typical slope 18 mV/dB and intercept -93 dBm; initial approximation.
+* Two buffered output poles near 18.65 MHz, giving combined ~12 MHz.
+.subckt LOG_EQ in out
+Rterm in 0 50
+Bsq power0 0 V=V(in)*V(in)/50
+Ravg power0 power 1000
+Cavg power 0 3.1831p
+Blog log0 0 V=limit(0.018*(10*log10(max(V(power),1e-15)/1m)+93),0.05,3.2)
+Rlp1 log0 log1 1000
+Clp1 log1 0 8.534p
+Ebuf log2 0 log1 0 1
+Rlp2 log2 out 1000
+Clp2 out 0 8.534p
+.ends LOG_EQ
+
+* Smoothed ideal comparator, adjustable threshold, 3.3 V logic domain.
+.subckt COMP_EQ in out
+Bcomp out 0 V=1.65*(1+tanh((V(in)-VTH)/0.005))
+.ends COMP_EQ
+
+* Source: first 12 us of normalized Simulink PWL, open-circuit voltage scaled
+* so power delivered to matched 50 ohm corresponds to PIN_DBM for unit sinusoid.
+.subckt RF_SOURCE out
+Vwave raw 0 PWL file="entrada_12us.pwl"
+Bsrc gen 0 V=V(raw)*2*sqrt(2*50*1m*10**(PIN_DBM/10))
+Rg gen out 50
+.ends RF_SOURCE

@@ -169,3 +169,13 @@ Se reproduce una propuesta simetrica de nueve resonadores (cinco serie, cuatro e
 Se incorpora una variante de nueve resonadores sin inductores de adaptacion externos, con objetivo adicional de 14 MHz a -3 dB absoluto. Resultados nominales: 14.206 MHz absolutos (1082.902 a 1097.109 MHz), 17.824 MHz relativos al maximo; IL1090=1.632 dB; ILmax PB1/PB2=2.043/2.925 dB; ondulacion PB1=0.415 dB; RLmin PB1/PB2=17.434/10.076 dB; variacion de retardo PB1=11.313 ns; rechazo a 1030 MHz=46.772 dB. Mascara completa verificada por barrido numerico muestreado. LTspice confirma el esquema grafico frente al calculo en 16 001 puntos, con discrepancia S21 inferior a 0.000001 dB. El ancho absoluto adicional no equivale a la definicion de PB1/PB2 de fabricante.
 
 Se conservan esquemas, netlists, parametros, scripts, figuras y resultados resumidos; datos regenerables excluidos. El modelo no identifica la arquitectura interna del TFS1090F, ni acredita fabricabilidad, tolerancias o calificacion ambiental. Referencias: [Microchip, TFS1090F v1.1, pp. 1-2](https://ww1.microchip.com/downloads/aemdocuments/documents/RFSP/ProductDocuments/DataSheets/TFS1090F.pdf) y [Gimenez Bonastre (2016), caps. 2 y 4](../bibliografia/saw/Gimenez_Bonastre_2016_Sintesis_Filtros_Acusticos.pdf). Ver [variantes BVD TFS1090F](03_filtro_rf/Filtro%20SAW%20TFS1090F%20BVD/README.md).
+
+
+### 18/12/2026 - Ensayos del frontend analogico M1090
+
+Se estudia la arquitectura de recepcion directa SAW-LNA-SAW-detector logaritmico-comparador. Se conserva un ensayo de bloques funcionales (netlist original) y una variante experimental grafica editada posteriormente con componentes BVD explicitos, bloques LNA adicionales y una fuente PWL seleccionable. Las rutas se corrigen para localizar las senales generadas por Simulink y se escala la fuente ideal a -100 dBm disponibles en 50 ohm. El esquema grafico actual es un ensayo diferente del original; no se trasladan a el los resultados de la primera simulacion ni se acredita sensibilidad o decodificacion.
+
+En el segundo ensayo, con integrados, se emplean dos equivalentes BVD de cinco resonadores, BLB01 mediante aproximacion bilateral de sus parametros S a 1090 MHz, AD8313 y MCP6566 mediante modelos comportamentales propios. No son macromodelos oficiales completos ni una identificacion del circuito interno del M1090. El transitorio nominal se verifico en LTspice, con entrada de -45 dBm, sin incluir ruido ni compresion reales. Se documentan condiciones, limites y hojas de datos en ambos README. Las PWL, RAW y demas archivos regenerables no se versionan.
+
+- [Frontend analogico](04_detector/Frontend%20M1090%20analogico/README.md).
+- [Frontend con integrados](04_detector/Frontend%20M1090%20integrados/README.md).

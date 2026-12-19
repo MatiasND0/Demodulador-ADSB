@@ -1,0 +1,78 @@
+* Circuit models for comparative civil ADS-B TC4 example.
+* SAW5 from existing SAW_BVD_5_resonadores.cir, not commercial extracted parameters.
+.subckt SAW_BVD5 in out
+R1 in x1 7.93953720687
+L1 x1 y1 1.15928127737e-06 Rser=0
+Ca1 y1 n1 1.83907078529e-14
+C01 in n1 2e-12
+R2 n1 x2 7.93945348297
+L2 x2 y2 1.16461130623e-06 Rser=0
+Ca2 y2 0 1.84756524878e-14
+C02 n1 0 2e-12
+R3 n1 x3 7.93953720687
+L3 x3 y3 1.15928127737e-06 Rser=0
+Ca3 y3 n3 1.83907078529e-14
+C03 n1 n3 2e-12
+R4 n3 x4 7.93945348297
+L4 x4 y4 1.16461130623e-06 Rser=0
+Ca4 y4 0 1.84756524878e-14
+C04 n3 0 2e-12
+R5 n3 x5 7.93953720687
+L5 x5 y5 1.15928127737e-06 Rser=0
+Ca5 y5 out 1.83907078529e-14
+C05 n3 out 2e-12
+.ends SAW_BVD5
+
+* BLB01 3V: local bilateral wave equivalent at 1090 MHz, using measured S2P.
+* RF reference planes include fixture/bias behavior of measured data.
+* Vdd/enable are abstract bias terminals, not RFout/Vdd shared package pin.
+.subckt BLB01_S2P rf_in rf_out vdd enable gnd
+Ea1 a1 gnd rf_in b1 1
+Ea2 a2 gnd rf_out b2 1
+Bb1 b1 gnd V=if(V(enable,gnd)>1,(0.353332236985)*absdelay(V(a1,gnd),3.75814312347e-10)+(-0.0483693236563)*absdelay(V(a2,gnd),3.88920332843e-10),0)
+Bb2 b2 gnd V=if(V(enable,gnd)>1,(-8.31709872796)*absdelay(V(a1,gnd),2.19238901476e-10)+(0.105337934438)*absdelay(V(a2,gnd),1.30930191146e-10),0)
+E1 src1 gnd b1 gnd 2
+E2 src2 gnd b2 gnd 2
+R1 src1 rf_in 50
+R2 src2 rf_out 50
+Iq vdd gnd 27m
+.ends BLB01_S2P
+
+* AD8313 8-pin behavioral equivalent, NOT an ADI macromodel.
+* Pin order: VPOS1 INHI INLO VPOS4 PWDN COMM VSET VOUT.
+* Differential input 900ohm//1.1pF low-frequency nominal, external 53.6ohm termination.
+.subckt AD8313_EQ vpos1 inhi inlo vpos4 pwdn comm vset vout
+Eb bias comm vpos1 comm 1
+Vbias bias vb 0.75
+Rbias1 inhi vb 100k
+Rbias2 inlo vb 100k
+Rin inhi inlo 900
+Cin inhi inlo 1.1p
+Iq vpos1 comm 13.7m
+Bsq power0 comm V=V(inhi,inlo)*V(inhi,inlo)/50
+Ravg power0 power 1000
+Cavg power comm 3.1831p
+Blog log0 comm V=if(V(pwdn,comm)>V(vpos1,comm)/2,0.05,limit(0.018*(10*log10(max(V(power,comm),1e-15)/1m)+93),0.05,V(vpos1,comm)-0.1))
+Rlp1 log0 log1 1000
+Clp1 log1 comm 8.534p
+Ebuf log2 comm log1 comm 1
+Rlp2 log2 log3 1000
+Clp2 log3 comm 8.534p
+Eout drv comm log3 comm 1
+Rout drv vout 0.2
+Rset vset comm 1G
+.ends AD8313_EQ
+
+* MCP6566 5-pin open drain, datasheet-based functional model, not manufacturer model.
+* order: OUT VSS IN+ IN- VDD, nominal 45ns delay.
+.subckt MCP6566_EQ out vss plus minus vdd
+Iq vdd vss 100u
+Bctl ctl vss V=absdelay(0.5*(1+tanh(V(minus,plus)/0.003)),45n)
+Bdrain out vss I=V(out,vss)*(1e-9+0.02*V(ctl,vss))
+.ends MCP6566_EQ
+
+.subckt RF_SOURCE out
+Vwave raw 0 PWL file="entrada_12us.pwl"
+Bsrc gen 0 V=V(raw)*2*sqrt(2*50*1m*10**(PIN_DBM/10))
+Rg gen out 50
+.ends RF_SOURCE

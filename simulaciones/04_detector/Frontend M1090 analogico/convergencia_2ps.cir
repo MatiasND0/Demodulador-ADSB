@@ -1,0 +1,13 @@
+* M1090 analog frontend, illustrative functional equivalent
+.include frontend_m1090.lib
+.param PIN_DBM=-55 GAIN_DB=18.4 VTH=0.45
+Xsrc rf_in RF_SOURCE
+X1 rf_in saw1 SAW_BVD
+Xlna saw1 lna_out LNA_EQ
+X2 lna_out rf_det SAW_BVD
+Xlog rf_det envelope LOG_EQ
+Xcomp envelope pulses COMP_EQ
+.tran 0 1u 0 2p
+.options plotwinsize=0 numdgt=15 trtol=1 reltol=1e-5 vntol=1n abstol=1f chgtol=1e-18
+.save V(rf_in) V(saw1) V(lna_out) V(rf_det) V(envelope) V(pulses)
+.end
