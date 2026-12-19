@@ -1,0 +1,75 @@
+* BLB01: equivalente bilateral local del S2P a 3 V, no modelo de gran senal.
+.subckt BLB01_S2P rf_in rf_out vdd enable gnd
+Ea1 a1 gnd rf_in b1 1
+Ea2 a2 gnd rf_out b2 1
+Bb1 b1 gnd V=if(V(enable,gnd)>1,(0.353332236985)*absdelay(V(a1,gnd),3.75814312347e-10)+(-0.0483693236563)*absdelay(V(a2,gnd),3.88920332843e-10),0)
+Bb2 b2 gnd V=if(V(enable,gnd)>1,(-8.31709872796)*absdelay(V(a1,gnd),2.19238901476e-10)+(0.105337934438)*absdelay(V(a2,gnd),1.30930191146e-10),0)
+E1 src1 gnd b1 gnd 2
+E2 src2 gnd b2 gnd 2
+R1 src1 rf_in 50
+R2 src2 rf_out 50
+Iq vdd gnd 27m
+.ends BLB01_S2P
+
+* BVD de 9 resonadores, variante 14 MHz del proyecto. Sin terminaciones duplicadas.
+.subckt SAW_BVD9_14M in out
+R1 in x1 4.397431417527
+L1 x1 y1 5.363096236284e-07 Rser=0
+Ca1 y1 n1 3.972770398205e-14
+C01 in n1 7.177953820557e-13
+R2 n1 x2 0.5912441252105
+L2 x2 y2 7.382458654415e-08 Rser=0
+Ca2 y2 0 3.025125332266e-13
+C02 n1 0 6.904806104318e-12
+R3 n1 x3 0.5772504540039
+L3 x3 y3 7.10630000253e-08 Rser=0
+Ca3 y3 n3 3.054857788618e-13
+C03 n1 n3 5.424420279968e-12
+R4 n3 x4 1.506640135795
+L4 x4 y4 1.896325316712e-07 Rser=0
+Ca4 y4 0 1.196657326128e-13
+C04 n3 0 2.262101907485e-12
+R5 n3 x5 0.2889084714851
+L5 x5 y5 3.564823031011e-08 Rser=0
+Ca5 y5 n5 6.117774258425e-13
+C05 n3 n5 1.083786275863e-11
+R6 n5 x6 1.506640135795
+L6 x6 y6 1.896325316712e-07 Rser=0
+Ca6 y6 0 1.196657326128e-13
+C06 n5 0 2.262101907485e-12
+R7 n5 x7 0.5772504540039
+L7 x7 y7 7.10630000253e-08 Rser=0
+Ca7 y7 n7 3.054857788618e-13
+C07 n5 n7 5.424420279968e-12
+R8 n7 x8 0.5912441252105
+L8 x8 y8 7.382458654415e-08 Rser=0
+Ca8 y8 0 3.025125332266e-13
+C08 n7 0 6.904806104318e-12
+R9 n7 x9 4.397431417527
+L9 x9 y9 5.363096236284e-07 Rser=0
+Ca9 y9 out 3.972770398205e-14
+C09 n7 out 7.177953820557e-13
+Rdc1 n1 0 1G
+Rdc2 n3 0 1G
+Rdc3 n5 0 1G
+Rdc4 n7 0 1G
+Rdc5 x1 0 1G
+Rdc6 x2 0 1G
+Rdc7 x3 0 1G
+Rdc8 x4 0 1G
+Rdc9 x5 0 1G
+Rdc10 x6 0 1G
+Rdc11 x7 0 1G
+Rdc12 x8 0 1G
+Rdc13 x9 0 1G
+Rdc14 y1 0 1G
+Rdc15 y2 0 1G
+Rdc16 y3 0 1G
+Rdc17 y4 0 1G
+Rdc18 y5 0 1G
+Rdc19 y6 0 1G
+Rdc20 y7 0 1G
+Rdc21 y8 0 1G
+Rdc22 y9 0 1G
+RdcOut out 0 1G
+.ends SAW_BVD9_14M

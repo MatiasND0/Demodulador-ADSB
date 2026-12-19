@@ -1,0 +1,51 @@
+* SAW 1090 MHz: ladder BVD simetrico de nueve resonadores, puertos de 50 ohm
+.param Z0=50 F0=1090Meg Lm=40n QL=50
+* AC 2 V: la onda incidente es 1 V, V(out)=S21 y V(ref)=S11.
+Vg gen 0 AC 2
+Rg gen in {Z0}
+Rl out 0 {Z0}
+Bref ref 0 V=V(in)-V(gen)/2
+Rref ref 0 1Meg
+
+* Inductores en derivacion. La ESR es constante y se calcula a F0.
+Lin in 0 {Lm} Rser={2*pi*F0*Lm/QL}
+Lout out 0 {Lm} Rser={2*pi*F0*Lm/QL}
+
+X1 in n1 bvd C0=1.1018p CA=0.060363p LA=354.32n RA=1.864
+X2 n1 0 bvd C0=12.6293p CA=0.723503p LA=31.30n RA=0.160
+X3 n1 n2 bvd C0=13.2817p CA=0.662848p LA=33.07n RA=0.172
+X4 n2 0 bvd C0=0.1500p CA=0.001153p LA=20211.70n RA=101.827
+X5 n2 n3 bvd C0=1.1615p CA=0.052800p LA=402.24n RA=2.123
+X6 n3 0 bvd C0=0.1500p CA=0.001153p LA=20211.70n RA=101.827
+X7 n3 n4 bvd C0=13.2817p CA=0.662848p LA=33.07n RA=0.172
+X8 n4 0 bvd C0=12.6293p CA=0.723503p LA=31.30n RA=0.160
+X9 n4 out bvd C0=1.1018p CA=0.060363p LA=354.32n RA=1.864
+
+.subckt bvd p n params: C0=1p CA=0.1p LA=200n RA=1
+Cstatic p n {C0} Rpar=1e12
+Rmot p m1 {RA}
+Lmot m1 m2 {LA} Rser=0
+Cmot m2 n {CA}
+.ends bvd
+
+.ac lin 59801 10Meg 3000Meg
+.options plotwinsize=0 meascplxfmt=cartesian
+.save V(out) V(ref)
+
+.meas AC perdida_1090 FIND -20*log10(mag(V(out))) AT=1090Meg
+.meas AC rechazo_1030 FIND -20*log10(mag(V(out))) AT=1030Meg
+.meas AC perdida_pb1 MAX -20*log10(mag(V(out))) FROM=1085Meg TO=1095Meg
+.meas AC minima_pb1 MIN -20*log10(mag(V(out))) FROM=1085Meg TO=1095Meg
+.meas AC ondulacion_pb1 PARAM perdida_pb1-minima_pb1
+.meas AC perdida_pb2 MAX -20*log10(mag(V(out))) FROM=1083Meg TO=1097Meg
+.meas AC rl_pb1 MIN -20*log10(mag(V(ref))) FROM=1085Meg TO=1095Meg
+.meas AC rl_pb2 MIN -20*log10(mag(V(ref))) FROM=1083Meg TO=1097Meg
+.meas AC rechazo_10_1020 MIN -20*log10(mag(V(out))) FROM=10Meg TO=1020Meg
+.meas AC rechazo_1020_1040 MIN -20*log10(mag(V(out))) FROM=1020Meg TO=1040Meg
+.meas AC rechazo_1040_1060 MIN -20*log10(mag(V(out))) FROM=1040Meg TO=1060Meg
+.meas AC rechazo_1060_1065 MIN -20*log10(mag(V(out))) FROM=1060Meg TO=1065Meg
+.meas AC rechazo_1115_1120 MIN -20*log10(mag(V(out))) FROM=1115Meg TO=1120Meg
+.meas AC rechazo_1120_1700 MIN -20*log10(mag(V(out))) FROM=1120Meg TO=1700Meg
+.meas AC rechazo_1700_2000 MIN -20*log10(mag(V(out))) FROM=1700Meg TO=2000Meg
+.meas AC rechazo_2000_3000 MIN -20*log10(mag(V(out))) FROM=2000Meg TO=3000Meg
+.end

@@ -1,0 +1,45 @@
+* Z:\home\hhouse\ws\BEAM-TTM\Demodulador-ADSB\simulaciones\04_detector\AD8313_TCIV_1090\Cadena_RF_1090\Cadena_RF_1090.asc
+Vs VCC 0 5
+Rdec1 VCC VP1 10
+Cdec1 VP1 0 100n
+Rdec2 VCC VP2 10
+Cdec2 VP2 0 100n
+XU1 VP1 INHI INLO VP2 0 0 VOUT VOUT AD8313_TC
+RL VOUT 0 10k
+Vpwl testwave 0 PWL FILE="control_portadora.pwl"
+Erf N001 0 testwave 0 {2*sqrt(2*50*1m*10**(PIN/10))}
+Rg N001 RF_IN 50
+C1 RF_DET INHI 680p
+Rt INHI INLO 53.6
+C2 0 INLO 680p
+Vgate gate 0 PWL(0 0 199n 0 200n 1 699n 1 700n 0 1199n 0 1200n 1 1699n 1 1700n 0 2699n 0 2700n 1 3199n 1 3200n 0)
+VLNA VDD_LNA 0 3
+XXLNA1 RF_IN LNA1_OUT VDD_LNA VDD_LNA 0 BLB01_S2P
+XXSAW1 LNA1_OUT SAW1_OUT SAW_BVD9_14M
+XXLNA2 SAW1_OUT LNA2_OUT VDD_LNA VDD_LNA 0 BLB01_S2P
+XXSAW2 LNA2_OUT RF_DET SAW_BVD9_14M
+* TC IV | BLB01 + SAW + BLB01 + SAW + AD8313
+* PPM a 1090 MHz | -100 dBm disponibles en 50 ohm | modelos de pequena senal
+* Gate: tres pulsos de 0.5 us; flancos de 1 ns.
+* Brf: seno real de 1090 MHz, generador Thevenin de 50 ohm.
+* PIN: potencia disponible en dBm antes de la red de entrada.
+* PARAMETROS Y ENSAYO
+.include AD8313_RSSI.lib
+.include cadena_rf.lib
+.param FC=1090Meg
+.temp 25
+.options reltol=0.0001 vntol=1e-10 abstol=1e-13 plotwinsize=0
+.param PIN=-100
+.tran 0 0.75u 0 20p
+.meas tran BASE AVG V(VOUT) FROM 0.10u TO 0.18u
+.meas tran TOP AVG V(VOUT) FROM 0.55u TO 0.65u
+.meas tran DELTA PARAM TOP-BASE
+.meas tran RFIN_RMS RMS V(RF_IN) FROM 0.55u TO 0.65u
+.meas tran LNA1_RMS RMS V(LNA1_OUT) FROM 0.55u TO 0.65u
+.meas tran SAW1_RMS RMS V(SAW1_OUT) FROM 0.55u TO 0.65u
+.meas tran LNA2_RMS RMS V(LNA2_OUT) FROM 0.55u TO 0.65u
+.meas tran RFDET_RMS RMS V(RF_DET) FROM 0.55u TO 0.65u
+.meas tran RFDIFF_RMS RMS V(INHI,INLO) FROM 0.55u TO 0.65u
+* CADENA RF | sondas de izquierda a derecha
+.save V(VOUT) V(RF_IN) V(LNA1_OUT) V(SAW1_OUT) V(LNA2_OUT) V(RF_DET) V(INHI) V(INLO)
+.end

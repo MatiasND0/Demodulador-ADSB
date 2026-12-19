@@ -1,0 +1,28 @@
+* Control AC de la cadena y filtro aislado, 1090 MHz
+.include cadena_rf.lib
+.include AD8313_RSSI.lib
+Vb vdd 0 3
+Vdet vd 0 5
+Vg src 0 AC 2
+Rg src rf_in 50
+XA rf_in lna1_out vdd vdd 0 BLB01_S2P
+XF lna1_out saw1_out SAW_BVD9_14M
+XB saw1_out lna2_out vdd vdd 0 BLB01_S2P
+XG lna2_out rf_det SAW_BVD9_14M
+C1 rf_det inhi 680p
+Rt inhi inlo 53.6
+C2 0 inlo 680p
+XD vd inhi inlo vd 0 0 vout vout AD8313_TC
+Rload vout 0 10k
+Vtest tst 0 AC 2
+Rtest tst testin 50
+Xtest testin testout SAW_BVD9_14M
+R50 testout 0 50
+.ac lin 201 1080Meg 1100Meg
+.meas ac filter_db FIND V(testout) AT=1090Meg
+.meas ac lna1 FIND V(lna1_out) AT=1090Meg
+.meas ac saw1 FIND V(saw1_out) AT=1090Meg
+.meas ac rf_in FIND V(rf_in) AT=1090Meg
+.meas ac chain_db FIND V(rf_det) AT=1090Meg
+.meas ac diff_db FIND V(inhi,inlo) AT=1090Meg
+.end

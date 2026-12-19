@@ -1,0 +1,28 @@
+* AD8313, MODELO COMPORTAMENTAL DOCENTE; NO ES UN MODELO OFICIAL DE ADI.
+* Orden fisico 1..8; usar solo RSSI con VSET unido a VOUT y carga ligera.
+.subckt AD8313_TC V1 HI LO V4 PD G SET OUT params: SLOG=18m PINT=-93 PFL=-72 TVID=18.205n KCAL=0.9859455863
+* Aproximacion diferencial de baja frecuencia, extendida a 1090 MHz.
+Rin HI LO 900
+Cin HI LO 1.1p
+Bcm CM G V=(V(V1,G)+V(V4,G))/2-0.75
+Rcm1 HI CM 100Meg
+Rcm2 LO CM 100Meg
+* Consumo nominal repartido por igual por simplicidad; no usar para EPS.
+Bi1 V1 G I=if(V(PD,G)<V(V1,G)/2,6.85m,10u)
+Bi4 V4 G I=if(V(PD,G)<V(V4,G)/2,6.85m,10u)
+* Escala interna en nW equivalentes (1 V por nW); no es un nodo fisico.
+* KCAL = 4 |Vdiff/Vth|^2 en la red de referencia a 900 MHz.
+Bsq sq G V=20Meg*V(HI,LO)*V(HI,LO)/{KCAL}
+Ravg1 sq p1 1k
+Cavg1 p1 G 1p
+Ebuf pb G p1 G 1
+Ravg2 pb p2 1k
+Cavg2 p2 G 1p
+* Piso suave ajustable, no aleatorio ni sensibilidad garantizada.
+Btarget cmd G V=if(V(PD,G)>V(V1,G)/2,0,limit({SLOG}*(10*log10(max(1e-20,V(p2,G)*1u+10**({PFL}/10)))-{PINT}),0,min(V(V1,G),V(V4,G))-0.1))
+* Lazo RSSI unitario. El circuito externo debe cerrar SET con OUT.
+Gloop G state cmd SET 1m
+Cvideo state G {TVID/1000}
+Rdc state G 1G
+Eout OUT G state G 1
+.ends AD8313_TC
