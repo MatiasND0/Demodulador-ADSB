@@ -1,0 +1,14 @@
+          name: 'rf_recibida'
+          size: [2 960000]
+         bytes: 15360000
+         class: 'double'
+        global: 0
+        sparse: 0
+       complex: 0
+       nesting: [1x1 struct]
+    persistent: 0
+
+PWL: 960000 muestras, 0 a 0.000119999875 s, paso mediano 1.25000000002e-10 s, D:/TC4/Demodulador-ADSB-MatiasND0/simulaciones/04_detector/generados/rf_ideal_recibida.pwl
+PAUSA_MAX_V
+     0
+

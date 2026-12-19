@@ -179,3 +179,5 @@ En el segundo ensayo, con integrados, se emplean dos equivalentes BVD de cinco r
 
 - [Frontend analogico](04_detector/Frontend%20M1090%20analogico/README.md).
 - [Frontend con integrados](04_detector/Frontend%20M1090%20integrados/README.md).
+
+Por solicitud de incluir los archivos completos, se versionan ademas las netlists, registros y senales de ambos frontends y el directorio generados del detector, incluyendo PWL y MAT. Los RAW se retiran por solicitud expresa; las PWL/MAT se versionan directamente en Git. Se trata de una captura de los archivos existentes, no de una nueva validacion del circuito.

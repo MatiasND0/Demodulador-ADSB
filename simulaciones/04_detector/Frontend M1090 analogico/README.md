@@ -28,3 +28,7 @@ Fuentes:
 ## Apertura y rutas
 
 Abrir Abrir_LTspice.cmd en esta carpeta para iniciar el esquema con directorio de trabajo correcto. Todas las dependencias permanecen en rutas relativas al proyecto; no copiar el ASC aislado. El lanzador verifica que existan ambas PWL de Simulink; para el ensayo original .cir, regenerar la PWL recortada con regenerar_entrada.py.
+
+## Archivos completos de ensayo
+
+El snapshot incluye PWL, netlists y registros locales. Los RAW se eliminaron por ser resultados regenerables. Las senales PWL y MAT se versionan directamente en Git. Los registros pertenecen a ensayos en diferentes estados y no acreditan cumplimiento de requisitos.

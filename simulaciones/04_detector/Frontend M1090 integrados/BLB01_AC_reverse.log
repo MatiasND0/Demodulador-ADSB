@@ -1,0 +1,16 @@
+LTspice 26.0.1 for Windows
+Circuit: D:\TC4\Demodulador-ADSB-MatiasND0\simulaciones\04_detector\Frontend M1090 integrados\BLB01_AC_reverse.cir
+Start Time: Fri Dec 18 22:44:19 2026
+Options:plotwinsize=0 numdgt=15
+solver = Normal
+Maximum thread count: 12
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 0.065 seconds.
+
+Files loaded:
+D:\TC4\Demodulador-ADSB-MatiasND0\simulaciones\04_detector\Frontend M1090 integrados\BLB01_AC_reverse.cir
+D:\TC4\Demodulador-ADSB-MatiasND0\simulaciones\04_detector\Frontend M1090 integrados\frontend_integrados.lib
+

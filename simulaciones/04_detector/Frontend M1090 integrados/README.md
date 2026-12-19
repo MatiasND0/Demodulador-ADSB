@@ -25,3 +25,7 @@ El transitorio da envolvente maxima 0.659 V y salida open drain aproximadamente 
 ## Apertura y rutas
 
 Abrir Abrir_LTspice.cmd en esta carpeta para iniciar el esquema con directorio de trabajo correcto. Todas las dependencias permanecen en rutas relativas al proyecto; no copiar el ASC aislado. Si falta la PWL recortada, el lanzador intenta regenerarla desde la PWL ideal de Simulink.
+
+## Archivos completos de ensayo
+
+El snapshot incluye PWL, netlists y registros locales. Los RAW se eliminaron por ser resultados regenerables. Las senales PWL y MAT se versionan directamente en Git. Los registros pertenecen a ensayos en diferentes estados y no acreditan cumplimiento de requisitos.
